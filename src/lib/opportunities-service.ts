@@ -1,0 +1,268 @@
+import { apiFetch } from './api-client';
+import { AUTHORITIES_CATALOG } from './catalog-config';
+import { isSamplePreviewEnabled } from './env';
+import { SAMPLE_OPPORTUNITIES } from './sample-data';
+import type {
+  AuthorityDto,
+  CategoryApiDto,
+  CorrectionReportPayload,
+  OpportunityCardDto,
+  OpportunityDetailDto,
+  OpportunityQueryParams,
+  PaginatedOpportunitiesResponse,
+} from '@/types/opportunity';
+
+const ABBREVIATION_SYNONYMS: Record<string, string[]> = {
+  ssc: ['staff selection commission', 'cgl', 'chsl', 'mts'],
+  cgl: ['combined graduate level', 'ssc'],
+  ibps: ['banking', 'institute of banking personnel selection'],
+  sbi: ['state bank of india', 'banking'],
+  rrb: ['railway', 'railways', 'ntpc'],
+  rpsc: ['rajasthan', 'ras'],
+  hssc: ['haryana', 'cet'],
+  nsp: ['scholarship', 'national scholarship portal'],
+};
+
+function matchesWordOrPhrase(text: string, term: string): boolean {
+  if (term.includes(' ') || term.length > 3) {
+    return text.includes(term);
+  }
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+}
+
+function matchesSearchQuery(item: OpportunityDetailDto, rawQuery: string): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+
+  const tokens = q.split(/\s+/).filter(Boolean);
+  const searchableText = [
+    item.title,
+    item.authorityName,
+    item.authoritySlug,
+    item.category,
+    item.region,
+    item.noticeNumber ?? '',
+    item.qualification ?? '',
+    item.summary,
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  return tokens.every((token) => {
+    if (matchesWordOrPhrase(searchableText, token)) return true;
+    const aliases = ABBREVIATION_SYNONYMS[token];
+    return aliases ? aliases.some((alias) => matchesWordOrPhrase(searchableText, alias)) : false;
+  });
+}
+
+function toCardDto(item: OpportunityDetailDto): OpportunityCardDto {
+  return {
+    id: item.id,
+    slug: item.slug,
+    title: item.title,
+    authorityName: item.authorityName,
+    authoritySlug: item.authoritySlug,
+    category: item.category,
+    opportunityType: item.opportunityType,
+    region: item.region,
+    qualification: item.qualification,
+    lifecycleStatus: item.lifecycleStatus,
+    publicationStatus: item.publicationStatus,
+    confidenceStatus: item.confidenceStatus,
+    importantDate: item.importantDate,
+    importantDateLabel: item.importantDateLabel,
+    applicationOpenAt: item.applicationOpenAt,
+    applicationCloseAt: item.applicationCloseAt,
+    updatedAt: item.updatedAt,
+    publishedAt: item.publishedAt,
+    humanVerifiedAt: item.humanVerifiedAt,
+    isTentative: item.isTentative,
+    isSamplePreview: item.isSamplePreview,
+  };
+}
+
+function filterSampleOpportunities(params: OpportunityQueryParams): PaginatedOpportunitiesResponse {
+  const page = Math.max(1, params.page ?? 1);
+  const pageSize = Math.min(24, Math.max(1, params.pageSize ?? 12));
+
+  let filtered = SAMPLE_OPPORTUNITIES.filter((item) => item.publicationStatus === 'PUBLISHED');
+
+  if (params.q) {
+    filtered = filtered.filter((item) => matchesSearchQuery(item, params.q ?? ''));
+  }
+  if (params.category) {
+    const cat = params.category.toLowerCase();
+    filtered = filtered.filter(
+      (item) => item.category.toLowerCase() === cat || item.opportunityType.toLowerCase() === cat,
+    );
+  }
+  if (params.authority) {
+    const auth = params.authority.toLowerCase();
+    filtered = filtered.filter((item) => item.authoritySlug.toLowerCase() === auth);
+  }
+  if (params.region) {
+    const reg = params.region.toLowerCase();
+    filtered = filtered.filter((item) => item.region.toLowerCase() === reg);
+  }
+  if (params.type) {
+    filtered = filtered.filter((item) => item.opportunityType === params.type);
+  }
+  if (params.status) {
+    filtered = filtered.filter((item) => item.lifecycleStatus === params.status);
+  }
+  if (params.qualification) {
+    const qual = params.qualification.toLowerCase();
+    filtered = filtered.filter((item) => (item.qualification ?? '').toLowerCase() === qual);
+  }
+
+  const sort = params.sort ?? 'updated';
+  filtered = [...filtered].sort((a, b) => {
+    if (sort === 'deadline') {
+      const aTime = a.applicationCloseAt ? new Date(a.applicationCloseAt).getTime() : Infinity;
+      const bTime = b.applicationCloseAt ? new Date(b.applicationCloseAt).getTime() : Infinity;
+      return aTime - bTime;
+    }
+    if (sort === 'published') {
+      const aTime = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
+      const bTime = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
+      return bTime - aTime;
+    }
+    return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+  });
+
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const offset = (page - 1) * pageSize;
+
+  return {
+    items: filtered.slice(offset, offset + pageSize).map(toCardDto),
+    total,
+    page,
+    pageSize,
+    totalPages,
+    isSampleData: true,
+  };
+}
+
+function buildQueryString(params: OpportunityQueryParams): string {
+  const sp = new URLSearchParams();
+  if (params.q) sp.set('q', params.q);
+  if (params.category) sp.set('category', params.category);
+  if (params.authority) sp.set('authority', params.authority);
+  if (params.region) sp.set('region', params.region);
+  if (params.type) sp.set('type', params.type);
+  if (params.status) sp.set('status', params.status);
+  if (params.qualification) sp.set('qualification', params.qualification);
+  if (params.sort) sp.set('sort', params.sort);
+  if (params.page && params.page > 1) sp.set('page', String(params.page));
+  if (params.pageSize) sp.set('pageSize', String(params.pageSize));
+  const str = sp.toString();
+  return str ? `?${str}` : '';
+}
+
+export async function fetchOpportunities(
+  params: OpportunityQueryParams = {},
+): Promise<PaginatedOpportunitiesResponse> {
+  try {
+    const queryString = buildQueryString(params);
+    const res = await apiFetch<{ data: PaginatedOpportunitiesResponse }>(
+      `/opportunities${queryString}`,
+      { cache: 'no-store' },
+    );
+    return { ...res.data, isSampleData: false };
+  } catch (error) {
+    if (isSamplePreviewEnabled()) {
+      return filterSampleOpportunities(params);
+    }
+
+    return {
+      items: [],
+      total: 0,
+      page: params.page ?? 1,
+      pageSize: params.pageSize ?? 12,
+      totalPages: 1,
+      isSampleData: false,
+      apiError: error instanceof Error ? error.message : 'Unable to load opportunities right now.',
+    };
+  }
+}
+
+export async function fetchOpportunityBySlug(slug: string): Promise<{
+  item: OpportunityDetailDto | null;
+  isSampleData: boolean;
+}> {
+  try {
+    const res = await apiFetch<{ data: OpportunityDetailDto }>(
+      `/opportunities/${encodeURIComponent(slug)}`,
+      { cache: 'no-store' },
+    );
+    return { item: res.data, isSampleData: false };
+  } catch {
+    if (isSamplePreviewEnabled()) {
+      const found =
+        SAMPLE_OPPORTUNITIES.find(
+          (entry) => entry.slug === slug && entry.publicationStatus === 'PUBLISHED',
+        ) ?? null;
+      return { item: found, isSampleData: Boolean(found) };
+    }
+    return { item: null, isSampleData: false };
+  }
+}
+
+export async function fetchAuthorities(): Promise<AuthorityDto[]> {
+  try {
+    const res = await apiFetch<{ data: AuthorityDto[] }>('/authorities', {
+      cache: 'no-store',
+    });
+    return res.data;
+  } catch {
+    return AUTHORITIES_CATALOG;
+  }
+}
+
+export async function fetchAuthorityBySlug(slug: string): Promise<AuthorityDto | null> {
+  try {
+    const res = await apiFetch<{ data: AuthorityDto }>(`/authorities/${encodeURIComponent(slug)}`, {
+      cache: 'no-store',
+    });
+    return res.data;
+  } catch {
+    return AUTHORITIES_CATALOG.find((a) => a.slug === slug) ?? null;
+  }
+}
+
+export async function fetchCategories(): Promise<CategoryApiDto[]> {
+  try {
+    const res = await apiFetch<{ data: CategoryApiDto[] }>('/categories', {
+      cache: 'no-store',
+    });
+    return res.data;
+  } catch {
+    return [];
+  }
+}
+
+export async function submitCorrectionReport(
+  payload: CorrectionReportPayload,
+): Promise<{ status: 'submitted' | 'preview'; message: string }> {
+  try {
+    await apiFetch('/correction-reports', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return {
+      status: 'submitted',
+      message: 'Thank you. Your correction report has been recorded for editorial review.',
+    };
+  } catch (error) {
+    if (isSamplePreviewEnabled()) {
+      return {
+        status: 'preview',
+        message:
+          'Preview mode: validation passed. Connect the backend POST /api/v1/correction-reports endpoint to persist submissions.',
+      };
+    }
+    throw error;
+  }
+}

@@ -1,0 +1,35 @@
+import type { Metadata } from 'next';
+import { ListingHubView, type RawSearchParams } from '@/components/opportunities/ListingHubView';
+import { CATEGORY_HUBS } from '@/lib/catalog-config';
+
+export const dynamic = 'force-dynamic';
+
+const hub = CATEGORY_HUBS.updates!;
+
+export const metadata: Metadata = {
+  title: hub.title,
+  description: hub.description,
+  alternates: { canonical: hub.href },
+};
+
+export default async function UpdatesPage({
+  searchParams,
+}: {
+  searchParams: Promise<RawSearchParams>;
+}) {
+  const resolved = await searchParams;
+  return (
+    <ListingHubView
+      title={hub.title}
+      description={hub.description}
+      basePath={hub.href}
+      breadcrumbs={[
+        { label: 'Home', href: '/' },
+        { label: hub.shortTitle, href: hub.href },
+      ]}
+      rawSearchParams={resolved}
+      defaultQuery={hub.defaultQuery}
+      showSearchBar
+    />
+  );
+}

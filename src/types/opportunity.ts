@@ -19,31 +19,138 @@ export type LifecycleStatus =
 export type ConfidenceStatus =
   'VERIFIED' | 'PARTIALLY_VERIFIED' | 'TENTATIVE' | 'NEEDS_REVIEW' | 'WITHDRAWN';
 
+export type OpportunityType =
+  | 'JOB'
+  | 'EXAM'
+  | 'ADMIT_CARD'
+  | 'ANSWER_KEY'
+  | 'RESULT'
+  | 'SCHOLARSHIP'
+  | 'ADMISSION'
+  | 'COURSE'
+  | 'SCHEME'
+  | 'FELLOWSHIP'
+  | 'INTERNSHIP'
+  | 'APPRENTICESHIP';
+
+export interface OpportunityEventItem {
+  id: string;
+  eventType: string;
+  eventStatus: string;
+  title: string;
+  eventAt: string | null;
+  confidenceStatus: ConfidenceStatus;
+  sourceUrl?: string | null;
+}
+
+export interface CorrigendumItemDto {
+  id: string;
+  noticeReference: string;
+  issuedAt: string | null;
+  summaryOfChange: string;
+  sourceUrl?: string | null;
+}
+
 export interface OpportunityCardDto {
   id: string;
   slug: string;
   title: string;
   authorityName: string;
+  authoritySlug: string;
   category: string;
+  opportunityType: OpportunityType;
+  region: string;
+  qualification: string | null;
   lifecycleStatus: LifecycleStatus;
   publicationStatus: PublicationStatus;
+  confidenceStatus: ConfidenceStatus;
   importantDate: string | null;
+  importantDateLabel: string | null;
+  applicationOpenAt: string | null;
+  applicationCloseAt: string | null;
   updatedAt: string;
+  publishedAt: string | null;
   humanVerifiedAt: string | null;
   isTentative: boolean;
+  isSamplePreview?: boolean;
 }
 
 export interface OpportunityDetailDto extends OpportunityCardDto {
   summary: string;
   noticeNumber: string | null;
-  region: string;
+  noticeYear: number | null;
   eligibilitySummary: string | null;
   feeSummary: string | null;
   vacancySummary: string | null;
+  ageSummary: string | null;
   officialSourceUrl: string;
   officialActionUrl: string | null;
+  officialActionLabel: string | null;
   sourceTitle: string;
   sourcePublishedAt: string | null;
   machineCheckedAt: string | null;
+  events: OpportunityEventItem[];
+  corrigenda: CorrigendumItemDto[];
   disclaimer: string;
+}
+
+export interface PublicEndpointDto {
+  code: string | null;
+  title: string;
+  url: string;
+  sourceType: string;
+  lastCheckedAt: string | null;
+}
+
+export interface AuthorityDto {
+  slug: string;
+  name: string;
+  shortName: string;
+  authorityType: string;
+  officialDomain: string;
+  officialUrl: string;
+  region: string;
+  description: string;
+  publishedCount?: number;
+  publicEndpoints?: PublicEndpointDto[];
+}
+
+export interface CategoryApiDto {
+  slug: string;
+  name: string;
+  group: string;
+  publishedCount: number;
+}
+
+export type OpportunitySortOption = 'updated' | 'deadline' | 'published';
+
+export interface OpportunityQueryParams {
+  q?: string;
+  category?: string;
+  authority?: string;
+  region?: string;
+  type?: OpportunityType | '';
+  status?: LifecycleStatus | '';
+  qualification?: string;
+  sort?: OpportunitySortOption;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface PaginatedOpportunitiesResponse {
+  items: OpportunityCardDto[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  isSampleData: boolean;
+  apiError?: string;
+}
+
+export interface CorrectionReportPayload {
+  opportunitySlug?: string;
+  opportunityTitle?: string;
+  reportText: string;
+  sourceUrl?: string;
+  contactEmail?: string;
 }

@@ -31,7 +31,7 @@ body {
   line-height: 1.5;
 }
 
-:where(a:any-link, button, input, select, textarea):focus-visible {
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
@@ -52,13 +52,50 @@ body {
   position: fixed;
   top: 0.75rem;
   left: 0.75rem;
-  z-index: 50;
+  z-index: 60;
   background: var(--color-surface);
   color: var(--color-text);
   padding: 0.5rem 0.875rem;
   border-radius: 0.375rem;
   border: 2px solid var(--color-focus);
   font-weight: 600;
+}
+
+/* Breadcrumb CSS separator kept out of accessibility tree */
+.navik-breadcrumbs > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navik-breadcrumbs > ol > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.navik-breadcrumbs > ol > li + li::before {
+  content: '/' / '';
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* Native modal dialog sheet styling */
+dialog.navik-dialog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+}
+
+dialog.navik-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {

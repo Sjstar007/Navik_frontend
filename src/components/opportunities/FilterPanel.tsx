@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { SlidersHorizontal, X } from 'lucide-react';
 import {
+  ALL_JOB_HUBS,
   AUTHORITIES_CATALOG,
-  PRIMARY_JOB_HUBS,
   QUALIFICATION_OPTIONS,
   REGION_OPTIONS,
 } from '@/lib/catalog-config';
@@ -105,12 +105,14 @@ function FilterFormFields({
             className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
           >
             <option value="">All Categories</option>
-            {PRIMARY_JOB_HUBS.map((hub) => (
+            {ALL_JOB_HUBS.map((hub) => (
               <option key={hub.slug} value={hub.slug}>
                 {hub.shortTitle}
               </option>
             ))}
             <option value="scholarships">Scholarships</option>
+            <option value="schemes">Schemes</option>
+            <option value="exams">Exams</option>
           </select>
         </div>
       ) : null}

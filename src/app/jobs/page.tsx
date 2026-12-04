@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ListingHubView, type RawSearchParams } from '@/components/opportunities/ListingHubView';
-import { CATEGORY_HUBS, PRIMARY_JOB_HUBS } from '@/lib/catalog-config';
+import { ALL_JOB_HUBS, CATEGORY_HUBS } from '@/lib/catalog-config';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,8 +23,8 @@ export default async function JobsPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3.5 text-sm">
-        <span className="font-semibold text-slate-700">Pilot job hubs:</span>
-        {PRIMARY_JOB_HUBS.map((item) => (
+        <span className="font-semibold text-slate-700">State &amp; Central hubs:</span>
+        {ALL_JOB_HUBS.map((item) => (
           <Link
             key={item.slug}
             href={item.href}

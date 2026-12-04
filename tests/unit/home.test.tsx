@@ -15,6 +15,8 @@ vi.mock('@/lib/opportunities-service', async (importOriginal) => {
       totalPages: 1,
       isSampleData: false,
     }),
+    fetchUpcomingEvents: vi.fn().mockResolvedValue([]),
+    fetchAuthorities: vi.fn().mockResolvedValue([]),
   };
 });
 

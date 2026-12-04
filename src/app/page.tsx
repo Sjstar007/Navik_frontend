@@ -5,17 +5,30 @@ import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
 import { CategoryTile } from '@/components/opportunities/CategoryTile';
 import { OpportunityCard } from '@/components/opportunities/OpportunityCard';
 import { GlobalSearch } from '@/components/search/GlobalSearch';
-import { AUTHORITIES_CATALOG, CATEGORY_HUBS, PRIMARY_JOB_HUBS } from '@/lib/catalog-config';
+import {
+  AUTHORITIES_CATALOG,
+  CATEGORY_HUBS,
+  EXTRA_STATE_HUBS,
+  PRIMARY_JOB_HUBS,
+} from '@/lib/catalog-config';
 import { formatIstDate } from '@/lib/formatters';
-import { fetchOpportunities } from '@/lib/opportunities-service';
+import {
+  fetchAuthorities,
+  fetchOpportunities,
+  fetchUpcomingEvents,
+} from '@/lib/opportunities-service';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [latestResult, deadlineResult] = await Promise.all([
-    fetchOpportunities({ sort: 'updated', pageSize: 4 }),
+  const [latestResult, deadlineResult, upcomingEvents, authorities] = await Promise.all([
+    fetchOpportunities({ sort: 'updated', pageSize: 6 }),
     fetchOpportunities({ sort: 'deadline', status: 'APPLICATION_OPEN', pageSize: 6 }),
+    fetchUpcomingEvents(5),
+    fetchAuthorities(),
   ]);
+
+  const topAuthorities = authorities.length > 0 ? authorities.slice(0, 8) : AUTHORITIES_CATALOG;
 
   // Show upcoming deadlines ONLY when date is confirmed (verified and not tentative)
   const verifiedDeadlines = deadlineResult.items.filter(
@@ -77,6 +90,19 @@ export default async function HomePage() {
               description={hub.description}
               tag="Pilot Hub"
             />
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-semibold text-slate-700">More State Hubs:</span>
+          {EXTRA_STATE_HUBS.map((hub) => (
+            <Link
+              key={hub.slug}
+              href={hub.href}
+              className="inline-flex min-h-8 items-center rounded-lg border border-slate-200 bg-white px-3 font-medium text-slate-800 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-900"
+            >
+              {hub.shortTitle}
+            </Link>
           ))}
         </div>
 
@@ -153,10 +179,35 @@ export default async function HomePage() {
               </ul>
             ) : (
               <p className="mt-4 text-sm text-slate-600">
-                No confirmed upcoming deadlines are currently active.
+                No confirmed upcoming closing deadlines are currently active.
               </p>
             )}
           </div>
+
+          {upcomingEvents.length > 0 ? (
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <h2 className="text-lg font-bold text-slate-900">Upcoming Verified Events</h2>
+              <p className="mt-1 text-xs text-slate-600">
+                Confirmed exam dates and milestones from verified notices (IST).
+              </p>
+              <ul className="mt-4 divide-y divide-slate-100">
+                {upcomingEvents.map((evt) => (
+                  <li key={evt.id} className="py-3 first:pt-0 last:pb-0">
+                    <Link
+                      href={`/opportunities/${evt.opportunitySlug}`}
+                      className="text-sm font-semibold text-slate-900 hover:text-blue-800 hover:underline"
+                    >
+                      {evt.title}
+                    </Link>
+                    <p className="mt-1 text-xs text-slate-600">
+                      {evt.authorityName} &middot;{' '}
+                      <strong className="text-slate-900">{formatIstDate(evt.eventAt)}</strong>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           {/* Editorial Authorities Selection */}
           <div className="rounded-xl border border-slate-200 bg-white p-5">
@@ -166,14 +217,14 @@ export default async function HomePage() {
                 href="/authorities"
                 className="text-xs font-semibold text-blue-800 hover:underline"
               >
-                All &rarr;
+                All ({authorities.length}) &rarr;
               </Link>
             </div>
             <p className="mt-1 text-xs text-slate-600">
-              Editorial selection of primary Indian recruitment &amp; student portals.
+              Official Indian recruitment, exam &amp; scholarship portals.
             </p>
             <ul className="mt-3 space-y-2">
-              {AUTHORITIES_CATALOG.slice(0, 6).map((auth) => (
+              {topAuthorities.map((auth) => (
                 <li
                   key={auth.slug}
                   className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm"

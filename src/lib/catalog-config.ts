@@ -297,6 +297,44 @@ export const PREPARATION_GUIDES: GuideItem[] = [
   },
 ];
 
+export const EXTRA_STATE_HUBS: HubDefinition[] = [
+  {
+    slug: 'bihar',
+    href: '/jobs/bihar',
+    title: 'Bihar State Recruitment',
+    shortTitle: 'Bihar',
+    description: 'BPSC, BSSC, CSBC, BPSSC, and BTSC state recruitment notices and exams for Bihar.',
+    defaultQuery: { region: 'Bihar' },
+  },
+  {
+    slug: 'uttar-pradesh',
+    href: '/jobs/uttar-pradesh',
+    title: 'Uttar Pradesh State Recruitment',
+    shortTitle: 'Uttar Pradesh',
+    description:
+      'UPPSC, UPSSSC, UPMSP, and UP scholarship/recruitment opportunities for Uttar Pradesh.',
+    defaultQuery: { region: 'Uttar Pradesh' },
+  },
+  {
+    slug: 'maharashtra',
+    href: '/jobs/maharashtra',
+    title: 'Maharashtra State Recruitment & CETs',
+    shortTitle: 'Maharashtra',
+    description: 'MPSC, State CET Cell, and Maharashtra board examinations and notifications.',
+    defaultQuery: { region: 'Maharashtra' },
+  },
+  {
+    slug: 'madhya-pradesh',
+    href: '/jobs/madhya-pradesh',
+    title: 'Madhya Pradesh State Recruitment & Schemes',
+    shortTitle: 'Madhya Pradesh',
+    description: 'MPPSC, MPESB, and Madhya Pradesh state public opportunities and welfare schemes.',
+    defaultQuery: { region: 'Madhya Pradesh' },
+  },
+];
+
+export const ALL_JOB_HUBS: HubDefinition[] = [...PRIMARY_JOB_HUBS, ...EXTRA_STATE_HUBS];
+
 export const QUALIFICATION_OPTIONS = [
   '10th Pass',
   '12th Pass',
@@ -305,4 +343,12 @@ export const QUALIFICATION_OPTIONS = [
   'ITI / Diploma',
 ] as const;
 
-export const REGION_OPTIONS = ['All India', 'Rajasthan', 'Haryana'] as const;
+export const REGION_OPTIONS = [
+  'All India',
+  'Bihar',
+  'Haryana',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Rajasthan',
+  'Uttar Pradesh',
+] as const;

@@ -232,6 +232,32 @@ export async function fetchAuthorityBySlug(slug: string): Promise<AuthorityDto |
   }
 }
 
+export interface PublicEventApiItem {
+  id: string;
+  eventType: string;
+  eventStatus: string;
+  title: string;
+  eventAt: string | null;
+  confidenceStatus: string;
+  sourceUrl: string | null;
+  opportunitySlug: string;
+  opportunityTitle: string;
+  authorityName: string;
+  authoritySlug: string;
+}
+
+export async function fetchUpcomingEvents(pageSize = 5): Promise<PublicEventApiItem[]> {
+  try {
+    const res = await apiFetch<{ data: { items: PublicEventApiItem[] } }>(
+      `/events?upcoming=true&pageSize=${pageSize}`,
+      { cache: 'no-store' },
+    );
+    return res.data.items;
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchCategories(): Promise<CategoryApiDto[]> {
   try {
     const res = await apiFetch<{ data: CategoryApiDto[] }>('/categories', {

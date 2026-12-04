@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ListingHubView, type RawSearchParams } from '@/components/opportunities/ListingHubView';
-import { PRIMARY_JOB_HUBS } from '@/lib/catalog-config';
+import { ALL_JOB_HUBS } from '@/lib/catalog-config';
 
 export const dynamic = 'force-dynamic';
 
 function getJobHub(segment: string) {
-  return PRIMARY_JOB_HUBS.find((h) => h.slug === segment) ?? null;
+  return ALL_JOB_HUBS.find((h) => h.slug === segment) ?? null;
 }
 
 export async function generateMetadata({

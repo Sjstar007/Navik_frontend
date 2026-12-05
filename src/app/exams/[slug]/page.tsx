@@ -76,11 +76,11 @@ export default async function ExamDetailHubPage({ params }: { params: Promise<{ 
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+          className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
         >
           {exam.title}
         </h1>
-        <p className="mt-2 max-w-2xl text-base text-slate-700">{exam.description}</p>
+        <p className="mt-2 max-w-2xl text-base text-ink-secondary">{exam.description}</p>
       </div>
 
       {result.isSampleData ? <SamplePreviewBanner /> : null}

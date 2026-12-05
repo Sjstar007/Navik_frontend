@@ -88,15 +88,15 @@ export async function ListingHubView({
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+          className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
         >
           {title}
         </h1>
-        <p className="mt-2 max-w-3xl text-base text-slate-700">{description}</p>
+        <p className="mt-2 max-w-3xl text-base text-ink-secondary">{description}</p>
       </div>
 
       {showSearchBar ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+        <div className="rounded-xl border border-hairline bg-card p-4 sm:p-5">
           <GlobalSearch
             defaultQuery={query.q ?? ''}
             showSuggestions
@@ -117,14 +117,14 @@ export async function ListingHubView({
 
         <div>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm text-slate-700" role="status" aria-live="polite">
-              Showing <strong className="text-slate-900">{result.items.length}</strong> of{' '}
-              <strong className="text-slate-900">{result.total}</strong>{' '}
+            <p className="tabular-nums text-sm text-ink-secondary" role="status" aria-live="polite">
+              Showing <strong className="text-ink">{result.items.length}</strong> of{' '}
+              <strong className="text-ink">{result.total}</strong>{' '}
               {result.total === 1 ? 'opportunity' : 'opportunities'}
               {query.q ? (
                 <span>
                   {' '}
-                  for <strong className="text-slate-900">&ldquo;{query.q}&rdquo;</strong>
+                  for <strong className="text-ink">&ldquo;{query.q}&rdquo;</strong>
                 </span>
               ) : null}
             </p>

@@ -51,7 +51,7 @@ export default function CorrectionPolicyPage() {
         <div className="pt-2">
           <Link
             href="/contact"
-            className="inline-flex min-h-11 items-center rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white hover:bg-blue-800"
+            className="inline-flex min-h-11 items-center rounded-lg bg-ember px-4 text-sm font-semibold text-ink hover:bg-ember-hover"
           >
             Submit a Correction Report
           </Link>

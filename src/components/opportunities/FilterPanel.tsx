@@ -72,7 +72,7 @@ function FilterFormFields({
       <div>
         <label
           htmlFor={`${idPrefix}-sort`}
-          className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+          className="block text-[11px] font-semibold uppercase tracking-wide text-ink-secondary"
         >
           Sort by
         </label>
@@ -80,7 +80,7 @@ function FilterFormFields({
           id={`${idPrefix}-sort`}
           name="sort"
           defaultValue={currentQuery.sort ?? 'updated'}
-          className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+          className="mt-1.5 min-h-10 w-full rounded-lg border border-control bg-card px-3 text-sm text-ink"
         >
           {SORT_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -94,7 +94,7 @@ function FilterFormFields({
         <div>
           <label
             htmlFor={`${idPrefix}-category`}
-            className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            className="block text-[11px] font-semibold uppercase tracking-wide text-ink-secondary"
           >
             Category
           </label>
@@ -102,7 +102,7 @@ function FilterFormFields({
             id={`${idPrefix}-category`}
             name="category"
             defaultValue={currentQuery.category ?? ''}
-            className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+            className="mt-1.5 min-h-10 w-full rounded-lg border border-control bg-card px-3 text-sm text-ink"
           >
             <option value="">All Categories</option>
             {ALL_JOB_HUBS.map((hub) => (
@@ -120,7 +120,7 @@ function FilterFormFields({
       <div>
         <label
           htmlFor={`${idPrefix}-authority`}
-          className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+          className="block text-[11px] font-semibold uppercase tracking-wide text-ink-secondary"
         >
           Authority
         </label>
@@ -128,7 +128,7 @@ function FilterFormFields({
           id={`${idPrefix}-authority`}
           name="authority"
           defaultValue={currentQuery.authority ?? ''}
-          className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+          className="mt-1.5 min-h-10 w-full rounded-lg border border-control bg-card px-3 text-sm text-ink"
         >
           <option value="">All Authorities</option>
           {AUTHORITIES_CATALOG.map((auth) => (
@@ -142,7 +142,7 @@ function FilterFormFields({
       <div>
         <label
           htmlFor={`${idPrefix}-region`}
-          className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+          className="block text-[11px] font-semibold uppercase tracking-wide text-ink-secondary"
         >
           State / Region
         </label>
@@ -150,7 +150,7 @@ function FilterFormFields({
           id={`${idPrefix}-region`}
           name="region"
           defaultValue={currentQuery.region ?? ''}
-          className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+          className="mt-1.5 min-h-10 w-full rounded-lg border border-control bg-card px-3 text-sm text-ink"
         >
           <option value="">All Regions</option>
           {REGION_OPTIONS.map((region) => (
@@ -165,7 +165,7 @@ function FilterFormFields({
         <div>
           <label
             htmlFor={`${idPrefix}-type`}
-            className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+            className="block text-[11px] font-semibold uppercase tracking-wide text-ink-secondary"
           >
             Opportunity Type
           </label>
@@ -173,7 +173,7 @@ function FilterFormFields({
             id={`${idPrefix}-type`}
             name="type"
             defaultValue={currentQuery.type ?? ''}
-            className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+            className="mt-1.5 min-h-10 w-full rounded-lg border border-control bg-card px-3 text-sm text-ink"
           >
             <option value="">All Types</option>
             {OPPORTUNITY_TYPES.map((t) => (
@@ -188,7 +188,7 @@ function FilterFormFields({
       <div>
         <label
           htmlFor={`${idPrefix}-status`}
-          className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+          className="block text-[11px] font-semibold uppercase tracking-wide text-ink-secondary"
         >
           Status
         </label>
@@ -196,7 +196,7 @@ function FilterFormFields({
           id={`${idPrefix}-status`}
           name="status"
           defaultValue={currentQuery.status ?? ''}
-          className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+          className="mt-1.5 min-h-10 w-full rounded-lg border border-control bg-card px-3 text-sm text-ink"
         >
           <option value="">Any Status</option>
           {LIFECYCLE_STATUSES.map((s) => (
@@ -210,7 +210,7 @@ function FilterFormFields({
       <div>
         <label
           htmlFor={`${idPrefix}-qualification`}
-          className="block text-xs font-semibold uppercase tracking-wide text-slate-700"
+          className="block text-[11px] font-semibold uppercase tracking-wide text-ink-secondary"
         >
           Qualification
         </label>
@@ -218,7 +218,7 @@ function FilterFormFields({
           id={`${idPrefix}-qualification`}
           name="qualification"
           defaultValue={currentQuery.qualification ?? ''}
-          className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+          className="mt-1.5 min-h-10 w-full rounded-lg border border-control bg-card px-3 text-sm text-ink"
         >
           <option value="">Any Qualification</option>
           {QUALIFICATION_OPTIONS.map((qual) => (
@@ -232,14 +232,14 @@ function FilterFormFields({
       <div className="flex flex-col gap-2 pt-2">
         <button
           type="submit"
-          className="min-h-11 w-full rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white hover:bg-blue-800"
+          className="min-h-11 w-full rounded-lg bg-ember px-4 text-sm font-semibold text-ink transition-colors hover:bg-ember-hover"
         >
           Apply Filters
         </button>
         <Link
           href={basePath}
           onClick={onSubmitClose}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-control bg-card px-4 text-sm font-medium text-ink-secondary hover:bg-subtle hover:text-ink"
         >
           Reset Filters
         </Link>
@@ -292,7 +292,7 @@ export function FilterChips({
         <Link
           key={entry.key}
           href={buildWithout(entry.key)}
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-900 hover:bg-blue-100"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-hairline bg-raised px-3 py-1 text-xs font-medium text-ink hover:bg-subtle"
         >
           <span>
             {entry.label}: <strong>{entry.value}</strong>
@@ -337,7 +337,7 @@ export function FilterPanel({
           onClick={() => setMobileOpen(true)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-filter-dialog"
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-control bg-card px-4 text-sm font-semibold text-ink hover:bg-subtle"
         >
           <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
           <span>Filter &amp; Sort</span>
@@ -356,14 +356,14 @@ export function FilterPanel({
           }}
           className="navik-dialog fixed inset-0 h-dvh w-dvw"
         >
-          <div className="ml-auto flex h-full w-full max-w-sm flex-col bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5">
-              <h2 className="text-base font-bold text-slate-900">Filter &amp; Sort</h2>
+          <div className="ml-auto flex h-full w-full max-w-sm flex-col border-l border-hairline bg-card shadow-xl">
+            <div className="flex items-center justify-between border-b border-hairline px-4 py-3.5">
+              <h2 className="text-base font-bold text-ink">Filter &amp; Sort</h2>
               <button
                 type="button"
                 onClick={closeMobile}
                 aria-label="Close filters"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-hairline text-ink-secondary hover:bg-subtle"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -385,9 +385,9 @@ export function FilterPanel({
       {/* Desktop persistent filter sidebar */}
       <aside
         aria-label="Opportunity filters"
-        className="hidden rounded-xl border border-slate-200 bg-white p-5 lg:block"
+        className="hidden rounded-xl border border-hairline bg-card p-5 lg:block"
       >
-        <h2 className="text-base font-bold text-slate-900">Filter &amp; Sort</h2>
+        <h2 className="text-sm font-semibold text-ink">Filter &amp; Sort</h2>
         <div className="mt-4">
           <FilterFormFields
             basePath={basePath}

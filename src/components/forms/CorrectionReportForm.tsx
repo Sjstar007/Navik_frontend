@@ -222,7 +222,7 @@ export function CorrectionReportForm({ defaultOpportunitySlug = '' }: Correction
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex min-h-12 items-center justify-center rounded-lg bg-ember px-6 text-sm font-semibold text-ink transition-colors hover:bg-ember-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? 'Submitting Report...' : 'Submit Correction Report'}
       </button>

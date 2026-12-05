@@ -36,19 +36,22 @@ export default function GuidesIndexPage() {
 
       <ul className="grid gap-4 md:grid-cols-2">
         {PREPARATION_GUIDES.map((guide) => (
-          <li key={guide.slug} className="rounded-xl border border-slate-200 bg-white p-6">
-            <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+          <li key={guide.slug} className="rounded-xl border border-hairline bg-card p-6">
+            <span className="rounded bg-raised px-2 py-0.5 text-xs font-semibold text-ink-secondary">
               {guide.category}
             </span>
-            <h2 className="mt-3 text-lg font-bold text-slate-900">
-              <Link href={`/guides/${guide.slug}`} className="hover:text-blue-800 hover:underline">
+            <h2 className="mt-3 text-lg font-bold text-ink">
+              <Link
+                href={`/guides/${guide.slug}`}
+                className="hover:text-ember-text hover:underline"
+              >
                 {guide.title}
               </Link>
             </h2>
-            <p className="mt-2 text-sm text-slate-700">{guide.summary}</p>
+            <p className="mt-2 text-sm text-ink-secondary">{guide.summary}</p>
             <Link
               href={`/guides/${guide.slug}`}
-              className="mt-4 inline-block text-sm font-semibold text-blue-800 hover:underline"
+              className="mt-4 inline-block text-sm font-semibold text-ember-text hover:underline"
             >
               Read guide &rarr;
             </Link>

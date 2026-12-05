@@ -1,16 +1,40 @@
 @import 'tailwindcss';
 
 :root {
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f9;
-  --color-text: #0f172a;
-  --color-text-muted: #475569;
-  --color-border: #cbd5e1;
-  --color-primary: #1d4ed8;
-  --color-primary-hover: #1e40af;
+  /* heydamir/unslop Warm Cream + Ember Orange Tokens */
+  --color-bg: #fdf6ec;
+  --color-surface: #fffdf9;
+  --color-surface-raised: #f4ead9;
+  --color-surface-subtle: #f7efe2;
+  --color-text: #1f1b16;
+  --color-text-secondary: #5e554a;
+  --color-text-muted: #7b7266;
+  --color-border-hairline: rgba(31, 27, 22, 0.09);
+  --color-border: rgba(31, 27, 22, 0.16);
+  --color-primary: #e8622c;
+  --color-primary-hover: #d4521f;
+  --color-primary-ink: #1f1b16;
+  --color-primary-text: #b54012;
   --color-accent: #0f766e;
-  --color-focus: #1d4ed8;
+  --color-accent-hover: #115e59;
+  --color-focus: #e8622c;
+  --shadow-soft: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --shadow-elevated: 0 10px 28px rgba(31, 27, 22, 0.07);
+}
+
+@theme inline {
+  --color-canvas: var(--color-bg);
+  --color-card: var(--color-surface);
+  --color-raised: var(--color-surface-raised);
+  --color-subtle: var(--color-surface-subtle);
+  --color-ink: var(--color-text);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+  --color-hairline: var(--color-border-hairline);
+  --color-control: var(--color-border);
+  --color-ember: var(--color-primary);
+  --color-ember-hover: var(--color-primary-hover);
+  --color-ember-text: var(--color-primary-text);
 }
 
 html {
@@ -28,11 +52,16 @@ body {
     Roboto,
     'Noto Sans',
     sans-serif;
-  line-height: 1.5;
+  line-height: 1.55;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 :where(a:any-link, button, input, select, textarea, summary):focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -56,8 +85,9 @@ body {
   background: var(--color-surface);
   color: var(--color-text);
   padding: 0.5rem 0.875rem;
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
   border: 2px solid var(--color-focus);
+  box-shadow: var(--shadow-elevated);
   font-weight: 600;
 }
 
@@ -80,7 +110,7 @@ body {
 
 .navik-breadcrumbs > ol > li + li::before {
   content: '/' / '';
-  color: #64748b;
+  color: var(--color-text-muted);
   font-weight: 400;
 }
 
@@ -95,7 +125,29 @@ dialog.navik-dialog {
 }
 
 dialog.navik-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(31, 27, 22, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+/* Accessible horizontal scroll-snap carousel */
+.navik-carousel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.navik-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.navik-carousel-slide {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -106,5 +158,9 @@ dialog.navik-dialog::backdrop {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .navik-carousel-track {
+    scroll-behavior: auto;
   }
 }

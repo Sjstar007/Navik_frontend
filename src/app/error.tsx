@@ -26,7 +26,7 @@ export default function GlobalError({
         <button
           type="button"
           onClick={reset}
-          className="min-h-11 rounded-lg bg-blue-700 px-5 text-sm font-semibold text-white hover:bg-blue-800"
+          className="min-h-11 rounded-lg bg-ember px-5 text-sm font-semibold text-ink hover:bg-ember-hover"
         >
           Try Again
         </button>

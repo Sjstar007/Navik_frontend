@@ -22,13 +22,13 @@ export default async function JobsPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3.5 text-sm">
-        <span className="font-semibold text-slate-700">State &amp; Central hubs:</span>
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-hairline bg-card p-3.5 text-sm">
+        <span className="font-semibold text-ink-secondary">State &amp; Central hubs:</span>
         {ALL_JOB_HUBS.map((item) => (
           <Link
             key={item.slug}
             href={item.href}
-            className="inline-flex min-h-9 items-center rounded-lg border border-slate-200 bg-slate-50 px-3 font-medium text-slate-800 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-900"
+            className="inline-flex min-h-9 items-center rounded-lg border border-hairline bg-subtle px-3 font-medium text-ink transition-colors hover:border-ember/50 hover:bg-card"
           >
             {item.shortTitle}
           </Link>

@@ -16,7 +16,7 @@ export function LastChecked({
 
   if (inline) {
     return (
-      <p className="text-xs text-slate-600">
+      <p className="text-xs text-ink-muted">
         <span>Human verified: {humanLabel}</span>
         {machineCheckedAt ? <span> &middot; Last checked: {machineLabel}</span> : null}
       </p>
@@ -24,14 +24,14 @@ export function LastChecked({
   }
 
   return (
-    <dl className="grid gap-2 text-xs text-slate-700 sm:grid-cols-2">
-      <div className="rounded-md bg-slate-50 px-3 py-2">
-        <dt className="font-semibold text-slate-800">Last human verified</dt>
-        <dd className="mt-0.5">{humanLabel}</dd>
+    <dl className="grid gap-3 border-t border-hairline pt-4 text-xs text-ink-secondary sm:grid-cols-2">
+      <div className="rounded-lg bg-subtle px-3.5 py-2.5">
+        <dt className="font-semibold text-ink-secondary">Last human verified</dt>
+        <dd className="tabular-nums mt-0.5 text-ink">{humanLabel}</dd>
       </div>
-      <div className="rounded-md bg-slate-50 px-3 py-2">
-        <dt className="font-semibold text-slate-800">Last machine checked</dt>
-        <dd className="mt-0.5">{machineLabel}</dd>
+      <div className="rounded-lg bg-subtle px-3.5 py-2.5">
+        <dt className="font-semibold text-ink-secondary">Last machine checked</dt>
+        <dd className="tabular-nums mt-0.5 text-ink">{machineLabel}</dd>
       </div>
     </dl>
   );

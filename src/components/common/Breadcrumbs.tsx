@@ -13,7 +13,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
   if (items.length === 0) return null;
 
   return (
-    <nav aria-label="Breadcrumbs" className="navik-breadcrumbs mb-5 text-sm text-slate-600">
+    <nav aria-label="Breadcrumbs" className="navik-breadcrumbs mb-5 text-xs text-ink-muted">
       <ol>
         {items.map((item, idx) => {
           const isCurrent = idx === items.length - 1;
@@ -24,8 +24,8 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                 aria-current={isCurrent ? 'page' : undefined}
                 className={
                   isCurrent
-                    ? 'font-semibold text-slate-900 underline decoration-slate-400 underline-offset-4'
-                    : 'hover:text-blue-800 hover:underline'
+                    ? 'font-semibold text-ink'
+                    : 'transition-colors hover:text-ember-text hover:underline'
                 }
               >
                 {item.label}

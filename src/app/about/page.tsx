@@ -51,7 +51,7 @@ export default function AboutPage() {
         <div className="pt-3">
           <Link
             href="/how-we-verify"
-            className="text-sm font-semibold text-blue-800 hover:underline"
+            className="text-sm font-semibold text-ember-text hover:underline"
           >
             Read how we verify notices &rarr;
           </Link>

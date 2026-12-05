@@ -5,12 +5,12 @@ export function SkeletonList({ count = 4 }: { count?: number }) {
   return (
     <div aria-busy="true" aria-label="Loading opportunities" className="space-y-4">
       {Array.from({ length: count }).map((_, idx) => (
-        <div key={idx} className="animate-pulse rounded-xl border border-slate-200 bg-white p-5">
-          <div className="h-4 w-28 rounded bg-slate-200" />
-          <div className="mt-3 h-5 w-3/4 rounded bg-slate-200" />
+        <div key={idx} className="animate-pulse rounded-xl border border-hairline bg-card p-5">
+          <div className="h-4 w-28 rounded bg-raised" />
+          <div className="mt-3 h-5 w-3/4 rounded bg-raised" />
           <div className="mt-3 flex gap-3">
-            <div className="h-4 w-24 rounded bg-slate-100" />
-            <div className="h-4 w-32 rounded bg-slate-100" />
+            <div className="h-4 w-24 rounded bg-subtle" />
+            <div className="h-4 w-32 rounded bg-subtle" />
           </div>
         </div>
       ))}
@@ -30,28 +30,28 @@ export function EmptyState({
   resetHref = '/updates',
 }: EmptyStateProps) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-      <SearchX className="mx-auto h-10 w-10 text-slate-400" aria-hidden="true" />
-      <h2 className="mt-3 text-lg font-semibold text-slate-900">{title}</h2>
-      <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">{description}</p>
+    <div className="rounded-xl border border-hairline bg-card p-8 text-center">
+      <SearchX className="mx-auto h-10 w-10 text-ink-muted" aria-hidden="true" />
+      <h2 className="mt-3 text-lg font-semibold text-ink">{title}</h2>
+      <p className="mx-auto mt-2 max-w-md text-sm text-ink-secondary">{description}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
         <Link
           href="/updates"
-          className="inline-flex min-h-11 items-center rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white hover:bg-blue-800"
+          className="inline-flex min-h-11 items-center rounded-lg bg-ember px-4 text-sm font-semibold text-ink hover:bg-ember-hover"
         >
           Browse Latest Updates
         </Link>
         {resetHref && resetHref !== '/updates' ? (
           <Link
             href={resetHref}
-            className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+            className="inline-flex min-h-11 items-center rounded-lg border border-control bg-card px-4 text-sm font-semibold text-ink hover:bg-subtle"
           >
             Clear Filters
           </Link>
         ) : (
           <Link
             href="/jobs"
-            className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+            className="inline-flex min-h-11 items-center rounded-lg border border-control bg-card px-4 text-sm font-semibold text-ink hover:bg-subtle"
           >
             Explore Jobs Hub
           </Link>
@@ -71,7 +71,7 @@ export function ErrorState({
   retryHref,
 }: ErrorStateProps) {
   return (
-    <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-rose-950">
+    <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50/80 p-6 text-rose-950">
       <div className="flex items-start gap-3">
         <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-700" aria-hidden="true" />
         <div>
@@ -80,7 +80,7 @@ export function ErrorState({
           {retryHref ? (
             <Link
               href={retryHref}
-              className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-rose-300 bg-white px-3.5 text-sm font-semibold text-rose-900 hover:bg-rose-100"
+              className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-rose-300 bg-card px-3.5 text-sm font-semibold text-rose-900 hover:bg-rose-100"
             >
               Try Again
             </Link>

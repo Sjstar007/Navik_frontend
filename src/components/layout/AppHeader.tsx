@@ -7,13 +7,9 @@ import { publicEnv } from '@/lib/env';
 import { MobileNav, type NavLinkItem } from './MobileNav';
 
 const PRIMARY_NAV_LINKS: NavLinkItem[] = [
-  { href: '/updates', label: 'Latest Updates' },
-  { href: '/jobs', label: 'Jobs' },
-  { href: '/exams', label: 'Exams' },
-  { href: '/admit-cards', label: 'Admit Cards' },
-  { href: '/results', label: 'Results' },
-  { href: '/scholarships', label: 'Scholarships' },
-  { href: '/schemes', label: 'Schemes' },
+  { href: '/#select-exam', label: 'Select Exam' },
+  { href: '/search', label: 'Search Exams' },
+  { href: '/authorities', label: 'Authorities' },
   { href: '/how-we-verify', label: 'How We Verify' },
 ];
 
@@ -22,32 +18,35 @@ export function AppHeader() {
   const appName = publicEnv.NEXT_PUBLIC_APP_NAME;
 
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="border-b border-slate-100 bg-slate-50">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs text-slate-700">
+    <header className="border-b border-hairline bg-card">
+      <div className="border-b border-hairline bg-canvas">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px] text-ink-secondary sm:px-6">
           <span>
-            <strong>Independent Information Platform</strong> — not a government website
+            <strong className="font-semibold text-ink">Independent Exam Discovery Platform</strong>{' '}
+            — not a government website
           </span>
           <Link
             href="/contact"
-            className="font-medium text-blue-800 underline decoration-blue-300 underline-offset-2 hover:text-blue-950"
+            className="font-medium text-ink underline decoration-ink-muted/50 underline-offset-2 transition-colors hover:text-ember-text hover:decoration-ember"
           >
             Report a correction
           </Link>
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2.5 rounded-lg pr-2 text-slate-950 hover:text-blue-800"
+          className="inline-flex min-h-10 items-center gap-2.5 rounded-lg pr-2 text-ink transition-opacity hover:opacity-85"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-700 text-white">
-            <Compass className="h-5 w-5" aria-hidden="true" />
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ember text-ink shadow-2xs">
+            <Compass className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-lg font-bold tracking-tight">{appName}</span>
-            <span className="text-[11px] font-medium text-slate-600">Public Opportunity Guide</span>
+          <span className="flex flex-col leading-none">
+            <span className="text-base font-bold tracking-tight">{appName}</span>
+            <span className="mt-0.5 text-[10px] font-medium tracking-wide text-ink-muted">
+              Verified Exam Directory
+            </span>
           </span>
         </Link>
 
@@ -55,16 +54,16 @@ export function AppHeader() {
           <ul className="flex items-center gap-1">
             {PRIMARY_NAV_LINKS.map((link) => {
               const isCurrent =
-                link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
+                link.href === '/#select-exam' ? pathname === '/' : pathname.startsWith(link.href);
               return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     aria-current={isCurrent ? 'page' : undefined}
-                    className={`inline-flex min-h-10 items-center rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
+                    className={`inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 text-sm transition-colors ${
                       isCurrent
-                        ? 'bg-blue-50 font-semibold text-blue-900 underline decoration-blue-700 decoration-2 underline-offset-4'
-                        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+                        ? 'bg-raised font-semibold text-ink'
+                        : 'font-medium text-ink-secondary hover:bg-subtle hover:text-ink'
                     }`}
                   >
                     {link.label}
@@ -75,7 +74,15 @@ export function AppHeader() {
           </ul>
         </nav>
 
-        <MobileNav links={PRIMARY_NAV_LINKS} appName={appName} />
+        <div className="flex items-center gap-2">
+          <Link
+            href="/contact"
+            className="hidden min-h-9 items-center rounded-full border border-control bg-card px-4 text-xs font-semibold text-ink transition-colors hover:border-ember/50 hover:bg-subtle lg:inline-flex"
+          >
+            Report Issue
+          </Link>
+          <MobileNav links={PRIMARY_NAV_LINKS} appName={appName} />
+        </div>
       </div>
     </header>
   );

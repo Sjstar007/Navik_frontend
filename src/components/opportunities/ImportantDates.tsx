@@ -14,35 +14,31 @@ export function ImportantDates({ opportunity }: ImportantDatesProps) {
   return (
     <section
       aria-labelledby="important-dates-heading"
-      className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
+      className="rounded-xl border border-hairline bg-card p-5 sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="important-dates-heading" className="text-lg font-bold text-slate-900">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3.5">
+        <h2 id="important-dates-heading" className="text-base font-bold text-ink sm:text-lg">
           Important Dates
         </h2>
-        <span className="text-xs font-medium text-slate-600">
-          Timezone: India Standard Time (IST)
-        </span>
+        <span className="text-xs font-medium text-ink-muted">India Standard Time (IST)</span>
       </div>
 
-      <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-lg bg-slate-50 p-3.5">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-            Notice / Source Issue Date
-          </dt>
-          <dd className="mt-1 text-sm font-semibold text-slate-900">
+      <dl className="divide-y divide-hairline text-sm">
+        <div className="grid gap-1 py-3 sm:grid-cols-[220px_1fr] sm:items-baseline sm:gap-4">
+          <dt className="text-xs font-medium text-ink-muted">Notice / Source Issue Date</dt>
+          <dd className="tabular-nums font-semibold text-ink">
             {sourcePublished ?? 'Not stated in the source'}
           </dd>
         </div>
 
-        <div className="rounded-lg bg-slate-50 p-3.5">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <div className="grid gap-1 py-3 sm:grid-cols-[220px_1fr] sm:items-baseline sm:gap-4">
+          <dt className="text-xs font-medium text-ink-muted">
             {opportunity.importantDateLabel ?? 'Primary Event / Deadline'}
           </dt>
-          <dd className="mt-1 text-sm font-semibold text-slate-900">
+          <dd className="tabular-nums font-semibold text-ink">
             {keyDate ?? 'Not stated in the source'}
             {opportunity.isTentative ? (
-              <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-950">
+              <span className="ml-2 inline-flex rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-950">
                 Tentative
               </span>
             ) : null}
@@ -50,20 +46,16 @@ export function ImportantDates({ opportunity }: ImportantDatesProps) {
         </div>
 
         {openDate ? (
-          <div className="rounded-lg bg-slate-50 p-3.5">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-              Application Opening
-            </dt>
-            <dd className="mt-1 text-sm font-semibold text-slate-900">{openDate}</dd>
+          <div className="grid gap-1 py-3 sm:grid-cols-[220px_1fr] sm:items-baseline sm:gap-4">
+            <dt className="text-xs font-medium text-ink-muted">Application Opening</dt>
+            <dd className="tabular-nums font-semibold text-ink">{openDate}</dd>
           </div>
         ) : null}
 
         {closeDate ? (
-          <div className="rounded-lg bg-slate-50 p-3.5">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-              Application Closing
-            </dt>
-            <dd className="mt-1 text-sm font-semibold text-slate-900">{closeDate}</dd>
+          <div className="grid gap-1 py-3 sm:grid-cols-[220px_1fr] sm:items-baseline sm:gap-4">
+            <dt className="text-xs font-medium text-ink-muted">Application Closing</dt>
+            <dd className="tabular-nums font-semibold text-ink">{closeDate}</dd>
           </div>
         ) : null}
       </dl>

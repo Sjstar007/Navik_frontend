@@ -34,16 +34,16 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Paginat
 
   return (
     <nav aria-label="Pagination" className="mt-8 flex items-center justify-between gap-4">
-      <div className="text-sm text-slate-600">
-        Page <span className="font-semibold text-slate-900">{page}</span> of{' '}
-        <span className="font-semibold text-slate-900">{totalPages}</span>
+      <div className="tabular-nums text-sm text-ink-secondary">
+        Page <span className="font-semibold text-ink">{page}</span> of{' '}
+        <span className="font-semibold text-ink">{totalPages}</span>
       </div>
 
       <div className="flex items-center gap-2">
         {hasPrev ? (
           <Link
             href={buildPageHref(basePath, searchParams, page - 1)}
-            className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
+            className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-control bg-card px-3.5 text-sm font-medium text-ink hover:bg-subtle"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             <span>Previous</span>
@@ -51,7 +51,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Paginat
         ) : (
           <span
             aria-disabled="true"
-            className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-3.5 text-sm font-medium text-slate-400"
+            className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-hairline bg-subtle px-3.5 text-sm font-medium text-ink-muted"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             <span>Previous</span>
@@ -61,7 +61,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Paginat
         {hasNext ? (
           <Link
             href={buildPageHref(basePath, searchParams, page + 1)}
-            className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
+            className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-control bg-card px-3.5 text-sm font-medium text-ink hover:bg-subtle"
           >
             <span>Next</span>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -69,7 +69,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Paginat
         ) : (
           <span
             aria-disabled="true"
-            className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-3.5 text-sm font-medium text-slate-400"
+            className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-hairline bg-subtle px-3.5 text-sm font-medium text-ink-muted"
           >
             <span>Next</span>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />

@@ -43,28 +43,28 @@ export default async function AuthoritiesIndexPage() {
         {authorities.map((auth) => (
           <li
             key={auth.slug}
-            className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5"
+            className="flex flex-col justify-between rounded-xl border border-hairline bg-card p-5"
           >
             <div>
-              <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+              <span className="rounded bg-raised px-2 py-0.5 text-xs font-semibold text-ink-secondary">
                 {auth.region}
               </span>
-              <h2 className="mt-2.5 text-lg font-bold text-slate-900">
+              <h2 className="mt-2.5 text-lg font-bold text-ink">
                 <Link
                   href={`/authorities/${auth.slug}`}
-                  className="hover:text-blue-800 hover:underline"
+                  className="hover:text-ember-text hover:underline"
                 >
                   {auth.name} ({auth.shortName})
                 </Link>
               </h2>
-              <p className="mt-1 text-xs font-medium text-slate-600">{auth.authorityType}</p>
-              <p className="mt-2 text-sm text-slate-700">{auth.description}</p>
+              <p className="mt-1 text-xs font-medium text-ink-muted">{auth.authorityType}</p>
+              <p className="mt-2 text-sm text-ink-secondary">{auth.description}</p>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3 text-xs">
               <Link
                 href={`/authorities/${auth.slug}`}
-                className="font-semibold text-blue-800 hover:underline"
+                className="font-semibold text-ember-text hover:underline"
               >
                 View updates &rarr;
               </Link>

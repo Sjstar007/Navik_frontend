@@ -364,6 +364,7 @@ export function AdminDashboard({ userEmail }: AdminDashboardProps) {
             />
           ) : section === 'exams' || section === 'queue' ? (
             <ExamsManagerTab
+              key={section === 'queue' ? 'queue' : 'exams'}
               authorities={authorities}
               initialEditId={jumpExamId}
               initialStatus={section === 'queue' ? 'NEEDS_REVIEW' : 'PUBLISHED'}

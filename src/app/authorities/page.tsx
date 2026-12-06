@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
+import { Pagination } from '@/components/common/Pagination';
 import { fetchAuthorities } from '@/lib/opportunities-service';
 
 export const dynamic = 'force-dynamic';
@@ -14,8 +15,22 @@ export const metadata: Metadata = {
   alternates: { canonical: '/authorities' },
 };
 
-export default async function AuthoritiesIndexPage() {
+const AUTHORITIES_PAGE_SIZE = 24;
+
+export default async function AuthoritiesIndexPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ page?: string | string[] }>;
+}) {
+  const sp = (await searchParams) ?? {};
+  const rawPage = Number(Array.isArray(sp.page) ? sp.page[0] : (sp.page ?? 1));
   const authorities = await fetchAuthorities();
+  const totalPages = Math.max(1, Math.ceil(authorities.length / AUTHORITIES_PAGE_SIZE));
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+  const pagedAuthorities = authorities.slice(
+    (page - 1) * AUTHORITIES_PAGE_SIZE,
+    page * AUTHORITIES_PAGE_SIZE,
+  );
 
   return (
     <div className="space-y-6">
@@ -40,7 +55,7 @@ export default async function AuthoritiesIndexPage() {
       </div>
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {authorities.map((auth) => (
+        {pagedAuthorities.map((auth) => (
           <li
             key={auth.slug}
             className="flex flex-col justify-between rounded-xl border border-hairline bg-card p-5"
@@ -81,6 +96,8 @@ export default async function AuthoritiesIndexPage() {
           </li>
         ))}
       </ul>
+
+      <Pagination basePath="/authorities" searchParams={{}} page={page} totalPages={totalPages} />
 
       <DisclaimerNotice />
     </div>

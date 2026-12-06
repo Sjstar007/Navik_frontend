@@ -85,7 +85,7 @@ function toCardDto(item: OpportunityDetailDto): OpportunityCardDto {
 
 function filterSampleOpportunities(params: OpportunityQueryParams): PaginatedOpportunitiesResponse {
   const page = Math.max(1, params.page ?? 1);
-  const pageSize = Math.min(24, Math.max(1, params.pageSize ?? 12));
+  const pageSize = Math.min(100, Math.max(1, params.pageSize ?? 12));
 
   let filtered = SAMPLE_OPPORTUNITIES.filter((item) => item.publicationStatus === 'PUBLISHED');
 

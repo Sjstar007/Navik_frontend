@@ -2,10 +2,13 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { Megaphone, Pause, Play, Plus, Trash2 } from 'lucide-react';
+import { ClientPagination } from '@/components/common/ClientPagination';
 import { adminProxyFetch, type AdminCampaignItem } from './admin-types';
 
 export function CampaignsManagerTab({ onChanged }: { onChanged: () => void }) {
   const [campaigns, setCampaigns] = useState<AdminCampaignItem[]>([]);
+  const [page, setPage] = useState(1);
+  const campaignPageSize = 10;
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -250,7 +253,7 @@ export function CampaignsManagerTab({ onChanged }: { onChanged: () => void }) {
             labelled sponsored resource.
           </div>
         ) : (
-          campaigns.map((c) => (
+          campaigns.slice((page - 1) * campaignPageSize, page * campaignPageSize).map((c) => (
             <article
               key={c.id}
               className="flex flex-col justify-between rounded-2xl border border-hairline bg-card p-5 text-xs"
@@ -312,6 +315,17 @@ export function CampaignsManagerTab({ onChanged }: { onChanged: () => void }) {
           ))
         )}
       </div>
+
+      {campaigns.length > 0 ? (
+        <ClientPagination
+          page={page}
+          totalPages={Math.max(1, Math.ceil(campaigns.length / campaignPageSize))}
+          totalItems={campaigns.length}
+          pageSize={campaignPageSize}
+          itemLabel="campaigns"
+          onPageChange={setPage}
+        />
+      ) : null}
     </div>
   );
 }

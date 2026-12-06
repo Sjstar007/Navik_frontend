@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
+import { Pagination } from '@/components/common/Pagination';
 import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
 import { OpportunityList } from '@/components/opportunities/OpportunityList';
 import { fetchOpportunities } from '@/lib/opportunities-service';
@@ -56,12 +57,23 @@ export async function generateMetadata({
   };
 }
 
-export default async function ExamDetailHubPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function ExamDetailHubPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ page?: string | string[] }>;
+}) {
+  const [{ slug }, sp] = await Promise.all([
+    params,
+    searchParams ?? Promise.resolve({} as { page?: string | string[] }),
+  ]);
   const exam = EXAM_HUBS[slug];
   if (!exam) notFound();
 
-  const result = await fetchOpportunities({ q: exam.query, pageSize: 12 });
+  const rawPage = Number(Array.isArray(sp.page) ? sp.page[0] : (sp.page ?? 1));
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+  const result = await fetchOpportunities({ q: exam.query, page, pageSize: 12 });
 
   return (
     <div className="space-y-6">
@@ -86,6 +98,13 @@ export default async function ExamDetailHubPage({ params }: { params: Promise<{ 
       {result.isSampleData ? <SamplePreviewBanner /> : null}
 
       <OpportunityList items={result.items} apiError={result.apiError} resetHref="/exams" />
+
+      <Pagination
+        basePath={`/exams/${slug}`}
+        searchParams={{}}
+        page={result.page}
+        totalPages={result.totalPages}
+      />
 
       <DisclaimerNotice />
     </div>

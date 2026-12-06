@@ -17,6 +17,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { StatusBadge } from '@/components/common/StatusBadge';
+import { ClientPagination } from '@/components/common/ClientPagination';
 import { formatIstDate, getOpportunityTypeLabel } from '@/lib/formatters';
 import type { OpportunityCardDto } from '@/types/opportunity';
 
@@ -129,13 +130,17 @@ function renderHeroTileIcon(id: ExamCategoryId) {
 
 interface HomeExamExperienceProps {
   exams: OpportunityCardDto[];
+  totalPublishedCount?: number;
   authoritiesCount: number;
   searchSlot: ReactNode;
   bannerSlot?: ReactNode;
 }
 
+const HOME_PAGE_SIZE = 12;
+
 export function HomeExamExperience({
   exams,
+  totalPublishedCount,
   authoritiesCount,
   searchSlot,
   bannerSlot,
@@ -143,6 +148,7 @@ export function HomeExamExperience({
   const [selectedCategory, setSelectedCategory] = useState<ExamCategoryId>('all');
   const [selectedRegion, setSelectedRegion] = useState<string>('All States');
   const [filterText, setFilterText] = useState<string>('');
+  const [page, setPage] = useState<number>(1);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<ExamCategoryId, number> = {
@@ -180,9 +186,17 @@ export function HomeExamExperience({
     });
   }, [exams, filterText, selectedCategory, selectedRegion]);
 
+  const totalFilteredPages = Math.max(1, Math.ceil(filteredExams.length / HOME_PAGE_SIZE));
+  const currentPage = Math.min(page, totalFilteredPages);
+  const pagedExams = useMemo(
+    () => filteredExams.slice((currentPage - 1) * HOME_PAGE_SIZE, currentPage * HOME_PAGE_SIZE),
+    [currentPage, filteredExams],
+  );
+
   const handleHeroTileClick = (categoryId: ExamCategoryId) => {
     setSelectedCategory(categoryId);
     setSelectedRegion('All States');
+    setPage(1);
     const target = document.getElementById('select-exam');
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -228,8 +242,10 @@ export function HomeExamExperience({
               </span>
               <div>
                 <p className="text-sm font-semibold text-ink">
-                  <span className="tabular-nums font-bold">{exams.length}</span> verified exams
-                  listed
+                  <span className="tabular-nums font-bold">
+                    {totalPublishedCount ?? exams.length}
+                  </span>{' '}
+                  verified exams listed
                 </p>
                 <p className="text-xs text-ink-secondary">
                   Synced directly from Navik official notice records
@@ -352,7 +368,10 @@ export function HomeExamExperience({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    setPage(1);
+                  }}
                   className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-2 py-3 text-sm transition-colors ${
                     isActive
                       ? 'border-ember font-semibold text-ink'
@@ -387,7 +406,10 @@ export function HomeExamExperience({
                   key={region}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setSelectedRegion(region)}
+                  onClick={() => {
+                    setSelectedRegion(region);
+                    setPage(1);
+                  }}
                   className={`inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
                     active
                       ? 'border-ember bg-[#FDECE4] font-semibold text-ink'
@@ -412,7 +434,10 @@ export function HomeExamExperience({
               id="select-exam-filter"
               type="search"
               value={filterText}
-              onChange={(e) => setFilterText(e.target.value)}
+              onChange={(e) => {
+                setFilterText(e.target.value);
+                setPage(1);
+              }}
               placeholder="Filter exam list..."
               className="min-h-9 w-full rounded-lg border border-control bg-subtle pr-3 pl-8 text-xs text-ink placeholder:text-ink-muted focus:border-ember focus:bg-card"
             />
@@ -435,53 +460,64 @@ export function HomeExamExperience({
         </div>
 
         {/* Exam Selection Cards Grid (unslopped from s3.png) */}
-        {filteredExams.length > 0 ? (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredExams.map((exam) => {
-              const keyDate = formatIstDate(exam.importantDate ?? exam.applicationCloseAt);
-              const monogram = getAuthorityMonogram(exam);
-              return (
-                <li key={exam.id}>
-                  <Link
-                    href={`/opportunities/${exam.slug}`}
-                    className="group flex h-full flex-col justify-between rounded-2xl border border-hairline bg-card p-5 transition-all duration-150 hover:border-ember/50 hover:shadow-[0_10px_28px_rgba(31,27,22,0.06)]"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex h-9 min-w-9 items-center justify-center rounded-xl border border-hairline bg-raised px-2 text-[11px] font-bold tracking-wide text-ink">
-                          {monogram}
-                        </span>
-                        <StatusBadge status={exam.lifecycleStatus} />
+        {pagedExams.length > 0 ? (
+          <>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {pagedExams.map((exam) => {
+                const keyDate = formatIstDate(exam.importantDate ?? exam.applicationCloseAt);
+                const monogram = getAuthorityMonogram(exam);
+                return (
+                  <li key={exam.id}>
+                    <Link
+                      href={`/opportunities/${exam.slug}`}
+                      className="group flex h-full flex-col justify-between rounded-2xl border border-hairline bg-card p-5 transition-all duration-150 hover:border-ember/50 hover:shadow-[0_10px_28px_rgba(31,27,22,0.06)]"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex h-9 min-w-9 items-center justify-center rounded-xl border border-hairline bg-raised px-2 text-[11px] font-bold tracking-wide text-ink">
+                            {monogram}
+                          </span>
+                          <StatusBadge status={exam.lifecycleStatus} />
+                        </div>
+
+                        <h3 className="mt-3.5 line-clamp-2 text-base font-semibold leading-snug text-ink transition-colors group-hover:text-ember-text">
+                          {exam.title}
+                        </h3>
+
+                        <p className="mt-1.5 text-xs font-medium text-ink-secondary">
+                          {exam.authorityName} &middot; {exam.region}
+                        </p>
                       </div>
 
-                      <h3 className="mt-3.5 line-clamp-2 text-base font-semibold leading-snug text-ink transition-colors group-hover:text-ember-text">
-                        {exam.title}
-                      </h3>
+                      <div className="mt-4 flex items-center justify-between border-t border-hairline pt-3 text-xs">
+                        <span className="tabular-nums text-ink-muted">
+                          {keyDate
+                            ? `${exam.importantDateLabel ?? 'Key date'}: ${keyDate}`
+                            : getOpportunityTypeLabel(exam.opportunityType)}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-ember-text">
+                          <span>Details</span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
 
-                      <p className="mt-1.5 text-xs font-medium text-ink-secondary">
-                        {exam.authorityName} &middot; {exam.region}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between border-t border-hairline pt-3 text-xs">
-                      <span className="tabular-nums text-ink-muted">
-                        {keyDate
-                          ? `${exam.importantDateLabel ?? 'Key date'}: ${keyDate}`
-                          : getOpportunityTypeLabel(exam.opportunityType)}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-ember-text">
-                        <span>Details</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+            <ClientPagination
+              page={currentPage}
+              totalPages={totalFilteredPages}
+              totalItems={filteredExams.length}
+              pageSize={HOME_PAGE_SIZE}
+              itemLabel="exams"
+              onPageChange={setPage}
+            />
+          </>
         ) : (
           <div className="rounded-2xl border border-hairline bg-card p-8 text-center">
             <p className="text-base font-semibold text-ink">No matching exams found</p>

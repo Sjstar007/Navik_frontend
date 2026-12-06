@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const [examsResult, authorities, activeCampaigns] = await Promise.all([
-    fetchOpportunities({ sort: 'updated', pageSize: 50 }),
+    fetchOpportunities({ sort: 'updated', pageSize: 100 }),
     fetchAuthorities(),
     fetchActiveCampaigns('HOMEPAGE_SPONSORED'),
   ]);
@@ -30,6 +30,7 @@ export default async function HomePage() {
     <div className="space-y-12">
       <HomeExamExperience
         exams={examItems}
+        totalPublishedCount={examsResult.total}
         authoritiesCount={authoritiesCount}
         searchSlot={<GlobalSearch showSuggestions inputId="home-search-input" />}
         bannerSlot={examsResult.isSampleData ? <SamplePreviewBanner /> : undefined}

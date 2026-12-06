@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 import { OfficialSourceLink } from '@/components/common/OfficialLinks';
+import { Pagination } from '@/components/common/Pagination';
 import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
 import { OpportunityList } from '@/components/opportunities/OpportunityList';
 import {
@@ -31,14 +32,22 @@ export async function generateMetadata({
 
 export default async function AuthorityDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ page?: string | string[] }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, sp] = await Promise.all([
+    params,
+    searchParams ?? Promise.resolve({} as { page?: string | string[] }),
+  ]);
+  const rawPage = Number(Array.isArray(sp.page) ? sp.page[0] : (sp.page ?? 1));
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+
   const [authority, allAuthorities, opportunities] = await Promise.all([
     fetchAuthorityBySlug(slug),
     fetchAuthorities(),
-    fetchOpportunities({ authority: slug, pageSize: 12 }),
+    fetchOpportunities({ authority: slug, page, pageSize: 12 }),
   ]);
 
   if (!authority) {
@@ -99,6 +108,12 @@ export default async function AuthorityDetailPage({
           items={opportunities.items}
           apiError={opportunities.apiError}
           resetHref="/updates"
+        />
+        <Pagination
+          basePath={`/authorities/${authority.slug}`}
+          searchParams={{}}
+          page={opportunities.page}
+          totalPages={opportunities.totalPages}
         />
       </section>
 

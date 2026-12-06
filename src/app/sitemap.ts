@@ -3,6 +3,7 @@ import {
   ALL_JOB_HUBS,
   AUTHORITIES_CATALOG,
   CATEGORY_HUBS,
+  EXAM_DETAIL_HUBS,
   PREPARATION_GUIDES,
 } from '@/lib/catalog-config';
 import { publicEnv } from '@/lib/env';
@@ -15,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const [opportunitiesRes, liveAuthorities] = await Promise.all([
-    fetchAllPublishedOpportunities(10),
+    fetchAllPublishedOpportunities(100),
     fetchAuthorities(),
   ]);
 
@@ -34,13 +35,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const categoryPaths = Object.values(CATEGORY_HUBS).map((hub) => hub.href);
   const jobHubPaths = ALL_JOB_HUBS.map((hub) => hub.href);
+  const examHubPaths = Object.keys(EXAM_DETAIL_HUBS).map((slug) => `/exams/${slug}`);
   const guidePaths = PREPARATION_GUIDES.map((guide) => `/guides/${guide.slug}`);
 
   const authorityList = liveAuthorities.length > 0 ? liveAuthorities : AUTHORITIES_CATALOG;
   const authorityPaths = authorityList.map((auth) => `/authorities/${auth.slug}`);
 
   const staticEntries: MetadataRoute.Sitemap = Array.from(
-    new Set([...staticPaths, ...categoryPaths, ...jobHubPaths, ...authorityPaths, ...guidePaths]),
+    new Set([
+      ...staticPaths,
+      ...categoryPaths,
+      ...jobHubPaths,
+      ...examHubPaths,
+      ...authorityPaths,
+      ...guidePaths,
+    ]),
   ).map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: now,

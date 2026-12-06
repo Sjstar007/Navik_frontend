@@ -14,7 +14,6 @@ import type {
 } from '@/types/opportunity';
 
 const ABBREVIATION_SYNONYMS: Record<string, string[]> = {
-  ssc: ['staff selection commission', 'cgl', 'chsl', 'mts'],
   cgl: ['combined graduate level', 'ssc'],
   ibps: ['banking', 'institute of banking personnel selection'],
   sbi: ['state bank of india', 'banking'],
@@ -51,6 +50,7 @@ function matchesSearchQuery(item: OpportunityDetailDto, rawQuery: string): boole
     .toLowerCase();
 
   return tokens.every((token) => {
+    if (token === 'ssc') return item.authoritySlug.toLowerCase() === 'ssc';
     if (matchesWordOrPhrase(searchableText, token)) return true;
     const aliases = ABBREVIATION_SYNONYMS[token];
     return aliases ? aliases.some((alias) => matchesWordOrPhrase(searchableText, alias)) : false;
@@ -286,24 +286,13 @@ export async function fetchActiveCampaigns(
 
 export async function submitCorrectionReport(
   payload: CorrectionReportPayload,
-): Promise<{ status: 'submitted' | 'preview'; message: string }> {
-  try {
-    await apiFetch('/correction-reports', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    });
-    return {
-      status: 'submitted',
-      message: 'Thank you. Your correction report has been recorded for editorial review.',
-    };
-  } catch (error) {
-    if (isSamplePreviewEnabled()) {
-      return {
-        status: 'preview',
-        message:
-          'Preview mode: validation passed. Connect the backend POST /api/v1/correction-reports endpoint to persist submissions.',
-      };
-    }
-    throw error;
-  }
+): Promise<{ status: 'submitted'; message: string }> {
+  await apiFetch('/correction-reports', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  return {
+    status: 'submitted',
+    message: 'Thank you. Your correction report has been recorded for editorial review.',
+  };
 }

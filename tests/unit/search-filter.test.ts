@@ -21,6 +21,11 @@ describe('Sample Fallback Search & Abbreviation Filtering', () => {
     expect(result.items[0]?.authoritySlug).toBe('ibps');
   });
 
+  it('searching "SSC" excludes state commissions with similar names', async () => {
+    const result = await fetchOpportunities({ q: 'SSC' });
+    expect(result.items.map((item) => item.authoritySlug)).toEqual(['ssc']);
+  });
+
   it('searching "SSC CGL" narrows to SSC CGL sample record', async () => {
     const result = await fetchOpportunities({ q: 'SSC CGL' });
     expect(result.items).toHaveLength(1);

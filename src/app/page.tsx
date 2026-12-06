@@ -1,3 +1,4 @@
+import { ErrorState } from '@/components/common/States';
 import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
 import { HomeExamExperience } from '@/components/opportunities/HomeExamExperience';
@@ -18,6 +19,15 @@ export default async function HomePage() {
     fetchAuthorities(),
     fetchActiveCampaigns('HOMEPAGE_SPONSORED'),
   ]);
+
+  if (examsResult.apiError) {
+    return (
+      <main id="main-heading">
+        <h1 className="sr-only">Navik Exam Directory</h1>
+        <ErrorState retryHref="/" />
+      </main>
+    );
+  }
 
   // Focus right now on exams & competitive recruitment notices (hide schemes/scholarships clutter)
   const examItems = examsResult.items.filter(

@@ -1,9 +1,15 @@
 import Link from 'next/link';
 import { AlertCircle, SearchX } from 'lucide-react';
 
-export function SkeletonList({ count = 4 }: { count?: number }) {
+export function SkeletonList({
+  count = 4,
+  label = 'Loading opportunities',
+}: {
+  count?: number;
+  label?: string;
+}) {
   return (
-    <div aria-busy="true" aria-label="Loading opportunities" className="space-y-4">
+    <div aria-busy="true" aria-label={label} className="space-y-4">
       {Array.from({ length: count }).map((_, idx) => (
         <div key={idx} className="animate-pulse rounded-xl border border-hairline bg-card p-5">
           <div className="h-4 w-28 rounded bg-raised" />

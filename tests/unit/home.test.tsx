@@ -6,16 +6,18 @@ import { SAMPLE_OPPORTUNITIES } from '@/lib/sample-data';
 
 vi.mock('@/lib/opportunities-service', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/lib/opportunities-service')>();
+  const getMockResult = () => ({
+    items: SAMPLE_OPPORTUNITIES,
+    total: SAMPLE_OPPORTUNITIES.length,
+    page: 1,
+    pageSize: 50,
+    totalPages: 1,
+    isSampleData: false,
+  });
   return {
     ...actual,
-    fetchOpportunities: vi.fn().mockImplementation(async () => ({
-      items: SAMPLE_OPPORTUNITIES,
-      total: SAMPLE_OPPORTUNITIES.length,
-      page: 1,
-      pageSize: 50,
-      totalPages: 1,
-      isSampleData: false,
-    })),
+    fetchOpportunities: vi.fn().mockImplementation(async () => getMockResult()),
+    fetchAllPublishedOpportunities: vi.fn().mockImplementation(async () => getMockResult()),
     fetchUpcomingEvents: vi.fn().mockResolvedValue([]),
     fetchAuthorities: vi.fn().mockResolvedValue([]),
     fetchActiveCampaigns: vi.fn().mockResolvedValue([]),

@@ -18,6 +18,7 @@ vi.mock('@/lib/opportunities-service', async (importOriginal) => {
     ...actual,
     fetchOpportunities: vi.fn().mockImplementation(async () => getMockResult()),
     fetchAllPublishedOpportunities: vi.fn().mockImplementation(async () => getMockResult()),
+    fetchHomeSummary: vi.fn().mockResolvedValue(null),
     fetchUpcomingEvents: vi.fn().mockResolvedValue([]),
     fetchAuthorities: vi.fn().mockResolvedValue([]),
     fetchActiveCampaigns: vi.fn().mockResolvedValue([]),
@@ -31,7 +32,7 @@ describe('AvsarPath Frontend HomePage', () => {
   });
 
   it('renders the focused Exam Discovery homepage with search, categories, HotTopicsCarousel, and disclaimer', async () => {
-    const pageUi = await HomePage();
+    const pageUi = await HomePage({ searchParams: Promise.resolve({}) });
     render(pageUi);
 
     expect(
@@ -42,8 +43,8 @@ describe('AvsarPath Frontend HomePage', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('search')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Select Your Exam/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /All India/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Madhya Pradesh/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^All India/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Madhya Pradesh/i })).toBeInTheDocument();
     expect(screen.getByText(/Independent information platform/i)).toBeInTheDocument();
 
     // Verify category tab interaction filters exam cards without crashing

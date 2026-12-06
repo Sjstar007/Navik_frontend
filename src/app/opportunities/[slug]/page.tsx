@@ -20,7 +20,7 @@ import {
   getOpportunityTypeLabel,
 } from '@/lib/formatters';
 import { fetchOpportunities, fetchOpportunityBySlug } from '@/lib/opportunities-service';
-import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, buildMetaDescription, sanitizePublicSummary } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,15 +48,21 @@ export async function generateMetadata({
     return { title: 'Exam Not Found' };
   }
 
+  const cleanDescription = buildMetaDescription(item.summary, {
+    title: item.title,
+    authorityName: item.authorityName,
+    region: item.region,
+  });
+
   return {
     title: item.title,
-    description: item.summary,
+    description: cleanDescription,
     alternates: { canonical: `/opportunities/${item.slug}` },
     robots: item.isSamplePreview ? { index: false, follow: false } : undefined,
     openGraph: {
       url: `/opportunities/${item.slug}`,
       title: `${item.title} - AvsarPath`,
-      description: item.summary,
+      description: cleanDescription,
       type: 'article',
     },
   };
@@ -82,20 +88,37 @@ export default async function OpportunityDetailPage({
     .filter((entry) => entry.slug !== item.slug)
     .slice(0, 3);
 
-  const isEligibleOpenJob =
+  const cleanSummary = sanitizePublicSummary(item.summary, {
+    title: item.title,
+    authorityName: item.authorityName,
+    region: item.region,
+  });
+
+  const isRecruitmentJob =
     !item.isSamplePreview &&
     item.publicationStatus === 'PUBLISHED' &&
-    item.opportunityType === 'JOB' &&
-    item.lifecycleStatus === 'APPLICATION_OPEN' &&
-    Boolean(item.publishedAt);
+    item.lifecycleStatus !== 'CANCELLED' &&
+    (item.opportunityType === 'JOB' ||
+      item.opportunityType === 'APPRENTICESHIP' ||
+      item.opportunityType === 'INTERNSHIP' ||
+      item.opportunityType === 'FELLOWSHIP' ||
+      /\b(recruitment|vacancy|vacancies|post|constable|officer|teacher|nurse|engineer|clerk|apprentice|sub-inspector|headmaster|principal)\b/i.test(
+        item.title,
+      ));
 
-  const jobPostingJsonLd = isEligibleOpenJob
+  const fallbackCycleDate =
+    item.noticeYear && item.noticeYear < 2026
+      ? `${item.noticeYear}-01-01T00:00:00.000Z`
+      : (item.publishedAt ?? item.updatedAt);
+  const schemaDatePosted = item.sourcePublishedAt ?? fallbackCycleDate;
+
+  const jobPostingJsonLd = isRecruitmentJob
     ? {
         '@context': 'https://schema.org',
         '@type': 'JobPosting',
         title: item.title,
-        description: item.summary,
-        datePosted: item.publishedAt,
+        description: cleanSummary,
+        datePosted: schemaDatePosted,
         validThrough: item.applicationCloseAt ?? undefined,
         employmentType: 'FULL_TIME',
         hiringOrganization: {
@@ -127,7 +150,6 @@ export default async function OpportunityDetailPage({
 
   const keyDate = formatIstDate(item.importantDate ?? item.applicationCloseAt);
   const openDate = formatIstDate(item.applicationOpenAt);
-  const publishedAtDate = formatIstDate(item.publishedAt);
   const sourcePublished = formatIstDate(item.sourcePublishedAt);
   const verifiedAt = formatIstDateTime(item.humanVerifiedAt);
   const feeHeadline = extractHeadlineMetric(item.feeSummary, 'See notice');
@@ -204,14 +226,24 @@ export default async function OpportunityDetailPage({
               </span>
             </>
           ) : null}
-          {publishedAtDate ? (
+          {sourcePublished ? (
             <>
               <span aria-hidden="true" className="text-ink-muted">
                 &bull;
               </span>
               <span>
-                Published:{' '}
-                <strong className="tabular-nums font-medium text-ink">{publishedAtDate}</strong>
+                Notice date:{' '}
+                <strong className="tabular-nums font-medium text-ink">{sourcePublished}</strong>
+              </span>
+            </>
+          ) : item.noticeYear ? (
+            <>
+              <span aria-hidden="true" className="text-ink-muted">
+                &bull;
+              </span>
+              <span>
+                Cycle:{' '}
+                <strong className="tabular-nums font-medium text-ink">{item.noticeYear}</strong>
               </span>
             </>
           ) : null}
@@ -339,7 +371,7 @@ export default async function OpportunityDetailPage({
               Exam Overview &amp; Selection Process
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
-              {item.summary}
+              {cleanSummary}
             </p>
           </section>
 

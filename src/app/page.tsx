@@ -1,17 +1,23 @@
 import type { Metadata } from 'next';
-import { ErrorState } from '@/components/common/States';
 import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
+import { Pagination } from '@/components/common/Pagination';
 import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
-import { HomeExamExperience } from '@/components/opportunities/HomeExamExperience';
+import { ErrorState } from '@/components/common/States';
+import {
+  HomeExamExperience,
+  type ExamCategoryId,
+} from '@/components/opportunities/HomeExamExperience';
 import { HotTopicsCarousel } from '@/components/opportunities/HotTopicsCarousel';
+import type { RawSearchParams } from '@/components/opportunities/ListingHubView';
 import { SponsoredCarousel } from '@/components/opportunities/SponsoredCarousel';
 import { GlobalSearch } from '@/components/search/GlobalSearch';
 import { AUTHORITIES_CATALOG } from '@/lib/catalog-config';
 import { publicEnv } from '@/lib/env';
 import {
   fetchActiveCampaigns,
-  fetchAllPublishedOpportunities,
   fetchAuthorities,
+  fetchHomeSummary,
+  fetchOpportunities,
 } from '@/lib/opportunities-service';
 import { buildWebsiteAndOrganizationJsonLd } from '@/lib/seo';
 
@@ -30,10 +36,51 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomePage() {
-  const [examsResult, authorities, activeCampaigns] = await Promise.all([
-    fetchAllPublishedOpportunities(),
+const VALID_CATEGORIES = new Set<ExamCategoryId>([
+  'all',
+  'psc-central',
+  'entrance-board',
+  'police',
+  'teaching-health',
+]);
+
+function readParam(val: string | string[] | undefined): string | undefined {
+  return Array.isArray(val) ? val[0] : val;
+}
+
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<RawSearchParams>;
+}) {
+  const sp = (await (searchParams ?? Promise.resolve({}))) as RawSearchParams;
+  const rawPage = Number(readParam(sp.page) ?? 1);
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+
+  const rawCategory = (readParam(sp.category) ?? 'all') as ExamCategoryId;
+  const activeCategory: ExamCategoryId = VALID_CATEGORIES.has(rawCategory) ? rawCategory : 'all';
+
+  const rawRegion = readParam(sp.region)?.trim();
+  const activeRegion = rawRegion && rawRegion.length > 0 ? rawRegion : 'All States';
+
+  const [examsResult, summary, authorities, hotTopicsResult, activeCampaigns] = await Promise.all([
+    fetchOpportunities({
+      sort: 'updated',
+      excludeTypes: 'SCHEME,SCHOLARSHIP',
+      homeCategory: activeCategory !== 'all' ? activeCategory : undefined,
+      region: activeRegion !== 'All States' ? activeRegion : undefined,
+      page,
+      pageSize: 24,
+    }),
+    fetchHomeSummary(),
     fetchAuthorities(),
+    fetchOpportunities({
+      status: 'APPLICATION_OPEN',
+      sort: 'deadline',
+      excludeTypes: 'SCHEME,SCHOLARSHIP',
+      page: 1,
+      pageSize: 8,
+    }),
     fetchActiveCampaigns('HOMEPAGE_SPONSORED'),
   ]);
 
@@ -46,29 +93,20 @@ export default async function HomePage() {
     );
   }
 
-  // Focus right now on exams & competitive recruitment notices (hide schemes/scholarships clutter)
   const examItems = examsResult.items.filter(
     (item) => item.opportunityType !== 'SCHEME' && item.opportunityType !== 'SCHOLARSHIP',
   );
-
-  const nowMs = Date.now();
-  const hotTopics = [...examItems]
-    .filter((item) => {
-      if (item.lifecycleStatus === 'APPLICATION_OPEN') return true;
-      if (item.applicationCloseAt && new Date(item.applicationCloseAt).getTime() >= nowMs) {
-        return true;
-      }
-      return false;
-    })
-    .sort((a, b) => {
-      const aClose = a.applicationCloseAt ? new Date(a.applicationCloseAt).getTime() : Infinity;
-      const bClose = b.applicationCloseAt ? new Date(b.applicationCloseAt).getTime() : Infinity;
-      return aClose - bClose;
-    })
+  const hotTopics = hotTopicsResult.items
+    .filter((item) => item.opportunityType !== 'SCHEME' && item.opportunityType !== 'SCHOLARSHIP')
     .slice(0, 8);
 
   const authoritiesCount = authorities.length > 0 ? authorities.length : AUTHORITIES_CATALOG.length;
   const structuredData = buildWebsiteAndOrganizationJsonLd();
+
+  const paginationSearchParams: Record<string, string | undefined> = {
+    category: activeCategory !== 'all' ? activeCategory : undefined,
+    region: activeRegion !== 'All States' ? activeRegion : undefined,
+  };
 
   return (
     <div className="space-y-12">
@@ -79,10 +117,23 @@ export default async function HomePage() {
 
       <HomeExamExperience
         exams={examItems}
-        totalPublishedCount={examsResult.total}
+        summary={summary}
+        activeCategory={activeCategory}
+        activeRegion={activeRegion}
+        totalMatchingCount={examsResult.total}
+        totalExamsCount={summary?.examsOnlyTotal ?? examsResult.total}
         authoritiesCount={authoritiesCount}
         searchSlot={<GlobalSearch showSuggestions inputId="home-search-input" />}
         bannerSlot={examsResult.isSampleData ? <SamplePreviewBanner /> : undefined}
+        paginationSlot={
+          <Pagination
+            basePath="/"
+            searchParams={paginationSearchParams}
+            page={examsResult.page}
+            totalPages={examsResult.totalPages}
+            hash="select-exam"
+          />
+        }
       />
 
       {hotTopics.length > 0 ? (

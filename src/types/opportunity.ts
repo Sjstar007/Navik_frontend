@@ -92,6 +92,8 @@ export interface OpportunityCardDto {
   applicationCloseAt: string | null;
   updatedAt: string;
   publishedAt: string | null;
+  sourcePublishedAt?: string | null;
+  noticeYear?: number | null;
   humanVerifiedAt: string | null;
   feeSummary?: string | null;
   isTentative: boolean;
@@ -136,6 +138,7 @@ export interface AuthorityDto {
   region: string;
   description: string;
   publishedCount?: number;
+  updatedAt?: string | null;
   publicEndpoints?: PublicEndpointDto[];
 }
 
@@ -151,14 +154,30 @@ export type OpportunitySortOption = 'updated' | 'deadline' | 'published';
 export interface OpportunityQueryParams {
   q?: string;
   category?: string;
+  homeCategory?: string;
   authority?: string;
   region?: string;
   type?: OpportunityType | '';
+  excludeTypes?: string;
   status?: LifecycleStatus | '';
   qualification?: string;
   sort?: OpportunitySortOption;
   page?: number;
   pageSize?: number;
+}
+
+export interface HomeSummaryDto {
+  totalPublished: number;
+  examsOnlyTotal: number;
+  latestUpdatedAt: string | null;
+  categoryCounts: {
+    all: number;
+    'psc-central': number;
+    'entrance-board': number;
+    police: number;
+    'teaching-health': number;
+  };
+  regionCounts: Array<{ name: string; count: number }>;
 }
 
 export interface PaginatedOpportunitiesResponse {

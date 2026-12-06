@@ -37,7 +37,7 @@ export function OpportunityCard({
   headingLevel = 'h2',
 }: OpportunityCardProps) {
   const keyDate = formatIstDate(opportunity.importantDate);
-  const publishedDate = formatIstDate(opportunity.publishedAt);
+  const officialNoticeDate = formatIstDate(opportunity.sourcePublishedAt);
   const verifiedDate = formatIstDateTime(opportunity.humanVerifiedAt);
   const updatedDate = formatIstDate(opportunity.updatedAt);
   const TitleTag = headingLevel;
@@ -98,9 +98,13 @@ export function OpportunityCard({
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3 text-xs text-ink-muted">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
-          {publishedDate ? <span>Published: {publishedDate}</span> : null}
+          {officialNoticeDate ? (
+            <span>Notice date: {officialNoticeDate}</span>
+          ) : opportunity.noticeYear ? (
+            <span>Cycle: {opportunity.noticeYear}</span>
+          ) : null}
           <span>
-            {verifiedDate ? `Verified: ${verifiedDate}` : `Updated: ${updatedDate ?? 'Recent'}`}
+            {verifiedDate ? `Verified: ${verifiedDate}` : `Checked: ${updatedDate ?? 'Recent'}`}
           </span>
         </div>
         <Link

@@ -86,11 +86,11 @@ export const CATEGORY_HUBS: Record<string, HubDefinition> = {
   exams: {
     slug: 'exams',
     href: '/exams',
-    title: 'All Government Exams & Recruitment Updates',
+    title: 'Competitive Exams & Upcoming Schedules',
     shortTitle: 'Exams',
     description:
-      'Browse all verified competitive exams, state PSC recruitment notices, calendars, and official exam schedules across India.',
-    defaultQuery: { sort: 'updated' },
+      'Competitive examination calendars, city intimation slips, and verified exam schedules ordered by upcoming deadlines.',
+    defaultQuery: { type: 'EXAM', sort: 'deadline' },
     featuredOnHome: true,
   },
   'admit-cards': {
@@ -258,6 +258,7 @@ export interface GuideItem {
   title: string;
   category: string;
   summary: string;
+  updatedAt: string;
   steps: string[];
   officialReferenceLabel: string;
   officialReferenceUrl: string;
@@ -270,6 +271,7 @@ export const PREPARATION_GUIDES: GuideItem[] = [
     category: 'Verification Guide',
     summary:
       'A practical checklist to confirm notice numbers, crucial cut-off dates, eligibility clauses, and official domain authenticity before applying.',
+    updatedAt: '2026-12-01T00:00:00.000Z',
     steps: [
       'Confirm the website domain ends in an authentic authority domain (such as .gov.in, .nic.in, ibps.in, or sbi.co.in).',
       'Match the Advertisement / Notice Number and issue date on the official PDF header.',
@@ -286,6 +288,7 @@ export const PREPARATION_GUIDES: GuideItem[] = [
     category: 'SSC',
     summary:
       'Understand One-Time Registration (OTR) on ssc.gov.in and the typical lifecycle from notification to final result.',
+    updatedAt: '2026-11-24T00:00:00.000Z',
     steps: [
       'Complete One-Time Registration (OTR) only on the official portal ssc.gov.in.',
       'Keep scanned photograph and signature specifications aligned with the active notice instructions.',

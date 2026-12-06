@@ -6,6 +6,7 @@ import type {
   AuthorityDto,
   CategoryApiDto,
   CorrectionReportPayload,
+  HomeSummaryDto,
   OpportunityCardDto,
   OpportunityDetailDto,
   OpportunityQueryParams,
@@ -150,9 +151,11 @@ function buildQueryString(params: OpportunityQueryParams): string {
   const sp = new URLSearchParams();
   if (params.q) sp.set('q', params.q);
   if (params.category) sp.set('category', params.category);
+  if (params.homeCategory) sp.set('homeCategory', params.homeCategory);
   if (params.authority) sp.set('authority', params.authority);
   if (params.region) sp.set('region', params.region);
   if (params.type) sp.set('type', params.type);
+  if (params.excludeTypes) sp.set('excludeTypes', params.excludeTypes);
   if (params.status) sp.set('status', params.status);
   if (params.qualification) sp.set('qualification', params.qualification);
   if (params.sort) sp.set('sort', params.sort);
@@ -162,6 +165,8 @@ function buildQueryString(params: OpportunityQueryParams): string {
   return str ? `?${str}` : '';
 }
 
+const PUBLIC_REVALIDATE_INIT = { next: { revalidate: 60 } } as const;
+
 export async function fetchOpportunities(
   params: OpportunityQueryParams = {},
 ): Promise<PaginatedOpportunitiesResponse> {
@@ -169,7 +174,7 @@ export async function fetchOpportunities(
     const queryString = buildQueryString(params);
     const res = await apiFetch<{ data: PaginatedOpportunitiesResponse }>(
       `/opportunities${queryString}`,
-      { cache: 'no-store' },
+      PUBLIC_REVALIDATE_INIT,
     );
     return { ...res.data, isSampleData: false };
   } catch (error) {
@@ -186,6 +191,18 @@ export async function fetchOpportunities(
       isSampleData: false,
       apiError: error instanceof Error ? error.message : 'Unable to load opportunities right now.',
     };
+  }
+}
+
+export async function fetchHomeSummary(): Promise<HomeSummaryDto | null> {
+  try {
+    const res = await apiFetch<{ data: HomeSummaryDto }>(
+      '/opportunities/summary',
+      PUBLIC_REVALIDATE_INIT,
+    );
+    return res.data;
+  } catch {
+    return null;
   }
 }
 
@@ -226,7 +243,7 @@ export interface RegionApiDto {
 
 export async function fetchRegions(): Promise<RegionApiDto[]> {
   try {
-    const res = await apiFetch<{ data: RegionApiDto[] }>('/regions', { cache: 'no-store' });
+    const res = await apiFetch<{ data: RegionApiDto[] }>('/regions', PUBLIC_REVALIDATE_INIT);
     return res.data;
   } catch {
     return REGION_OPTIONS.map((name) => ({ name, publishedCount: 0 }));
@@ -240,7 +257,7 @@ export async function fetchOpportunityBySlug(slug: string): Promise<{
   try {
     const res = await apiFetch<{ data: OpportunityDetailDto }>(
       `/opportunities/${encodeURIComponent(slug)}`,
-      { cache: 'no-store' },
+      PUBLIC_REVALIDATE_INIT,
     );
     return { item: res.data, isSampleData: false };
   } catch {
@@ -257,9 +274,7 @@ export async function fetchOpportunityBySlug(slug: string): Promise<{
 
 export async function fetchAuthorities(): Promise<AuthorityDto[]> {
   try {
-    const res = await apiFetch<{ data: AuthorityDto[] }>('/authorities', {
-      cache: 'no-store',
-    });
+    const res = await apiFetch<{ data: AuthorityDto[] }>('/authorities', PUBLIC_REVALIDATE_INIT);
     return res.data;
   } catch {
     return AUTHORITIES_CATALOG;
@@ -268,9 +283,10 @@ export async function fetchAuthorities(): Promise<AuthorityDto[]> {
 
 export async function fetchAuthorityBySlug(slug: string): Promise<AuthorityDto | null> {
   try {
-    const res = await apiFetch<{ data: AuthorityDto }>(`/authorities/${encodeURIComponent(slug)}`, {
-      cache: 'no-store',
-    });
+    const res = await apiFetch<{ data: AuthorityDto }>(
+      `/authorities/${encodeURIComponent(slug)}`,
+      PUBLIC_REVALIDATE_INIT,
+    );
     return res.data;
   } catch {
     return AUTHORITIES_CATALOG.find((a) => a.slug === slug) ?? null;
@@ -295,7 +311,7 @@ export async function fetchUpcomingEvents(pageSize = 5): Promise<PublicEventApiI
   try {
     const res = await apiFetch<{ data: { items: PublicEventApiItem[] } }>(
       `/events?upcoming=true&pageSize=${pageSize}`,
-      { cache: 'no-store' },
+      PUBLIC_REVALIDATE_INIT,
     );
     return res.data.items;
   } catch {
@@ -305,9 +321,7 @@ export async function fetchUpcomingEvents(pageSize = 5): Promise<PublicEventApiI
 
 export async function fetchCategories(): Promise<CategoryApiDto[]> {
   try {
-    const res = await apiFetch<{ data: CategoryApiDto[] }>('/categories', {
-      cache: 'no-store',
-    });
+    const res = await apiFetch<{ data: CategoryApiDto[] }>('/categories', PUBLIC_REVALIDATE_INIT);
     return res.data;
   } catch {
     return [];
@@ -320,7 +334,7 @@ export async function fetchActiveCampaigns(
   try {
     const res = await apiFetch<{ data: PublicCampaignDto[] }>(
       `/campaigns?placement=${encodeURIComponent(placement)}`,
-      { cache: 'no-store' },
+      PUBLIC_REVALIDATE_INIT,
     );
     return res.data;
   } catch {

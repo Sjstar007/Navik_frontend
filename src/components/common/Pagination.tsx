@@ -7,12 +7,14 @@ interface PaginationProps {
   searchParams: Record<string, string | undefined>;
   page: number;
   totalPages: number;
+  hash?: string;
 }
 
 function buildPageHref(
   basePath: string,
   searchParams: Record<string, string | undefined>,
   targetPage: number,
+  hash?: string,
 ): string {
   const sp = new URLSearchParams();
   for (const [key, value] of Object.entries(searchParams)) {
@@ -24,10 +26,11 @@ function buildPageHref(
     sp.set('page', String(targetPage));
   }
   const qs = sp.toString();
-  return qs ? `${basePath}?${qs}` : basePath;
+  const base = qs ? `${basePath}?${qs}` : basePath;
+  return hash ? `${base}#${hash.replace(/^#/, '')}` : base;
 }
 
-export function Pagination({ basePath, searchParams, page, totalPages }: PaginationProps) {
+export function Pagination({ basePath, searchParams, page, totalPages, hash }: PaginationProps) {
   const safeTotalPages = Math.max(1, totalPages);
   if (safeTotalPages <= 1 && page <= 1) return null;
 
@@ -49,7 +52,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Paginat
       <div className="flex flex-wrap items-center gap-1.5">
         {hasPrev ? (
           <Link
-            href={buildPageHref(basePath, searchParams, prevTarget)}
+            href={buildPageHref(basePath, searchParams, prevTarget, hash)}
             className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-control bg-card px-3 text-sm font-medium text-ink hover:bg-subtle"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -82,7 +85,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Paginat
             ) : (
               <Link
                 key={tok}
-                href={buildPageHref(basePath, searchParams, tok)}
+                href={buildPageHref(basePath, searchParams, tok, hash)}
                 className="tabular-nums inline-flex h-10 min-w-10 items-center justify-center rounded-lg border border-hairline bg-card px-2.5 text-sm font-medium text-ink-secondary hover:border-control hover:bg-subtle hover:text-ink"
               >
                 {tok}
@@ -93,7 +96,7 @@ export function Pagination({ basePath, searchParams, page, totalPages }: Paginat
 
         {hasNext ? (
           <Link
-            href={buildPageHref(basePath, searchParams, page + 1)}
+            href={buildPageHref(basePath, searchParams, page + 1, hash)}
             className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-control bg-card px-3 text-sm font-medium text-ink hover:bg-subtle"
           >
             <span>Next</span>

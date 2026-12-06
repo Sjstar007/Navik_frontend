@@ -40,10 +40,13 @@ describe('Opportunity & Navigation Components', () => {
     expect(screen.getByText('Sample Preview')).toBeInTheDocument();
   });
 
-  it('renders Published date visibly on opportunity cards when publishedAt is present', () => {
-    const publishedSample = SAMPLE_OPPORTUNITIES[0]!;
+  it('renders official Notice date visibly on opportunity cards when sourcePublishedAt is present', () => {
+    const publishedSample = {
+      ...SAMPLE_OPPORTUNITIES[0]!,
+      sourcePublishedAt: '2026-12-01T00:00:00.000Z',
+    };
     render(<OpportunityCard opportunity={publishedSample} />);
 
-    expect(screen.getByText(/Published:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Notice date:/i)).toBeInTheDocument();
   });
 });

@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -17,9 +17,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { StatusBadge } from '@/components/common/StatusBadge';
-import { ClientPagination } from '@/components/common/ClientPagination';
 import { formatIstDate, getOpportunityTypeLabel } from '@/lib/formatters';
-import type { OpportunityCardDto } from '@/types/opportunity';
+import type { HomeSummaryDto, OpportunityCardDto } from '@/types/opportunity';
 
 export type ExamCategoryId =
   'all' | 'psc-central' | 'entrance-board' | 'police' | 'teaching-health';
@@ -138,29 +137,61 @@ function renderHeroTileIcon(id: ExamCategoryId) {
   }
 }
 
+function buildHomeFilterHref(params: { category?: ExamCategoryId; region?: string }): string {
+  const sp = new URLSearchParams();
+  if (params.category && params.category !== 'all') {
+    sp.set('category', params.category);
+  }
+  if (params.region && params.region !== 'All States') {
+    sp.set('region', params.region);
+  }
+  const qs = sp.toString();
+  return qs ? `/?${qs}#select-exam` : '/#select-exam';
+}
+
 interface HomeExamExperienceProps {
   exams: OpportunityCardDto[];
-  totalPublishedCount?: number;
+  summary?: HomeSummaryDto | null;
+  activeCategory?: ExamCategoryId;
+  activeRegion?: string;
+  totalMatchingCount?: number;
+  totalExamsCount?: number;
   authoritiesCount: number;
   searchSlot: ReactNode;
   bannerSlot?: ReactNode;
+  paginationSlot?: ReactNode;
 }
-
-const HOME_PAGE_SIZE = 12;
 
 export function HomeExamExperience({
   exams,
-  totalPublishedCount,
+  summary,
+  activeCategory = 'all',
+  activeRegion = 'All States',
+  totalMatchingCount,
+  totalExamsCount,
   authoritiesCount,
   searchSlot,
   bannerSlot,
+  paginationSlot,
 }: HomeExamExperienceProps) {
-  const [selectedCategory, setSelectedCategory] = useState<ExamCategoryId>('all');
-  const [selectedRegion, setSelectedRegion] = useState<string>('All States');
+  const [selectedCategory, setSelectedCategory] = useState<ExamCategoryId>(activeCategory);
+  const [selectedRegion, setSelectedRegion] = useState<string>(activeRegion);
   const [filterText, setFilterText] = useState<string>('');
-  const [page, setPage] = useState<number>(1);
+
+  useEffect(() => {
+    setSelectedCategory(activeCategory);
+  }, [activeCategory]);
+
+  useEffect(() => {
+    setSelectedRegion(activeRegion);
+  }, [activeRegion]);
+
+  const resolvedTotalExams = totalExamsCount ?? summary?.examsOnlyTotal ?? exams.length;
 
   const categoryCounts = useMemo(() => {
+    if (summary?.categoryCounts) {
+      return summary.categoryCounts;
+    }
     const counts: Record<ExamCategoryId, number> = {
       all: exams.length,
       'psc-central': 0,
@@ -173,26 +204,45 @@ export function HomeExamExperience({
       counts[cat] += 1;
     }
     return counts;
-  }, [exams]);
+  }, [exams, summary]);
 
   const regionChips = useMemo(() => {
     const counts = new Map<string, number>();
     for (const pinned of PINNED_REGIONS) {
       counts.set(pinned, 0);
     }
-    for (const exam of exams) {
-      const reg = exam.region.trim();
-      if (!reg) continue;
-      let matchedPinned = false;
-      for (const pinned of PINNED_REGIONS) {
-        if (matchesRegionFilter(reg, pinned)) {
-          counts.set(pinned, (counts.get(pinned) ?? 0) + 1);
-          matchedPinned = true;
-          break;
+
+    if (summary?.regionCounts && summary.regionCounts.length > 0) {
+      for (const entry of summary.regionCounts) {
+        const reg = entry.name.trim();
+        if (!reg) continue;
+        let matchedPinned = false;
+        for (const pinned of PINNED_REGIONS) {
+          if (matchesRegionFilter(reg, pinned)) {
+            counts.set(pinned, (counts.get(pinned) ?? 0) + entry.count);
+            matchedPinned = true;
+            break;
+          }
+        }
+        if (!matchedPinned) {
+          counts.set(reg, (counts.get(reg) ?? 0) + entry.count);
         }
       }
-      if (!matchedPinned) {
-        counts.set(reg, (counts.get(reg) ?? 0) + 1);
+    } else {
+      for (const exam of exams) {
+        const reg = exam.region.trim();
+        if (!reg) continue;
+        let matchedPinned = false;
+        for (const pinned of PINNED_REGIONS) {
+          if (matchesRegionFilter(reg, pinned)) {
+            counts.set(pinned, (counts.get(pinned) ?? 0) + 1);
+            matchedPinned = true;
+            break;
+          }
+        }
+        if (!matchedPinned) {
+          counts.set(reg, (counts.get(reg) ?? 0) + 1);
+        }
       }
     }
 
@@ -206,22 +256,28 @@ export function HomeExamExperience({
       .map(([name]) => name);
 
     return [
-      { label: 'All States', value: 'All States', count: exams.length },
+      { label: 'All States', value: 'All States', count: resolvedTotalExams },
       ...[...PINNED_REGIONS, ...extraTopStates].map((name) => ({
         label: name,
         value: name,
         count: counts.get(name) ?? 0,
       })),
     ];
-  }, [exams]);
+  }, [exams, resolvedTotalExams, summary]);
 
+  // Apply instant client-side filter for current page cards & offline sample preview
+  const isServerFiltered = Boolean(summary);
   const filteredExams = useMemo(() => {
     const query = filterText.trim().toLowerCase();
     return exams.filter((exam) => {
-      if (selectedCategory !== 'all' && classifyExamCategory(exam) !== selectedCategory) {
+      if (
+        !isServerFiltered &&
+        selectedCategory !== 'all' &&
+        classifyExamCategory(exam) !== selectedCategory
+      ) {
         return false;
       }
-      if (!matchesRegionFilter(exam.region, selectedRegion)) {
+      if (!isServerFiltered && !matchesRegionFilter(exam.region, selectedRegion)) {
         return false;
       }
       if (query) {
@@ -231,28 +287,14 @@ export function HomeExamExperience({
       }
       return true;
     });
-  }, [exams, filterText, selectedCategory, selectedRegion]);
+  }, [exams, filterText, isServerFiltered, selectedCategory, selectedRegion]);
 
-  const totalFilteredPages = Math.max(1, Math.ceil(filteredExams.length / HOME_PAGE_SIZE));
-  const currentPage = Math.min(page, totalFilteredPages);
-  const pagedExams = useMemo(
-    () => filteredExams.slice((currentPage - 1) * HOME_PAGE_SIZE, currentPage * HOME_PAGE_SIZE),
-    [currentPage, filteredExams],
-  );
-
-  const handleHeroTileClick = (categoryId: ExamCategoryId) => {
-    setSelectedCategory(categoryId);
-    setSelectedRegion('All States');
-    setPage(1);
-    const target = document.getElementById('select-exam');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  const totalMatching = filterText.trim()
+    ? filteredExams.length
+    : (totalMatchingCount ?? filteredExams.length);
 
   return (
     <div className="space-y-14">
-      {/* Fold 1 (s1.png layout improved via unslop on Warm Cream #FDF6EC) */}
       <section className="border-b border-hairline pb-10 pt-2">
         <div className="grid gap-10 lg:grid-cols-[1.35fr_0.85fr] lg:items-center">
           <div className="min-w-0">
@@ -278,7 +320,6 @@ export function HomeExamExperience({
             <div className="mt-6 max-w-2xl">{searchSlot}</div>
           </div>
 
-          {/* Right Open-Canvas 4-Row Feature Highlights (s1.png right-hand structure) */}
           <ul
             aria-label="Exam directory verification highlights"
             className="space-y-4 rounded-2xl border border-hairline bg-card p-6 shadow-[0_10px_28px_rgba(31,27,22,0.04)]"
@@ -289,10 +330,8 @@ export function HomeExamExperience({
               </span>
               <div>
                 <p className="text-sm font-semibold text-ink">
-                  <span className="tabular-nums font-bold">
-                    {totalPublishedCount ?? exams.length}
-                  </span>{' '}
-                  verified exams listed
+                  <span className="tabular-nums font-bold">{resolvedTotalExams}</span> verified
+                  exams listed
                 </p>
                 <p className="text-xs text-ink-secondary">
                   Synced directly from AvsarPath official notice records
@@ -341,15 +380,18 @@ export function HomeExamExperience({
           </ul>
         </div>
 
-        {/* Bottom-of-Hero 5-Tile Quick Category Bar (s1.png footer strip) */}
+        {/* Bottom-of-Hero 5-Tile Quick Category Bar */}
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {EXAM_CATEGORIES.map((cat) => {
             const isSelected = selectedCategory === cat.id;
             return (
-              <button
+              <Link
                 key={cat.id}
-                type="button"
-                onClick={() => handleHeroTileClick(cat.id)}
+                href={buildHomeFilterHref({ category: cat.id, region: 'All States' })}
+                onClick={() => {
+                  setSelectedCategory(cat.id);
+                  setSelectedRegion('All States');
+                }}
                 className={`group flex flex-col items-center justify-center gap-2.5 rounded-2xl border px-4 py-4 text-center transition-all duration-150 ${
                   isSelected
                     ? 'border-ember bg-card shadow-[0_8px_22px_rgba(232,98,44,0.12)]'
@@ -377,7 +419,7 @@ export function HomeExamExperience({
                     {categoryCounts[cat.id]} exams
                   </span>
                 </div>
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -385,7 +427,6 @@ export function HomeExamExperience({
 
       {bannerSlot}
 
-      {/* Fold 2 (s3.png layout improvised via unslop: Centered Header + Category Tabs + Ivory Exam Cards) */}
       <section id="select-exam" aria-labelledby="select-exam-heading" className="space-y-6">
         <div className="mx-auto max-w-2xl text-center">
           <h2
@@ -400,7 +441,7 @@ export function HomeExamExperience({
           </p>
         </div>
 
-        {/* Category Tabs Bar (s3.png signature underline tabs) */}
+        {/* Crawlable Category Tabs Bar */}
         <div className="border-b border-hairline">
           <div
             role="tablist"
@@ -410,15 +451,12 @@ export function HomeExamExperience({
             {EXAM_CATEGORIES.map((cat) => {
               const isActive = selectedCategory === cat.id;
               return (
-                <button
+                <Link
                   key={cat.id}
-                  type="button"
+                  href={buildHomeFilterHref({ category: cat.id, region: selectedRegion })}
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => {
-                    setSelectedCategory(cat.id);
-                    setPage(1);
-                  }}
+                  onClick={() => setSelectedCategory(cat.id)}
                   className={`inline-flex shrink-0 items-center gap-2 border-b-2 px-2 py-3 text-sm transition-colors ${
                     isActive
                       ? 'border-ember font-semibold text-ink'
@@ -433,13 +471,13 @@ export function HomeExamExperience({
                   >
                     {categoryCounts[cat.id]}
                   </span>
-                </button>
+                </Link>
               );
             })}
           </div>
         </div>
 
-        {/* State Filter Pills + Live Instant Exam Search */}
+        {/* Crawlable State Filter Pills + Live Instant Exam Search */}
         <div className="flex flex-col gap-3 rounded-2xl border border-hairline bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
           <div
             className="flex flex-wrap items-center gap-1.5"
@@ -449,14 +487,11 @@ export function HomeExamExperience({
             {regionChips.map((chip) => {
               const active = selectedRegion === chip.value;
               return (
-                <button
+                <Link
                   key={chip.value}
-                  type="button"
+                  href={buildHomeFilterHref({ category: selectedCategory, region: chip.value })}
                   aria-pressed={active}
-                  onClick={() => {
-                    setSelectedRegion(chip.value);
-                    setPage(1);
-                  }}
+                  onClick={() => setSelectedRegion(chip.value)}
                   className={`inline-flex min-h-8 items-center gap-1 rounded-full border px-3 text-xs font-medium transition-colors ${
                     active
                       ? 'border-ember bg-[#FDECE4] font-semibold text-ink'
@@ -465,7 +500,7 @@ export function HomeExamExperience({
                 >
                   <span>{chip.label}</span>
                   <span className="tabular-nums text-[10px] text-ink-muted">({chip.count})</span>
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -482,11 +517,8 @@ export function HomeExamExperience({
               id="select-exam-filter"
               type="search"
               value={filterText}
-              onChange={(e) => {
-                setFilterText(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Filter exam list..."
+              onChange={(e) => setFilterText(e.target.value)}
+              placeholder="Filter visible exam list..."
               className="min-h-9 w-full rounded-lg border border-control bg-subtle pr-3 pl-8 text-xs text-ink placeholder:text-ink-muted focus:border-ember focus:bg-card"
             />
           </div>
@@ -495,8 +527,9 @@ export function HomeExamExperience({
         {/* Result Count Status */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary">
           <p role="status" aria-live="polite" className="tabular-nums">
-            Showing <strong className="text-ink">{filteredExams.length}</strong>{' '}
-            {filteredExams.length === 1 ? 'exam' : 'exams'}
+            Showing <strong className="text-ink">{filteredExams.length}</strong> of{' '}
+            <strong className="text-ink">{totalMatching}</strong>{' '}
+            {totalMatching === 1 ? 'exam' : 'exams'}
             {selectedCategory !== 'all'
               ? ` in ${EXAM_CATEGORIES.find((c) => c.id === selectedCategory)?.label}`
               : ''}
@@ -507,19 +540,25 @@ export function HomeExamExperience({
               href="/exams"
               className="font-semibold text-ink hover:text-ember-text hover:underline"
             >
-              Browse all {totalPublishedCount ?? exams.length} verified exams &rarr;
+              Browse exam schedules &rarr;
+            </Link>
+            <Link
+              href="/updates"
+              className="font-semibold text-ink hover:text-ember-text hover:underline"
+            >
+              All {summary?.totalPublished ?? resolvedTotalExams} verified notices &rarr;
             </Link>
             <Link href="/search" className="font-semibold text-ember-text hover:underline">
-              Advanced exam search &rarr;
+              Advanced search &rarr;
             </Link>
           </div>
         </div>
 
-        {/* Exam Selection Cards Grid (unslopped from s3.png) */}
-        {pagedExams.length > 0 ? (
+        {/* Exam Selection Cards Grid */}
+        {filteredExams.length > 0 ? (
           <>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {pagedExams.map((exam) => {
+              {filteredExams.map((exam) => {
                 const keyDate = formatIstDate(exam.importantDate ?? exam.applicationCloseAt);
                 const monogram = getAuthorityMonogram(exam);
                 return (
@@ -565,39 +604,33 @@ export function HomeExamExperience({
               })}
             </ul>
 
-            <ClientPagination
-              page={currentPage}
-              totalPages={totalFilteredPages}
-              totalItems={filteredExams.length}
-              pageSize={HOME_PAGE_SIZE}
-              itemLabel="exams"
-              onPageChange={setPage}
-            />
+            {!filterText.trim() ? paginationSlot : null}
           </>
         ) : (
           <div className="rounded-2xl border border-hairline bg-card p-8 text-center">
-            <p className="text-base font-semibold text-ink">No matching exams found</p>
+            <p className="text-base font-semibold text-ink">No matching exams found on this page</p>
             <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-ink-secondary">
-              Try resetting your state or category filter, or search across the full backend
-              directory.
+              Search across all {resolvedTotalExams} exams or reset your filters.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <button
-                type="button"
+              {filterText.trim() ? (
+                <Link
+                  href={`/search?q=${encodeURIComponent(filterText.trim())}`}
+                  className="inline-flex min-h-10 items-center rounded-xl bg-ember px-4 text-xs font-semibold text-ink hover:bg-ember-hover"
+                >
+                  Search all {resolvedTotalExams} exams for &ldquo;{filterText.trim()}&rdquo;
+                </Link>
+              ) : null}
+              <Link
+                href="/#select-exam"
                 onClick={() => {
                   setSelectedCategory('all');
                   setSelectedRegion('All States');
                   setFilterText('');
                 }}
-                className="inline-flex min-h-10 items-center rounded-xl bg-ember px-4 text-xs font-semibold text-ink hover:bg-ember-hover"
-              >
-                Reset Exam Filters
-              </button>
-              <Link
-                href="/search"
                 className="inline-flex min-h-10 items-center rounded-xl border border-control bg-card px-4 text-xs font-semibold text-ink hover:bg-subtle"
               >
-                Open Full Search
+                Reset Exam Filters
               </Link>
             </div>
           </div>

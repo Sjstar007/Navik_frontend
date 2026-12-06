@@ -7,6 +7,7 @@ const publicEnvSchema = z.object({
   NEXT_PUBLIC_TIMEZONE: z.string().min(1).default('Asia/Kolkata'),
   NEXT_PUBLIC_UMAMI_WEBSITE_ID: z.string().trim().optional(),
   NEXT_PUBLIC_UMAMI_SCRIPT_URL: z.string().url().default('https://cloud.umami.is/script.js'),
+  NEXT_PUBLIC_CLARITY_PROJECT_ID: z.string().trim().default('sjv9csrk1o'),
   NEXT_PUBLIC_USE_SAMPLE_DATA: z
     .enum(['true', 'false'])
     .optional()
@@ -20,6 +21,7 @@ export const publicEnv = publicEnvSchema.parse({
   NEXT_PUBLIC_TIMEZONE: process.env.NEXT_PUBLIC_TIMEZONE,
   NEXT_PUBLIC_UMAMI_WEBSITE_ID: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
   NEXT_PUBLIC_UMAMI_SCRIPT_URL: process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL,
+  NEXT_PUBLIC_CLARITY_PROJECT_ID: process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID,
   NEXT_PUBLIC_USE_SAMPLE_DATA: process.env.NEXT_PUBLIC_USE_SAMPLE_DATA,
 });
 

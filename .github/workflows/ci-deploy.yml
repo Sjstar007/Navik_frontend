@@ -51,6 +51,7 @@ jobs:
           API_INTERNAL_URL: ${{ vars.API_INTERNAL_URL || 'https://navik-backend.onrender.com/api/v1' }}
           NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID || '' }}
           NEXT_PUBLIC_UMAMI_SCRIPT_URL: ${{ vars.NEXT_PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js' }}
+          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_CLARITY_PROJECT_ID || 'sjv9csrk1o' }}
           ADMIN_PORTAL_SLUG: ${{ secrets.ADMIN_PORTAL_SLUG || 'ci-only-admin-slug' }}
           ADMIN_SESSION_SECRET: ${{ secrets.ADMIN_SESSION_SECRET || 'ci-only-session-secret-minimum-32-chars' }}
 
@@ -82,6 +83,7 @@ jobs:
           API_INTERNAL_URL: ${{ vars.API_INTERNAL_URL || 'https://navik-backend.onrender.com/api/v1' }}
           NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID || '' }}
           NEXT_PUBLIC_UMAMI_SCRIPT_URL: ${{ vars.NEXT_PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js' }}
+          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_CLARITY_PROJECT_ID || 'sjv9csrk1o' }}
           ADMIN_PORTAL_SLUG: ${{ secrets.ADMIN_PORTAL_SLUG }}
           ADMIN_SESSION_SECRET: ${{ secrets.ADMIN_SESSION_SECRET }}
         run: |

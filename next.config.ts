@@ -8,7 +8,7 @@ const outputFileTracingRoot = fs.existsSync(path.join(monorepoRoot, 'package-loc
   : __dirname;
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' as const } : {}),
   outputFileTracingRoot,
   poweredByHeader: false,
   reactStrictMode: true,

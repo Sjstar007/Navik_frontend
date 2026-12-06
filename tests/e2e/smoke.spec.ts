@@ -3,9 +3,7 @@ import { expect, test } from '@playwright/test';
 test('visitor can browse from home to search and verification policy', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Find verified exam details',
-  );
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Find verified exam details');
   await expect(page.getByText(/not a government website/i).first()).toBeVisible();
 
   await page.getByRole('link', { name: 'Search Exams', exact: true }).click();

@@ -1,0 +1,93 @@
+name: Frontend CI & Netlify Deploy
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    name: Validate, Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --include=dev
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm run test
+
+      - name: Verify Next.js production build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_APP_NAME: Navik
+          NEXT_PUBLIC_TIMEZONE: Asia/Kolkata
+          NEXT_PUBLIC_USE_SAMPLE_DATA: "false"
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://navik.netlify.app' }}
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL || 'https://navik-backend.onrender.com/api/v1' }}
+          API_INTERNAL_URL: ${{ vars.API_INTERNAL_URL || 'https://navik-backend.onrender.com/api/v1' }}
+          ADMIN_PORTAL_SLUG: ${{ secrets.ADMIN_PORTAL_SLUG || 'ci-only-admin-slug' }}
+          ADMIN_SESSION_SECRET: ${{ secrets.ADMIN_SESSION_SECRET || 'ci-only-session-secret-minimum-32-chars' }}
+
+  deploy:
+    name: Deploy to Netlify
+    needs: ci
+    if: (github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')) || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Deploy to Netlify (CLI or Build Hook)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_BUILD_HOOK_URL: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
+          NEXT_PUBLIC_APP_NAME: Navik
+          NEXT_PUBLIC_TIMEZONE: Asia/Kolkata
+          NEXT_PUBLIC_USE_SAMPLE_DATA: "false"
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://navik.netlify.app' }}
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL || 'https://navik-backend.onrender.com/api/v1' }}
+          API_INTERNAL_URL: ${{ vars.API_INTERNAL_URL || 'https://navik-backend.onrender.com/api/v1' }}
+          ADMIN_PORTAL_SLUG: ${{ secrets.ADMIN_PORTAL_SLUG }}
+          ADMIN_SESSION_SECRET: ${{ secrets.ADMIN_SESSION_SECRET }}
+        run: |
+          if [ -n "$NETLIFY_AUTH_TOKEN" ] && [ -n "$NETLIFY_SITE_ID" ]; then
+            npm install --include=dev
+            npx --yes netlify-cli@latest deploy --build --prod
+          elif [ -n "$NETLIFY_BUILD_HOOK_URL" ]; then
+            curl -fsSL -X POST "$NETLIFY_BUILD_HOOK_URL"
+            echo ""
+            echo "Netlify build hook triggered successfully."
+          else
+            echo "::notice::Add NETLIFY_AUTH_TOKEN + NETLIFY_SITE_ID (or NETLIFY_BUILD_HOOK_URL) in GitHub Repo Settings -> Secrets and variables -> Actions to enable automatic Netlify deploys."
+          fi

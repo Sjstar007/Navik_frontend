@@ -17,10 +17,14 @@ interface ImportPreviewRow {
   action: 'CREATE' | 'UPDATE' | 'ERROR';
   errors: string[];
   changedFields: string[];
+  pyqCount?: number;
+  hasExamDate?: boolean;
+  preservedPublished?: boolean;
 }
 
 interface PreviewResponse {
   summary: { total: number; create: number; update: number; error: number };
+  truncated?: boolean;
   rows: ImportPreviewRow[];
 }
 
@@ -36,6 +40,7 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
     created: number;
     updated: number;
     pyqsAdded: number;
+    eventsSynced?: number;
     skippedErrors: number;
   } | null>(null);
 
@@ -97,6 +102,7 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
         created: number;
         updated: number;
         pyqsAdded: number;
+        eventsSynced?: number;
         skippedErrors: number;
       }>('import/commit', {
         method: 'POST',
@@ -123,8 +129,9 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
         <div>
           <h2 className="text-base font-bold text-ink">CSV &amp; Excel (.xlsx) Exam Importer</h2>
           <p className="mt-1 text-xs text-ink-secondary">
-            Supports both the Navik CSV template (including fee &amp; PYQ links) and your{' '}
-            <code>MASTER</code> workbook layout. Always runs a safe dry-run diff before saving.
+            Supports the 22-column Navik CSV template plus optional <code>exam_date</code>,{' '}
+            <code>PYQ_2021</code>–<code>PYQ_2026</code>, and <code>MASTER</code> workbook columns (
+            <code>YYYY-MM-DD</code>, <code>DD/MM/YYYY</code>, or Excel dates).
           </p>
         </div>
 
@@ -216,8 +223,13 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
         >
           Import complete: <strong>{commitResult.created}</strong> created,{' '}
           <strong>{commitResult.updated}</strong> updated, <strong>{commitResult.pyqsAdded}</strong>{' '}
-          PYQs linked, <strong>{commitResult.skippedErrors}</strong> skipped due to validation
-          errors.
+          PYQs linked
+          {typeof commitResult.eventsSynced === 'number' && commitResult.eventsSynced > 0 ? (
+            <>
+              , <strong>{commitResult.eventsSynced}</strong> exam schedule events synced
+            </>
+          ) : null}
+          , <strong>{commitResult.skippedErrors}</strong> skipped due to validation errors.
         </div>
       ) : null}
 
@@ -253,6 +265,13 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
             ) : null}
           </div>
 
+          {preview.truncated ? (
+            <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              Showing the first 200 rows in the preview table. Confirming will import all{' '}
+              <strong>{preview.summary.create + preview.summary.update}</strong> valid rows.
+            </p>
+          ) : null}
+
           <div className="max-h-96 overflow-auto rounded-xl border border-hairline">
             <table className="w-full text-left text-xs">
               <thead className="sticky top-0 border-b border-hairline bg-subtle text-[11px] text-ink-muted">
@@ -261,7 +280,7 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
                   <th className="px-3 py-2">Action</th>
                   <th className="px-3 py-2">Title</th>
                   <th className="px-3 py-2">Target Status</th>
-                  <th className="px-3 py-2">Changes / Errors</th>
+                  <th className="px-3 py-2">Changes / Extras / Errors</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-hairline">
@@ -270,12 +289,23 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
                     <td className="tabular-nums px-3 py-2">{r.rowNumber}</td>
                     <td className="px-3 py-2 font-semibold">{r.action}</td>
                     <td className="px-3 py-2">{r.title}</td>
-                    <td className="px-3 py-2">{r.targetStatus}</td>
+                    <td className="px-3 py-2">
+                      <span>{r.targetStatus}</span>
+                      {r.preservedPublished ? (
+                        <span className="ml-1.5 inline-block rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-900">
+                          kept live
+                        </span>
+                      ) : null}
+                    </td>
                     <td className="px-3 py-2">
                       {r.errors.length > 0 ? (
                         <span className="text-rose-700">{r.errors.join(' ')}</span>
                       ) : (
-                        <span className="text-ink-secondary">{r.changedFields.join(', ')}</span>
+                        <span className="text-ink-secondary">
+                          {r.changedFields.join(', ')}
+                          {r.pyqCount ? ` · ${r.pyqCount} PYQ(s)` : ''}
+                          {r.hasExamDate ? ' · Exam date' : ''}
+                        </span>
                       )}
                     </td>
                   </tr>

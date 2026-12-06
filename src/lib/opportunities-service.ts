@@ -10,6 +10,7 @@ import type {
   OpportunityDetailDto,
   OpportunityQueryParams,
   PaginatedOpportunitiesResponse,
+  PublicCampaignDto,
 } from '@/types/opportunity';
 
 const ABBREVIATION_SYNONYMS: Record<string, string[]> = {
@@ -263,6 +264,20 @@ export async function fetchCategories(): Promise<CategoryApiDto[]> {
     const res = await apiFetch<{ data: CategoryApiDto[] }>('/categories', {
       cache: 'no-store',
     });
+    return res.data;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchActiveCampaigns(
+  placement = 'HOMEPAGE_SPONSORED',
+): Promise<PublicCampaignDto[]> {
+  try {
+    const res = await apiFetch<{ data: PublicCampaignDto[] }>(
+      `/campaigns?placement=${encodeURIComponent(placement)}`,
+      { cache: 'no-store' },
+    );
     return res.data;
   } catch {
     return [];

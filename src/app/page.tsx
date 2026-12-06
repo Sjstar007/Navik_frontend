@@ -1,16 +1,22 @@
 import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
 import { HomeExamExperience } from '@/components/opportunities/HomeExamExperience';
+import { SponsoredCarousel } from '@/components/opportunities/SponsoredCarousel';
 import { GlobalSearch } from '@/components/search/GlobalSearch';
 import { AUTHORITIES_CATALOG } from '@/lib/catalog-config';
-import { fetchAuthorities, fetchOpportunities } from '@/lib/opportunities-service';
+import {
+  fetchActiveCampaigns,
+  fetchAuthorities,
+  fetchOpportunities,
+} from '@/lib/opportunities-service';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [examsResult, authorities] = await Promise.all([
+  const [examsResult, authorities, activeCampaigns] = await Promise.all([
     fetchOpportunities({ sort: 'updated', pageSize: 50 }),
     fetchAuthorities(),
+    fetchActiveCampaigns('HOMEPAGE_SPONSORED'),
   ]);
 
   // Focus right now on exams & competitive recruitment notices (hide schemes/scholarships clutter)
@@ -28,6 +34,8 @@ export default async function HomePage() {
         searchSlot={<GlobalSearch showSuggestions inputId="home-search-input" />}
         bannerSlot={examsResult.isSampleData ? <SamplePreviewBanner /> : undefined}
       />
+
+      {activeCampaigns.length > 0 ? <SponsoredCarousel campaigns={activeCampaigns} /> : null}
 
       <DisclaimerNotice />
     </div>

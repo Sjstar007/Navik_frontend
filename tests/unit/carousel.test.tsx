@@ -42,10 +42,39 @@ describe('Accessible Carousels', () => {
   });
 
   it('renders SponsoredCarousel with explicit Advertisement and Sponsored labels', () => {
-    render(<SponsoredCarousel />);
+    render(
+      <SponsoredCarousel
+        campaigns={[
+          {
+            id: 'c1',
+            title: 'Mock Test Pack',
+            sponsorName: 'EduPartner',
+            description: 'Bilingual mock series.',
+            ctaLabel: 'Open',
+            destinationUrl: 'https://example.org/pack',
+            categoryTag: 'Tests',
+            targetCategory: null,
+            placement: 'HOMEPAGE_SPONSORED',
+            disclosure: 'Sponsored',
+          },
+          {
+            id: 'c2',
+            title: 'PYQ Digest',
+            sponsorName: 'StudyDesk',
+            description: 'Archive digest.',
+            ctaLabel: 'View',
+            destinationUrl: 'https://example.org/pyq',
+            categoryTag: 'Books',
+            targetCategory: null,
+            placement: 'HOMEPAGE_SPONSORED',
+            disclosure: 'Sponsored',
+          },
+        ]}
+      />,
+    );
 
     expect(screen.getByRole('heading', { name: /Partner Resources & Ads/i })).toBeInTheDocument();
-    expect(screen.getAllByText('Sponsored').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Sponsored').length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText('Advertisement').length).toBeGreaterThanOrEqual(2);
     expect(
       screen.getByText(/never influence Navik editorial ranking or verification status/i),

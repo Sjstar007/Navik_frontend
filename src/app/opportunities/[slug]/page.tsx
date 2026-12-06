@@ -10,6 +10,7 @@ import { StatusBadge } from '@/components/common/StatusBadge';
 import { VerificationLabel } from '@/components/common/VerificationLabel';
 import { ImportantDates } from '@/components/opportunities/ImportantDates';
 import { OpportunityCard } from '@/components/opportunities/OpportunityCard';
+import { PreviousYearPapersSection } from '@/components/opportunities/PreviousYearPapersSection';
 import { SourceProvenancePanel } from '@/components/opportunities/SourceProvenancePanel';
 import { UpdateTimeline } from '@/components/opportunities/UpdateTimeline';
 import {
@@ -116,6 +117,7 @@ export default async function OpportunityDetailPage({
     item.qualification ?? item.eligibilitySummary,
     'See eligibility',
   );
+  const papersCount = item.previousYearPapers?.length ?? 0;
 
   return (
     <article className="space-y-8">
@@ -283,10 +285,10 @@ export default async function OpportunityDetailPage({
             </ul>
           </div>
           <a
-            href="#timeline-heading"
+            href="#previous-papers-heading"
             className="mt-5 inline-flex min-h-10 items-center justify-center rounded-xl bg-raised px-4 text-xs font-semibold text-ink transition-colors hover:bg-[#FDECE4]"
           >
-            Exam stages &amp; timeline &darr;
+            {papersCount > 0 ? `Previous Year Papers (${papersCount}) ↓` : 'Exam stages & papers ↓'}
           </a>
         </div>
       </section>
@@ -347,6 +349,9 @@ export default async function OpportunityDetailPage({
 
           {/* Important Dates */}
           <ImportantDates opportunity={item} />
+
+          {/* Previous Years' Question Papers */}
+          <PreviousYearPapersSection papers={item.previousYearPapers} examTitle={item.title} />
 
           {/* Update / Corrigendum Timeline */}
           <UpdateTimeline events={item.events} corrigenda={item.corrigenda} />

@@ -1,0 +1,290 @@
+'use client';
+
+import { useState } from 'react';
+import { Download, FileSpreadsheet, Upload } from 'lucide-react';
+import { adminProxyFetch } from './admin-types';
+
+interface ImportPreviewRow {
+  rowNumber: number;
+  externalId: string | null;
+  slug: string;
+  title: string;
+  authorityName: string;
+  category: string;
+  region: string;
+  feeSummary: string | null;
+  targetStatus: string;
+  action: 'CREATE' | 'UPDATE' | 'ERROR';
+  errors: string[];
+  changedFields: string[];
+}
+
+interface PreviewResponse {
+  summary: { total: number; create: number; update: number; error: number };
+  rows: ImportPreviewRow[];
+}
+
+export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void }) {
+  const [fileName, setFileName] = useState('');
+  const [format, setFormat] = useState<'csv' | 'xlsx'>('csv');
+  const [content, setContent] = useState('');
+  const [autoPublishVerified, setAutoPublishVerified] = useState(false);
+  const [preview, setPreview] = useState<PreviewResponse | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [commitResult, setCommitResult] = useState<{
+    created: number;
+    updated: number;
+    pyqsAdded: number;
+    skippedErrors: number;
+  } | null>(null);
+
+  const handleFilePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError(null);
+    setPreview(null);
+    setCommitResult(null);
+    setFileName(file.name);
+
+    const isXlsx = file.name.toLowerCase().endsWith('.xlsx');
+    setFormat(isXlsx ? 'xlsx' : 'csv');
+
+    if (isXlsx) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setContent(typeof reader.result === 'string' ? reader.result : '');
+      };
+      reader.readAsDataURL(file);
+    } else {
+      const text = await file.text();
+      setContent(text);
+    }
+  };
+
+  const runPreview = async () => {
+    if (!content) {
+      setError('Select a CSV or XLSX file first (or paste CSV text below).');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    setCommitResult(null);
+    try {
+      const data = await adminProxyFetch<PreviewResponse>('import/preview', {
+        method: 'POST',
+        body: JSON.stringify({
+          fileName: fileName || 'pasted.csv',
+          format,
+          content,
+          autoPublishVerified,
+        }),
+      });
+      setPreview(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Preview failed');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const runCommit = async () => {
+    if (!content) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await adminProxyFetch<{
+        created: number;
+        updated: number;
+        pyqsAdded: number;
+        skippedErrors: number;
+      }>('import/commit', {
+        method: 'POST',
+        body: JSON.stringify({
+          fileName: fileName || 'pasted.csv',
+          format,
+          content,
+          autoPublishVerified,
+        }),
+      });
+      setCommitResult(res);
+      setPreview(null);
+      onCommitted();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Import commit failed');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-hairline bg-card p-6">
+        <div>
+          <h2 className="text-base font-bold text-ink">CSV &amp; Excel (.xlsx) Exam Importer</h2>
+          <p className="mt-1 text-xs text-ink-secondary">
+            Supports both the Navik CSV template (including fee &amp; PYQ links) and your{' '}
+            <code>MASTER</code> workbook layout. Always runs a safe dry-run diff before saving.
+          </p>
+        </div>
+
+        <a
+          href="/api/admin/proxy/import/template.csv"
+          download="navik-exam-import-template.csv"
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-control bg-subtle px-4 text-xs font-semibold text-ink hover:bg-[#FDECE4]"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          <span>Download CSV Template</span>
+        </a>
+      </div>
+
+      <div className="space-y-4 rounded-2xl border border-hairline bg-card p-6">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-control bg-subtle p-6 text-center hover:border-ember">
+            <FileSpreadsheet className="h-7 w-7 text-ember" aria-hidden="true" />
+            <span className="mt-2 text-xs font-semibold text-ink">
+              {fileName ? `Selected: ${fileName}` : 'Choose .csv or .xlsx file'}
+            </span>
+            <span className="mt-1 text-[11px] text-ink-muted">Max 4MB spreadsheet</span>
+            <input
+              type="file"
+              accept=".csv,.xlsx,text/csv"
+              onChange={handleFilePick}
+              className="visually-hidden"
+            />
+          </label>
+
+          <div className="flex flex-col justify-between space-y-3 rounded-xl border border-hairline bg-subtle p-4 text-xs">
+            <label className="flex items-start gap-2.5 text-ink">
+              <input
+                type="checkbox"
+                checked={autoPublishVerified}
+                onChange={(e) => setAutoPublishVerified(e.target.checked)}
+                className="mt-0.5"
+              />
+              <span>
+                <strong>Auto-publish &ldquo;Verified&rdquo; rows</strong> — if checked, rows marked{' '}
+                <code>Verified</code> publish directly; otherwise all imported items safely stage in{' '}
+                <code>NEEDS_REVIEW</code>.
+              </span>
+            </label>
+
+            <button
+              type="button"
+              disabled={busy || !content}
+              onClick={runPreview}
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-ember px-5 text-xs font-semibold text-ink hover:bg-ember-hover disabled:opacity-50"
+            >
+              <Upload className="h-4 w-4" aria-hidden="true" />
+              <span>{busy ? 'Parsing...' : 'Run Dry-Run Preview & Diff'}</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-ink-secondary">
+            Or paste raw CSV text directly
+          </label>
+          <textarea
+            rows={4}
+            value={format === 'csv' ? content : '(Binary XLSX loaded — ready for preview)'}
+            readOnly={format === 'xlsx'}
+            onChange={(e) => {
+              setFormat('csv');
+              setFileName('manual-paste.csv');
+              setContent(e.target.value);
+            }}
+            placeholder="external_id,title,authority,category,region,fee,official_notice_url,verification_status"
+            className="mt-1.5 w-full rounded-xl border border-control bg-subtle p-3 font-mono text-xs text-ink"
+          />
+        </div>
+      </div>
+
+      {error ? (
+        <div
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-900"
+        >
+          {error}
+        </div>
+      ) : null}
+
+      {commitResult ? (
+        <div
+          role="status"
+          className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-950"
+        >
+          Import complete: <strong>{commitResult.created}</strong> created,{' '}
+          <strong>{commitResult.updated}</strong> updated, <strong>{commitResult.pyqsAdded}</strong>{' '}
+          PYQs linked, <strong>{commitResult.skippedErrors}</strong> skipped due to validation
+          errors.
+        </div>
+      ) : null}
+
+      {preview ? (
+        <div className="space-y-4 rounded-2xl border border-hairline bg-card p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">
+              <span className="rounded-lg bg-subtle px-3 py-1 text-ink">
+                Total: {preview.summary.total}
+              </span>
+              <span className="rounded-lg bg-emerald-50 px-3 py-1 text-emerald-900">
+                New: {preview.summary.create}
+              </span>
+              <span className="rounded-lg bg-[#FDECE4] px-3 py-1 text-ink">
+                Updates: {preview.summary.update}
+              </span>
+              <span className="rounded-lg bg-rose-50 px-3 py-1 text-rose-900">
+                Errors: {preview.summary.error}
+              </span>
+            </div>
+
+            {preview.summary.create + preview.summary.update > 0 ? (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={runCommit}
+                className="inline-flex min-h-10 items-center rounded-xl bg-[#0f766e] px-5 text-xs font-semibold text-white hover:bg-[#115e59] disabled:opacity-60"
+              >
+                {busy
+                  ? 'Importing...'
+                  : `Confirm & Import ${preview.summary.create + preview.summary.update} Valid Rows`}
+              </button>
+            ) : null}
+          </div>
+
+          <div className="max-h-96 overflow-auto rounded-xl border border-hairline">
+            <table className="w-full text-left text-xs">
+              <thead className="sticky top-0 border-b border-hairline bg-subtle text-[11px] text-ink-muted">
+                <tr>
+                  <th className="px-3 py-2">Row</th>
+                  <th className="px-3 py-2">Action</th>
+                  <th className="px-3 py-2">Title</th>
+                  <th className="px-3 py-2">Target Status</th>
+                  <th className="px-3 py-2">Changes / Errors</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-hairline">
+                {preview.rows.map((r) => (
+                  <tr key={r.rowNumber}>
+                    <td className="tabular-nums px-3 py-2">{r.rowNumber}</td>
+                    <td className="px-3 py-2 font-semibold">{r.action}</td>
+                    <td className="px-3 py-2">{r.title}</td>
+                    <td className="px-3 py-2">{r.targetStatus}</td>
+                    <td className="px-3 py-2">
+                      {r.errors.length > 0 ? (
+                        <span className="text-rose-700">{r.errors.join(' ')}</span>
+                      ) : (
+                        <span className="text-ink-secondary">{r.changedFields.join(', ')}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

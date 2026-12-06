@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { AppHeader } from '@/components/layout/AppHeader';
-import { Footer } from '@/components/layout/Footer';
+import { SiteFrame } from '@/components/layout/SiteFrame';
 import { publicEnv } from '@/lib/env';
 import './globals.css';
 
@@ -26,17 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col antialiased">
-        <a href="#main-heading" className="skip-link visually-hidden">
-          Skip to main content
-        </a>
-
-        <AppHeader />
-
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-          {children}
-        </main>
-
-        <Footer />
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );

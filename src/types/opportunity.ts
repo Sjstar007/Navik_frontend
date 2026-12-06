@@ -51,6 +51,28 @@ export interface CorrigendumItemDto {
   sourceUrl?: string | null;
 }
 
+export interface PreviousYearPaperDto {
+  id: string;
+  year: number;
+  title: string;
+  paperUrl: string;
+  sourceTitle: string | null;
+  confidenceStatus: ConfidenceStatus;
+}
+
+export interface PublicCampaignDto {
+  id: string;
+  title: string;
+  sponsorName: string;
+  description: string;
+  ctaLabel: string;
+  destinationUrl: string;
+  categoryTag: string;
+  targetCategory: string | null;
+  placement: string;
+  disclosure: string;
+}
+
 export interface OpportunityCardDto {
   id: string;
   slug: string;
@@ -71,6 +93,7 @@ export interface OpportunityCardDto {
   updatedAt: string;
   publishedAt: string | null;
   humanVerifiedAt: string | null;
+  feeSummary?: string | null;
   isTentative: boolean;
   isSamplePreview?: boolean;
 }
@@ -91,6 +114,7 @@ export interface OpportunityDetailDto extends OpportunityCardDto {
   machineCheckedAt: string | null;
   events: OpportunityEventItem[];
   corrigenda: CorrigendumItemDto[];
+  previousYearPapers?: PreviousYearPaperDto[];
   disclaimer: string;
 }
 

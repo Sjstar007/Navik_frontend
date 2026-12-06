@@ -3,6 +3,7 @@
 :root {
   /* heydamir/unslop Warm Cream + Ember Orange Tokens */
   --color-bg: #fdf6ec;
+  --color-bg-sidebar: #f5ebdc;
   --color-surface: #fffdf9;
   --color-surface-raised: #f4ead9;
   --color-surface-subtle: #f7efe2;
@@ -24,6 +25,7 @@
 
 @theme inline {
   --color-canvas: var(--color-bg);
+  --color-sidebar: var(--color-bg-sidebar);
   --color-card: var(--color-surface);
   --color-raised: var(--color-surface-raised);
   --color-subtle: var(--color-surface-subtle);

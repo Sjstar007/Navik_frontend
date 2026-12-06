@@ -18,7 +18,7 @@ const DEFAULT_SAMPLE_CAMPAIGNS: PublicCampaignDto[] = [
     targetCategory: null,
     placement: 'HOMEPAGE_SPONSORED',
     disclosure:
-      'Sponsored placements never influence Navik editorial ranking or verification status.',
+      'Sponsored placements never influence AvsarPath editorial ranking or verification status.',
   },
 ];
 
@@ -105,7 +105,7 @@ export function SponsoredCarousel({ campaigns }: SponsoredCarouselProps) {
             Advertisement
           </span>
         }
-        disclosure="Sponsored placements never influence Navik editorial ranking or verification status."
+        disclosure="Sponsored placements never influence AvsarPath editorial ranking or verification status."
         slides={slides}
       />
     </section>

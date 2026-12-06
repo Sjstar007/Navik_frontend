@@ -4,10 +4,17 @@ import { ListingHubView, type RawSearchParams } from '@/components/opportunities
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Search Opportunities',
+  title: 'Search Government Exams & Sarkari Jobs',
   description:
-    'Search Indian public opportunities by exam, authority, category, notice number, qualification, or status.',
+    'Search Indian public opportunities by exam, authority, state, notice number, qualification, or lifecycle status on AvsarPath.',
+  alternates: { canonical: '/search' },
   robots: { index: false, follow: true },
+  openGraph: {
+    url: '/search',
+    title: 'Search Government Exams & Sarkari Jobs - AvsarPath',
+    description:
+      'Search Indian public opportunities by exam, authority, state, notice number, qualification, or lifecycle status on AvsarPath.',
+  },
 };
 
 export default async function SearchPage({
@@ -18,8 +25,8 @@ export default async function SearchPage({
   const resolved = await searchParams;
   return (
     <ListingHubView
-      title="Search Opportunities"
-      description="Search across jobs, exams, admit cards, answer keys, results, scholarships, and schemes. Supports common abbreviations like SSC, CGL, IBPS, RRB, RPSC, and HSSC."
+      title="Search Government Exams & Opportunities"
+      description="Search across jobs, exams, admit cards, answer keys, results, scholarships, and schemes. Supports abbreviations like RAS, BPSC, UPPSC, SSC, CGL, IBPS, RRB, RPSC, and HSSC."
       basePath="/search"
       breadcrumbs={[
         { label: 'Home', href: '/' },

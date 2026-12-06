@@ -77,7 +77,7 @@ describe('Accessible Carousels', () => {
     expect(screen.getAllByText('Sponsored').length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText('Advertisement').length).toBeGreaterThanOrEqual(2);
     expect(
-      screen.getByText(/never influence Navik editorial ranking or verification status/i),
+      screen.getByText(/never influence AvsarPath editorial ranking or verification status/i),
     ).toBeInTheDocument();
 
     const firstMarker = screen.getByRole('button', { name: /Go to slide 1 of/i });

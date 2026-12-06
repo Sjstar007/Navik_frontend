@@ -4,8 +4,13 @@ import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Data minimization and privacy commitments for visitors using Navik.',
+  description: 'Data minimization and privacy commitments for visitors using AvsarPath.',
   alternates: { canonical: '/privacy' },
+  openGraph: {
+    url: '/privacy',
+    title: 'Privacy Policy - AvsarPath',
+    description: 'Data minimization and privacy commitments for visitors using AvsarPath.',
+  },
 };
 
 export default function PrivacyPage() {
@@ -27,8 +32,8 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-sm text-slate-700">
-          Navik follows privacy-by-default principles. Browsing public opportunity listings, search,
-          and official source links does not require creating an account.
+          AvsarPath follows privacy-by-default principles. Browsing public opportunity listings,
+          search, and official source links does not require creating an account.
         </p>
 
         <h2 className="text-lg font-bold text-slate-900">Information We Do Not Collect</h2>

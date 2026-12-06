@@ -38,15 +38,25 @@ const EXAM_CATEGORIES: CategoryDefinition[] = [
   { id: 'teaching-health', label: 'Teaching & Technical', shortLabel: 'Teaching & Medical' },
 ];
 
-const REGION_CHIPS = [
-  'All States',
+const PINNED_REGIONS = [
+  'All India',
   'Bihar',
   'Rajasthan',
   'Maharashtra',
   'Uttar Pradesh',
   'Haryana',
-  'Central / All India',
-];
+  'Madhya Pradesh',
+] as const;
+
+function matchesRegionFilter(examRegion: string, selectedRegion: string): boolean {
+  if (selectedRegion === 'All States') return true;
+  const normalizedExam = examRegion.trim().toLowerCase();
+  const normalizedSelected = selectedRegion.trim().toLowerCase();
+  if (normalizedSelected === 'all india') {
+    return normalizedExam === 'all india' || normalizedExam.includes('central');
+  }
+  return normalizedExam === normalizedSelected || normalizedExam.includes(normalizedSelected);
+}
 
 function classifyExamCategory(item: OpportunityCardDto): Exclude<ExamCategoryId, 'all'> {
   const haystack =
@@ -165,16 +175,53 @@ export function HomeExamExperience({
     return counts;
   }, [exams]);
 
+  const regionChips = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const pinned of PINNED_REGIONS) {
+      counts.set(pinned, 0);
+    }
+    for (const exam of exams) {
+      const reg = exam.region.trim();
+      if (!reg) continue;
+      let matchedPinned = false;
+      for (const pinned of PINNED_REGIONS) {
+        if (matchesRegionFilter(reg, pinned)) {
+          counts.set(pinned, (counts.get(pinned) ?? 0) + 1);
+          matchedPinned = true;
+          break;
+        }
+      }
+      if (!matchedPinned) {
+        counts.set(reg, (counts.get(reg) ?? 0) + 1);
+      }
+    }
+
+    const extraTopStates = Array.from(counts.entries())
+      .filter(
+        ([name, count]) =>
+          !PINNED_REGIONS.includes(name as (typeof PINNED_REGIONS)[number]) && count >= 4,
+      )
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 6)
+      .map(([name]) => name);
+
+    return [
+      { label: 'All States', value: 'All States', count: exams.length },
+      ...[...PINNED_REGIONS, ...extraTopStates].map((name) => ({
+        label: name,
+        value: name,
+        count: counts.get(name) ?? 0,
+      })),
+    ];
+  }, [exams]);
+
   const filteredExams = useMemo(() => {
     const query = filterText.trim().toLowerCase();
     return exams.filter((exam) => {
       if (selectedCategory !== 'all' && classifyExamCategory(exam) !== selectedCategory) {
         return false;
       }
-      if (
-        selectedRegion !== 'All States' &&
-        !exam.region.toLowerCase().includes(selectedRegion.toLowerCase())
-      ) {
+      if (!matchesRegionFilter(exam.region, selectedRegion)) {
         return false;
       }
       if (query) {
@@ -219,8 +266,8 @@ export function HomeExamExperience({
               tabIndex={-1}
               className="mt-4 max-w-2xl text-3xl font-bold leading-[1.13] tracking-[-0.03em] text-ink sm:text-[2.5rem]"
             >
-              Find verified exam details.{' '}
-              <span className="text-ember-text">Apply only on official portals.</span>
+              Sarkari Jobs, Government Exams &amp; Results —{' '}
+              <span className="text-ember-text">Verified from Official Notices</span>
             </h1>
 
             <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
@@ -248,7 +295,7 @@ export function HomeExamExperience({
                   verified exams listed
                 </p>
                 <p className="text-xs text-ink-secondary">
-                  Synced directly from Navik official notice records
+                  Synced directly from AvsarPath official notice records
                 </p>
               </div>
             </li>
@@ -399,24 +446,25 @@ export function HomeExamExperience({
             role="group"
             aria-label="Filter by state"
           >
-            {REGION_CHIPS.map((region) => {
-              const active = selectedRegion === region;
+            {regionChips.map((chip) => {
+              const active = selectedRegion === chip.value;
               return (
                 <button
-                  key={region}
+                  key={chip.value}
                   type="button"
                   aria-pressed={active}
                   onClick={() => {
-                    setSelectedRegion(region);
+                    setSelectedRegion(chip.value);
                     setPage(1);
                   }}
-                  className={`inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-medium transition-colors ${
+                  className={`inline-flex min-h-8 items-center gap-1 rounded-full border px-3 text-xs font-medium transition-colors ${
                     active
                       ? 'border-ember bg-[#FDECE4] font-semibold text-ink'
                       : 'border-hairline bg-subtle text-ink-secondary hover:border-control hover:text-ink'
                   }`}
                 >
-                  {region === 'Central / All India' ? 'Central' : region}
+                  <span>{chip.label}</span>
+                  <span className="tabular-nums text-[10px] text-ink-muted">({chip.count})</span>
                 </button>
               );
             })}
@@ -454,9 +502,17 @@ export function HomeExamExperience({
               : ''}
             {selectedRegion !== 'All States' ? ` · ${selectedRegion}` : ''}
           </p>
-          <Link href="/search" className="font-semibold text-ember-text hover:underline">
-            Advanced exam search &rarr;
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/exams"
+              className="font-semibold text-ink hover:text-ember-text hover:underline"
+            >
+              Browse all {totalPublishedCount ?? exams.length} verified exams &rarr;
+            </Link>
+            <Link href="/search" className="font-semibold text-ember-text hover:underline">
+              Advanced exam search &rarr;
+            </Link>
+          </div>
         </div>
 
         {/* Exam Selection Cards Grid (unslopped from s3.png) */}

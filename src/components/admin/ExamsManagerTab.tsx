@@ -4,6 +4,7 @@ import type { MouseEvent } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Copy, Edit3, Layers, Plus, Search, Trash2, X } from 'lucide-react';
 import { ClientPagination } from '@/components/common/ClientPagination';
+import { formatIstDate } from '@/lib/formatters';
 import {
   adminProxyFetch,
   type AdminAuthorityOption,
@@ -37,7 +38,9 @@ export function ExamsManagerTab({
   const [q, setQ] = useState('');
   const [debouncedQ, setDebouncedQ] = useState('');
   const [pubStatus, setPubStatus] = useState<string>(initialStatus);
+  const [lifecycleFilter, setLifecycleFilter] = useState<string>('');
   const [missingFeeOnly, setMissingFeeOnly] = useState(false);
+  const [expiredOnly, setExpiredOnly] = useState(false);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -86,7 +89,9 @@ export function ExamsManagerTab({
       const sp = new URLSearchParams();
       if (debouncedQ.trim()) sp.set('q', debouncedQ.trim());
       if (pubStatus !== 'ALL') sp.set('publicationStatus', pubStatus);
+      if (lifecycleFilter) sp.set('lifecycleStatus', lifecycleFilter);
       if (missingFeeOnly) sp.set('missingFee', 'true');
+      if (expiredOnly) sp.set('expiredOnly', 'true');
       sp.set('page', String(page));
       sp.set('pageSize', String(pageSize));
 
@@ -117,7 +122,7 @@ export function ExamsManagerTab({
         setLoading(false);
       }
     }
-  }, [debouncedQ, missingFeeOnly, page, pageSize, pubStatus]);
+  }, [debouncedQ, expiredOnly, lifecycleFilter, missingFeeOnly, page, pageSize, pubStatus]);
 
   useEffect(() => {
     void loadList();
@@ -262,6 +267,28 @@ export function ExamsManagerTab({
             </button>
           ))}
 
+          <select
+            aria-label="Filter by lifecycle status"
+            value={lifecycleFilter}
+            onChange={(e) => {
+              setLifecycleFilter(e.target.value);
+              setPage(1);
+            }}
+            className="ml-2 min-h-9 rounded-lg border border-control bg-subtle px-2.5 text-xs text-ink"
+          >
+            <option value="">All Lifecycle Statuses</option>
+            <option value="APPLICATION_OPEN">APPLICATION_OPEN</option>
+            <option value="NOTIFIED">NOTIFIED</option>
+            <option value="APPLICATION_CLOSED">APPLICATION_CLOSED</option>
+            <option value="ADMIT_CARD_OUT">ADMIT_CARD_OUT</option>
+            <option value="ANSWER_KEY_OUT">ANSWER_KEY_OUT</option>
+            <option value="RESULT_DECLARED">RESULT_DECLARED</option>
+            <option value="POSTPONED">POSTPONED</option>
+            <option value="EXPIRED">EXPIRED</option>
+            <option value="TENTATIVE">TENTATIVE</option>
+            <option value="EXPECTED">EXPECTED</option>
+          </select>
+
           <label className="ml-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-ink-secondary">
             <input
               type="checkbox"
@@ -273,6 +300,19 @@ export function ExamsManagerTab({
               className="rounded border-control"
             />
             <span>Missing Fee Only</span>
+          </label>
+
+          <label className="ml-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-ink-secondary">
+            <input
+              type="checkbox"
+              checked={expiredOnly}
+              onChange={(e) => {
+                setExpiredOnly(e.target.checked);
+                setPage(1);
+              }}
+              className="rounded border-control"
+            />
+            <span>Overdue Close Date</span>
           </label>
         </div>
 
@@ -393,6 +433,8 @@ export function ExamsManagerTab({
               <th className="px-3 py-3">Exam &amp; Authority</th>
               <th className="px-3 py-3">State / Type</th>
               <th className="px-3 py-3">Fee Summary</th>
+              <th className="px-3 py-3">Lifecycle</th>
+              <th className="px-3 py-3">Close Date</th>
               <th className="px-3 py-3">PYQs</th>
               <th className="px-3 py-3">Status</th>
               <th className="px-3 py-3 text-right">Actions</th>
@@ -401,19 +443,31 @@ export function ExamsManagerTab({
           <tbody className="divide-y divide-hairline">
             {loading ? (
               <tr>
-                <td colSpan={7} className="px-4 py-6 text-center text-ink-muted">
+                <td colSpan={9} className="px-4 py-6 text-center text-ink-muted">
                   Loading records...
                 </td>
               </tr>
             ) : items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-6 text-center text-ink-muted">
+                <td colSpan={9} className="px-4 py-6 text-center text-ink-muted">
                   No exams match these filters.
                 </td>
               </tr>
             ) : (
               items.map((item) => {
                 const isSelected = selectedIds.includes(item.id);
+                const closeDateLabel = formatIstDate(item.applicationCloseAt);
+                const isOverdue = Boolean(
+                  item.applicationCloseAt &&
+                  new Date(item.applicationCloseAt).getTime() < Date.now() &&
+                  ![
+                    'APPLICATION_CLOSED',
+                    'EXPIRED',
+                    'CANCELLED',
+                    'RESULT_DECLARED',
+                    'REVISED_RESULT',
+                  ].includes(item.lifecycleStatus),
+                );
                 return (
                   <tr
                     key={item.id}
@@ -438,6 +492,21 @@ export function ExamsManagerTab({
                     </td>
                     <td className="max-w-[180px] truncate px-3 py-3 text-ink-secondary">
                       {item.feeSummary || <span className="text-amber-800">Not stated</span>}
+                    </td>
+                    <td className="px-3 py-3">
+                      <span className="inline-flex rounded bg-raised px-2 py-0.5 text-[10px] font-semibold text-ink">
+                        {item.lifecycleStatus}
+                      </span>
+                    </td>
+                    <td className="tabular-nums px-3 py-3 text-ink-secondary">
+                      <span className={isOverdue ? 'font-semibold text-rose-700' : undefined}>
+                        {closeDateLabel ?? 'Not stated'}
+                      </span>
+                      {isOverdue ? (
+                        <span className="mt-0.5 block text-[10px] font-semibold text-rose-700">
+                          Overdue
+                        </span>
+                      ) : null}
                     </td>
                     <td className="tabular-nums px-3 py-3 font-semibold text-ink">
                       {item.papersCount}

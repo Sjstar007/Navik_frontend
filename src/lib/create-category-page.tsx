@@ -11,6 +11,11 @@ export function createCategoryHubPage(hubKey: keyof typeof CATEGORY_HUBS) {
     title: hub.title,
     description: hub.description,
     alternates: { canonical: hub.href },
+    openGraph: {
+      url: hub.href,
+      title: `${hub.title} - AvsarPath`,
+      description: hub.description,
+    },
   };
 
   async function Page({ searchParams }: { searchParams: Promise<RawSearchParams> }) {

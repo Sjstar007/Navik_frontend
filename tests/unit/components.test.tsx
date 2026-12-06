@@ -39,4 +39,11 @@ describe('Opportunity & Navigation Components', () => {
     expect(screen.getByText('Tentative')).toBeInTheDocument();
     expect(screen.getByText('Sample Preview')).toBeInTheDocument();
   });
+
+  it('renders Published date visibly on opportunity cards when publishedAt is present', () => {
+    const publishedSample = SAMPLE_OPPORTUNITIES[0]!;
+    render(<OpportunityCard opportunity={publishedSample} />);
+
+    expect(screen.getByText(/Published:/i)).toBeInTheDocument();
+  });
 });

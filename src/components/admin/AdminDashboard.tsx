@@ -7,7 +7,6 @@ import {
   Activity,
   BookOpenCheck,
   ClipboardList,
-  Compass,
   ExternalLink,
   FileSpreadsheet,
   Inbox,
@@ -185,12 +184,16 @@ export function AdminDashboard({ userEmail }: AdminDashboardProps) {
       <div>
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ember text-ink shadow-2xs">
-              <Compass className="h-4 w-4" aria-hidden="true" />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/avsarpath.png"
+              alt="AvsarPath"
+              width={92}
+              height={36}
+              className="h-7 w-auto shrink-0 object-contain"
+            />
             <div className="leading-none">
-              <span className="block text-sm font-bold tracking-tight text-ink">Navik</span>
-              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                 Admin Studio
               </span>
             </div>

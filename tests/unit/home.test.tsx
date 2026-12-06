@@ -22,24 +22,26 @@ vi.mock('@/lib/opportunities-service', async (importOriginal) => {
   };
 });
 
-describe('Navik Frontend HomePage', () => {
-  it('loads default public environment settings for Navik', () => {
-    expect(publicEnv.NEXT_PUBLIC_APP_NAME).toBe('Navik');
+describe('AvsarPath Frontend HomePage', () => {
+  it('loads default public environment settings for AvsarPath', () => {
+    expect(publicEnv.NEXT_PUBLIC_APP_NAME).toBe('AvsarPath');
     expect(publicEnv.NEXT_PUBLIC_TIMEZONE).toBe('Asia/Kolkata');
   });
 
-  it('renders the focused Exam Discovery homepage with search, categories, and disclaimer', async () => {
+  it('renders the focused Exam Discovery homepage with search, categories, HotTopicsCarousel, and disclaimer', async () => {
     const pageUi = await HomePage();
     render(pageUi);
 
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Find verified exam details\. Apply only on official portals\./i,
+        name: /Sarkari Jobs, Government Exams & Results — Verified from Official Notices/i,
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole('search')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Select Your Exam/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /All India/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Madhya Pradesh/i })).toBeInTheDocument();
     expect(screen.getByText(/Independent information platform/i)).toBeInTheDocument();
 
     // Verify category tab interaction filters exam cards without crashing

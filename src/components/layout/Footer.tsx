@@ -9,17 +9,24 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <p className="text-base font-bold text-ink">{appName}</p>
+            <Link href="/" className="inline-flex items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/avsarpath.png"
+                alt={`${appName}.com`}
+                width={116}
+                height={45}
+                className="h-9 w-auto object-contain"
+              />
+            </Link>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-secondary">
-              Independent Indian public-exam directory with traceable official sources, verified
-              fees, important dates, and provenance timestamps.
+              {appName}.com is an independent Indian public-exam directory with traceable official
+              sources, verified fees, important dates, and provenance timestamps.
             </p>
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-ink">
-              Exam Discovery
-            </h2>
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink">Exam Discovery</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/#select-exam" className="hover:text-ember-text hover:underline">
@@ -45,9 +52,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-ink">
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink">
               Trust &amp; Policies
-            </h2>
+            </p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/about" className="hover:text-ember-text hover:underline">
@@ -89,11 +96,11 @@ export function Footer() {
         </div>
 
         <div className="mt-10 rounded-xl border border-hairline bg-canvas p-4 text-xs leading-relaxed text-ink-secondary">
-          <strong className="text-ink">Disclaimer:</strong> {appName} is an independent information
-          platform and is <strong className="text-ink">not</strong> affiliated with SSC, IBPS, SBI,
-          RRB, UPSC, state commissions, or any government department. We do not submit applications
-          or process candidate results. Always verify final details on the official authority
-          website; the official notice prevails.
+          <strong className="text-ink">Disclaimer:</strong> {appName} ({appName}.com) is an
+          independent information platform and is <strong className="text-ink">not</strong>{' '}
+          affiliated with SSC, IBPS, SBI, RRB, UPSC, state commissions, or any government
+          department. We do not submit applications or process candidate results. Always verify
+          final details on the official authority website; the official notice prevails.
         </div>
       </div>
     </footer>

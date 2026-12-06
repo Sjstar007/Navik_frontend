@@ -129,7 +129,7 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
         <div>
           <h2 className="text-base font-bold text-ink">CSV &amp; Excel (.xlsx) Exam Importer</h2>
           <p className="mt-1 text-xs text-ink-secondary">
-            Supports the 22-column Navik CSV template plus optional <code>exam_date</code>,{' '}
+            Supports the 22-column AvsarPath CSV template plus optional <code>exam_date</code>,{' '}
             <code>PYQ_2021</code>–<code>PYQ_2026</code>, and <code>MASTER</code> workbook columns (
             <code>YYYY-MM-DD</code>, <code>DD/MM/YYYY</code>, or Excel dates).
           </p>
@@ -137,7 +137,7 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
 
         <a
           href="/api/admin/proxy/import/template.csv"
-          download="navik-exam-import-template.csv"
+          download="avsarpath-exam-import-template.csv"
           className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-control bg-subtle px-4 text-xs font-semibold text-ink hover:bg-[#FDECE4]"
         >
           <Download className="h-4 w-4" aria-hidden="true" />

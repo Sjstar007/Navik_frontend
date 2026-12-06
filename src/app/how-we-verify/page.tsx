@@ -5,8 +5,14 @@ import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 export const metadata: Metadata = {
   title: 'How We Verify Information',
   description:
-    'Editorial verification standards, confidence labels, machine check vs. human verification timestamps, and corrigendum tracking on Navik.',
+    'Editorial verification standards, confidence labels, machine check vs. human verification timestamps, and corrigendum tracking on AvsarPath.',
   alternates: { canonical: '/how-we-verify' },
+  openGraph: {
+    url: '/how-we-verify',
+    title: 'How We Verify Information - AvsarPath',
+    description:
+      'Editorial verification standards, confidence labels, machine check vs. human verification timestamps, and corrigendum tracking on AvsarPath.',
+  },
 };
 
 export default function HowWeVerifyPage() {
@@ -28,7 +34,7 @@ export default function HowWeVerifyPage() {
           How We Verify Information
         </h1>
         <p className="text-base text-slate-700">
-          Trust comes before volume. Every opportunity published on Navik must trace back to an
+          Trust comes before volume. Every opportunity published on AvsarPath must trace back to an
           official authority notice or portal.
         </p>
 
@@ -37,7 +43,7 @@ export default function HowWeVerifyPage() {
           <p className="text-sm text-slate-700">
             We record the conducting authority, official source URL, notice or advertisement
             reference number, and official publication date. Official links are always shown
-            separately from Navik navigation links.
+            separately from AvsarPath navigation links.
           </p>
         </section>
 

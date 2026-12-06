@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Compass } from 'lucide-react';
 import { publicEnv } from '@/lib/env';
 import { MobileNav, type NavLinkItem } from './MobileNav';
 
@@ -39,15 +38,15 @@ export function AppHeader() {
           href="/"
           className="inline-flex min-h-10 items-center gap-2.5 rounded-lg pr-2 text-ink transition-opacity hover:opacity-85"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ember text-ink shadow-2xs">
-            <Compass className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="text-base font-bold tracking-tight">{appName}</span>
-            <span className="mt-0.5 text-[10px] font-medium tracking-wide text-ink-muted">
-              Verified Exam Directory
-            </span>
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/avsarpath.png"
+            alt={`${appName} — Verified Exam Directory`}
+            width={116}
+            height={45}
+            className="h-9 w-auto shrink-0 object-contain"
+          />
+          <span className="sr-only">{appName} — Verified Exam Directory</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">

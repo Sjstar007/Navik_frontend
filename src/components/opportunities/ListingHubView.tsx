@@ -5,7 +5,7 @@ import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
 import { FilterChips, FilterPanel } from '@/components/opportunities/FilterPanel';
 import { OpportunityList } from '@/components/opportunities/OpportunityList';
 import { GlobalSearch } from '@/components/search/GlobalSearch';
-import { fetchOpportunities } from '@/lib/opportunities-service';
+import { fetchAuthorities, fetchOpportunities, fetchRegions } from '@/lib/opportunities-service';
 import type {
   LifecycleStatus,
   OpportunityQueryParams,
@@ -68,7 +68,11 @@ export async function ListingHubView({
   showSearchBar = false,
 }: ListingHubViewProps) {
   const query = parseQueryFromSearchParams(rawSearchParams, defaultQuery);
-  const result = await fetchOpportunities(query);
+  const [result, authorities, regions] = await Promise.all([
+    fetchOpportunities(query),
+    fetchAuthorities(),
+    fetchRegions(),
+  ]);
 
   const flatParams: Record<string, string | undefined> = {
     q: query.q,
@@ -113,6 +117,8 @@ export async function ListingHubView({
           currentQuery={query}
           lockedCategory={lockedCategory}
           lockedType={lockedType}
+          authorityOptions={authorities}
+          regionOptions={regions.map((r) => r.name)}
         />
 
         <div>

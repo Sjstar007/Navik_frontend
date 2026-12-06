@@ -20,6 +20,7 @@ import {
   getOpportunityTypeLabel,
 } from '@/lib/formatters';
 import { fetchOpportunities, fetchOpportunityBySlug } from '@/lib/opportunities-service';
+import { buildBreadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -53,7 +54,8 @@ export async function generateMetadata({
     alternates: { canonical: `/opportunities/${item.slug}` },
     robots: item.isSamplePreview ? { index: false, follow: false } : undefined,
     openGraph: {
-      title: item.title,
+      url: `/opportunities/${item.slug}`,
+      title: `${item.title} - AvsarPath`,
       description: item.summary,
       type: 'article',
     },
@@ -95,12 +97,20 @@ export default async function OpportunityDetailPage({
         description: item.summary,
         datePosted: item.publishedAt,
         validThrough: item.applicationCloseAt ?? undefined,
+        employmentType: 'FULL_TIME',
         hiringOrganization: {
           '@type': 'Organization',
           name: item.authorityName,
           sameAs: item.officialSourceUrl,
         },
-        jobLocationType: 'TELECOMMUTE',
+        jobLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            addressRegion: item.region,
+            addressCountry: 'IN',
+          },
+        },
         applicantLocationRequirements: {
           '@type': 'Country',
           name: 'IN',
@@ -108,8 +118,16 @@ export default async function OpportunityDetailPage({
       }
     : null;
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', itemPath: '/' },
+    { name: 'Exams', itemPath: '/exams' },
+    { name: item.authorityName, itemPath: `/authorities/${item.authoritySlug}` },
+    { name: item.title, itemPath: `/opportunities/${item.slug}` },
+  ]);
+
   const keyDate = formatIstDate(item.importantDate ?? item.applicationCloseAt);
   const openDate = formatIstDate(item.applicationOpenAt);
+  const publishedAtDate = formatIstDate(item.publishedAt);
   const sourcePublished = formatIstDate(item.sourcePublishedAt);
   const verifiedAt = formatIstDateTime(item.humanVerifiedAt);
   const feeHeadline = extractHeadlineMetric(item.feeSummary, 'See notice');
@@ -121,6 +139,10 @@ export default async function OpportunityDetailPage({
 
   return (
     <article className="space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {jobPostingJsonLd ? (
         <script
           type="application/ld+json"
@@ -179,6 +201,17 @@ export default async function OpportunityDetailPage({
               </span>
               <span>
                 Notice: <strong className="font-medium text-ink">{item.noticeNumber}</strong>
+              </span>
+            </>
+          ) : null}
+          {publishedAtDate ? (
+            <>
+              <span aria-hidden="true" className="text-ink-muted">
+                &bull;
+              </span>
+              <span>
+                Published:{' '}
+                <strong className="tabular-nums font-medium text-ink">{publishedAtDate}</strong>
               </span>
             </>
           ) : null}
@@ -433,7 +466,7 @@ export default async function OpportunityDetailPage({
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {relatedOpportunities.map((rel) => (
               <li key={rel.id}>
-                <OpportunityCard opportunity={rel} />
+                <OpportunityCard opportunity={rel} headingLevel="h3" />
               </li>
             ))}
           </ul>

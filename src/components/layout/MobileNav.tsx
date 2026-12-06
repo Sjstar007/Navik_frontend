@@ -73,7 +73,16 @@ export function MobileNav({ links, appName }: MobileNavProps) {
       >
         <div className="ml-auto flex h-full w-full max-w-xs flex-col border-l border-hairline bg-card shadow-xl">
           <div className="flex items-center justify-between border-b border-hairline px-4 py-3.5">
-            <span className="text-base font-bold text-ink">{appName}</span>
+            <span className="inline-flex items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/avsarpath.png"
+                alt={appName}
+                width={104}
+                height={40}
+                className="h-8 w-auto object-contain"
+              />
+            </span>
             <button
               type="button"
               onClick={handleClose}

@@ -1,5 +1,5 @@
 import { apiFetch } from './api-client';
-import { AUTHORITIES_CATALOG } from './catalog-config';
+import { AUTHORITIES_CATALOG, REGION_OPTIONS } from './catalog-config';
 import { isSamplePreviewEnabled } from './env';
 import { SAMPLE_OPPORTUNITIES } from './sample-data';
 import type {
@@ -186,6 +186,50 @@ export async function fetchOpportunities(
       isSampleData: false,
       apiError: error instanceof Error ? error.message : 'Unable to load opportunities right now.',
     };
+  }
+}
+
+export async function fetchAllPublishedOpportunities(
+  maxPages = 10,
+): Promise<PaginatedOpportunitiesResponse> {
+  const firstPage = await fetchOpportunities({ sort: 'updated', page: 1, pageSize: 100 });
+  if (firstPage.apiError || firstPage.isSampleData || firstPage.totalPages <= 1) {
+    return firstPage;
+  }
+
+  const pageNumbers: number[] = [];
+  const limit = Math.min(firstPage.totalPages, maxPages);
+  for (let p = 2; p <= limit; p += 1) {
+    pageNumbers.push(p);
+  }
+
+  const rest = await Promise.all(
+    pageNumbers.map((page) => fetchOpportunities({ sort: 'updated', page, pageSize: 100 })),
+  );
+
+  const combined = [...firstPage.items];
+  for (const res of rest) {
+    combined.push(...res.items);
+  }
+
+  return {
+    ...firstPage,
+    items: combined,
+    pageSize: combined.length || firstPage.pageSize,
+  };
+}
+
+export interface RegionApiDto {
+  name: string;
+  publishedCount: number;
+}
+
+export async function fetchRegions(): Promise<RegionApiDto[]> {
+  try {
+    const res = await apiFetch<{ data: RegionApiDto[] }>('/regions', { cache: 'no-store' });
+    return res.data;
+  } catch {
+    return REGION_OPTIONS.map((name) => ({ name, publishedCount: 0 }));
   }
 }
 

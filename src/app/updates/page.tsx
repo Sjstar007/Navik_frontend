@@ -10,6 +10,11 @@ export const metadata: Metadata = {
   title: hub.title,
   description: hub.description,
   alternates: { canonical: hub.href },
+  openGraph: {
+    url: hub.href,
+    title: `${hub.title} - AvsarPath`,
+    description: hub.description,
+  },
 };
 
 export default async function UpdatesPage({

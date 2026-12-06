@@ -9,6 +9,7 @@ import type { OpportunityCardDto } from '@/types/opportunity';
 interface OpportunityCardProps {
   opportunity: OpportunityCardDto;
   highlightQuery?: string;
+  headingLevel?: 'h2' | 'h3';
 }
 
 function renderHighlightedText(text: string, query?: string): ReactNode {
@@ -30,10 +31,16 @@ function renderHighlightedText(text: string, query?: string): ReactNode {
   );
 }
 
-export function OpportunityCard({ opportunity, highlightQuery }: OpportunityCardProps) {
+export function OpportunityCard({
+  opportunity,
+  highlightQuery,
+  headingLevel = 'h2',
+}: OpportunityCardProps) {
   const keyDate = formatIstDate(opportunity.importantDate);
+  const publishedDate = formatIstDate(opportunity.publishedAt);
   const verifiedDate = formatIstDateTime(opportunity.humanVerifiedAt);
   const updatedDate = formatIstDate(opportunity.updatedAt);
+  const TitleTag = headingLevel;
 
   return (
     <article className="group rounded-xl border border-hairline bg-card p-5 transition-all duration-150 hover:border-ember/40 hover:shadow-[0_10px_28px_rgba(31,27,22,0.06)]">
@@ -54,14 +61,14 @@ export function OpportunityCard({ opportunity, highlightQuery }: OpportunityCard
         ) : null}
       </div>
 
-      <h2 className="mt-3 text-base font-semibold leading-snug text-ink sm:text-lg">
+      <TitleTag className="mt-3 text-base font-semibold leading-snug text-ink sm:text-lg">
         <Link
           href={`/opportunities/${opportunity.slug}`}
           className="transition-colors group-hover:text-ember-text hover:underline"
         >
           {renderHighlightedText(opportunity.title, highlightQuery)}
         </Link>
-      </h2>
+      </TitleTag>
 
       <p className="mt-1 text-sm font-medium text-ink-secondary">
         <Link
@@ -90,9 +97,12 @@ export function OpportunityCard({ opportunity, highlightQuery }: OpportunityCard
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3 text-xs text-ink-muted">
-        <span className="tabular-nums">
-          {verifiedDate ? `Human verified: ${verifiedDate}` : `Updated: ${updatedDate ?? 'Recent'}`}
-        </span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
+          {publishedDate ? <span>Published: {publishedDate}</span> : null}
+          <span>
+            {verifiedDate ? `Verified: ${verifiedDate}` : `Updated: ${updatedDate ?? 'Recent'}`}
+          </span>
+        </div>
         <Link
           href={`/opportunities/${opportunity.slug}`}
           className="inline-flex items-center gap-1 font-semibold text-ember-text transition-colors hover:underline"

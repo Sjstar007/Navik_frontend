@@ -10,6 +10,7 @@ import {
   REGION_OPTIONS,
 } from '@/lib/catalog-config';
 import type {
+  AuthorityDto,
   LifecycleStatus,
   OpportunityQueryParams,
   OpportunitySortOption,
@@ -21,6 +22,8 @@ interface FilterPanelProps {
   currentQuery: OpportunityQueryParams;
   lockedCategory?: string;
   lockedType?: OpportunityType;
+  authorityOptions?: AuthorityDto[];
+  regionOptions?: string[];
 }
 
 const OPPORTUNITY_TYPES: { value: OpportunityType; label: string }[] = [
@@ -56,6 +59,8 @@ function FilterFormFields({
   currentQuery,
   lockedCategory,
   lockedType,
+  authorityOptions = AUTHORITIES_CATALOG,
+  regionOptions = [...REGION_OPTIONS],
   idPrefix,
   onSubmitClose,
 }: FilterPanelProps & { idPrefix: string; onSubmitClose?: () => void }) {
@@ -130,10 +135,12 @@ function FilterFormFields({
           defaultValue={currentQuery.authority ?? ''}
           className="mt-1.5 min-h-10 w-full rounded-lg border border-control bg-card px-3 text-sm text-ink"
         >
-          <option value="">All Authorities</option>
-          {AUTHORITIES_CATALOG.map((auth) => (
+          <option value="">All Authorities ({authorityOptions.length})</option>
+          {authorityOptions.map((auth) => (
             <option key={auth.slug} value={auth.slug}>
-              {auth.shortName} — {auth.name}
+              {auth.shortName && auth.shortName.toLowerCase() !== auth.name.toLowerCase()
+                ? `${auth.shortName} — ${auth.name}`
+                : auth.name}
             </option>
           ))}
         </select>
@@ -152,8 +159,8 @@ function FilterFormFields({
           defaultValue={currentQuery.region ?? ''}
           className="mt-1.5 min-h-10 w-full rounded-lg border border-control bg-card px-3 text-sm text-ink"
         >
-          <option value="">All Regions</option>
-          {REGION_OPTIONS.map((region) => (
+          <option value="">All Regions ({regionOptions.length})</option>
+          {regionOptions.map((region) => (
             <option key={region} value={region}>
               {region}
             </option>
@@ -310,6 +317,8 @@ export function FilterPanel({
   currentQuery,
   lockedCategory,
   lockedType,
+  authorityOptions,
+  regionOptions,
 }: FilterPanelProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -374,6 +383,8 @@ export function FilterPanel({
                 currentQuery={currentQuery}
                 lockedCategory={lockedCategory}
                 lockedType={lockedType}
+                authorityOptions={authorityOptions}
+                regionOptions={regionOptions}
                 idPrefix="mobile-filter"
                 onSubmitClose={() => setMobileOpen(false)}
               />
@@ -394,6 +405,8 @@ export function FilterPanel({
             currentQuery={currentQuery}
             lockedCategory={lockedCategory}
             lockedType={lockedType}
+            authorityOptions={authorityOptions}
+            regionOptions={regionOptions}
             idPrefix="desktop-filter"
           />
         </div>

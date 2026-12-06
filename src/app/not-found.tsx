@@ -1,5 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { GlobalSearch } from '@/components/search/GlobalSearch';
+
+export const metadata: Metadata = {
+  title: '404 — Page Not Found',
+  description: 'The requested page could not be found on AvsarPath.',
+  robots: { index: false, follow: true },
+};
 
 export default function NotFoundPage() {
   return (

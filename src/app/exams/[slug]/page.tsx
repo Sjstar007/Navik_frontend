@@ -54,6 +54,11 @@ export async function generateMetadata({
     title: exam.title,
     description: exam.description,
     alternates: { canonical: `/exams/${slug}` },
+    openGraph: {
+      url: `/exams/${slug}`,
+      title: `${exam.title} - AvsarPath`,
+      description: exam.description,
+    },
   };
 }
 

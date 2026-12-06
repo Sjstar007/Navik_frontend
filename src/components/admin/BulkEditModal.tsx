@@ -7,6 +7,7 @@ import {
   type AdminAuthorityOption,
   type AdminOpportunityListItem,
 } from './admin-types';
+import { SearchableAuthoritySelect } from './SearchableAuthoritySelect';
 
 type BulkFieldKey =
   | 'publicationStatus'
@@ -319,19 +320,13 @@ export function BulkEditModal({
             {renderFieldRow(
               'authorityId',
               'Authority',
-              <select
-                aria-label="Bulk Authority"
+              <SearchableAuthoritySelect
+                ariaLabel="Bulk Authority"
                 disabled={!enabled.authorityId}
+                authorities={authorities}
                 value={values.authorityId}
-                onChange={(e) => setFieldValue('authorityId', e.target.value)}
-                className="min-h-9 w-full rounded-lg border border-control bg-card px-2.5 text-ink"
-              >
-                {authorities.map((auth) => (
-                  <option key={auth.id} value={auth.id}>
-                    {auth.name}
-                  </option>
-                ))}
-              </select>,
+                onChange={(nextId) => setFieldValue('authorityId', nextId)}
+              />,
             )}
 
             {renderFieldRow(

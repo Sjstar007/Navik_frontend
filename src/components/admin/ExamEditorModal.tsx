@@ -7,6 +7,7 @@ import {
   type AdminAuthorityOption,
   type AdminOpportunityDetail,
 } from './admin-types';
+import { SearchableAuthoritySelect } from './SearchableAuthoritySelect';
 
 interface ExamEditorModalProps {
   opportunityId: string | null; // null = create mode
@@ -28,6 +29,8 @@ export function ExamEditorModal({
 }: ExamEditorModalProps) {
   const [loading, setLoading] = useState(Boolean(opportunityId));
   const [saving, setSaving] = useState(false);
+  const [confirmingSave, setConfirmingSave] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeSubTab, setActiveSubTab] = useState<'details' | 'pyq' | 'timeline' | 'history'>(
     'details',
@@ -114,8 +117,15 @@ export function ExamEditorModal({
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSaving(true);
     setError(null);
+    setSaveSuccess(null);
+
+    if (opportunityId && !confirmingSave) {
+      setConfirmingSave(true);
+      return;
+    }
+
+    setSaving(true);
     try {
       const payload = {
         title,
@@ -146,6 +156,8 @@ export function ExamEditorModal({
           { method: 'PATCH', body: JSON.stringify(payload) },
         );
         setDetail(updated);
+        setConfirmingSave(false);
+        setSaveSuccess('Changes saved to live record.');
       } else {
         await adminProxyFetch<AdminOpportunityDetail>('opportunities', {
           method: 'POST',
@@ -158,6 +170,7 @@ export function ExamEditorModal({
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Save failed.');
+      setConfirmingSave(false);
     } finally {
       setSaving(false);
     }
@@ -326,6 +339,15 @@ export function ExamEditorModal({
             </div>
           ) : null}
 
+          {saveSuccess ? (
+            <div
+              role="status"
+              className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-900"
+            >
+              {saveSuccess}
+            </div>
+          ) : null}
+
           {loading ? (
             <p className="text-sm text-ink-secondary">Loading exam details...</p>
           ) : activeSubTab === 'details' ? (
@@ -347,17 +369,12 @@ export function ExamEditorModal({
                   <label className="block text-xs font-semibold text-ink-secondary">
                     Conducting Authority *
                   </label>
-                  <select
+                  <SearchableAuthoritySelect
+                    ariaLabel="Conducting Authority"
+                    authorities={authorities}
                     value={authorityId}
-                    onChange={(e) => setAuthorityId(e.target.value)}
-                    className="mt-1 min-h-10 w-full rounded-lg border border-control bg-subtle px-3 text-ink"
-                  >
-                    {authorities.map((a) => (
-                      <option key={a.id} value={a.id}>
-                        {a.name} ({a.region})
-                      </option>
-                    ))}
-                  </select>
+                    onChange={setAuthorityId}
+                  />
                 </div>
 
                 <div>
@@ -612,22 +629,61 @@ export function ExamEditorModal({
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 border-t border-hairline pt-4">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="inline-flex min-h-10 items-center rounded-xl border border-control bg-card px-4 text-xs font-semibold text-ink hover:bg-subtle"
+              {confirmingSave ? (
+                <div
+                  role="alertdialog"
+                  aria-label="Confirm saving changes"
+                  className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950"
                 >
-                  Close
-                </button>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="inline-flex min-h-10 items-center rounded-xl bg-ember px-5 text-xs font-semibold text-ink hover:bg-ember-hover disabled:opacity-60"
-                >
-                  {saving ? 'Saving...' : opportunityId ? 'Save Changes' : 'Create Exam'}
-                </button>
-              </div>
+                  <p className="font-bold">Confirm update to live exam record?</p>
+                  <ul className="mt-2 space-y-1 text-[11px]">
+                    <li>
+                      <strong>Title:</strong> {title}
+                    </li>
+                    <li>
+                      <strong>Publication:</strong> {publicationStatus} &middot;{' '}
+                      <strong>Lifecycle:</strong> {lifecycleStatus}
+                    </li>
+                    <li>
+                      <strong>Close Date:</strong> {applicationCloseAt || 'Not stated'}
+                    </li>
+                  </ul>
+                  <div className="mt-3 flex justify-end gap-2">
+                    <button
+                      type="button"
+                      disabled={saving}
+                      onClick={() => setConfirmingSave(false)}
+                      className="inline-flex min-h-9 items-center rounded-lg border border-control bg-card px-3 font-semibold text-ink hover:bg-subtle"
+                    >
+                      Back to Edit
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={saving}
+                      className="inline-flex min-h-9 items-center rounded-lg bg-ember px-4 font-semibold text-ink hover:bg-ember-hover disabled:opacity-60"
+                    >
+                      {saving ? 'Saving...' : 'Confirm & Save'}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex justify-end gap-3 border-t border-hairline pt-4">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="inline-flex min-h-10 items-center rounded-xl border border-control bg-card px-4 text-xs font-semibold text-ink hover:bg-subtle"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={saving}
+                    className="inline-flex min-h-10 items-center rounded-xl bg-ember px-5 text-xs font-semibold text-ink hover:bg-ember-hover disabled:opacity-60"
+                  >
+                    {saving ? 'Saving...' : opportunityId ? 'Save Changes' : 'Create Exam'}
+                  </button>
+                </div>
+              )}
             </form>
           ) : activeSubTab === 'pyq' && detail ? (
             <div className="space-y-6">

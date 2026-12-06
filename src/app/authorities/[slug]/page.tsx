@@ -6,11 +6,13 @@ import { OfficialSourceLink } from '@/components/common/OfficialLinks';
 import { Pagination } from '@/components/common/Pagination';
 import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
 import { OpportunityList } from '@/components/opportunities/OpportunityList';
+import { formatAuthorityDisplayName } from '@/components/opportunities/AuthoritiesDirectoryClient';
 import {
   fetchAuthorities,
   fetchAuthorityBySlug,
   fetchOpportunities,
 } from '@/lib/opportunities-service';
+import { buildBreadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,10 +25,17 @@ export async function generateMetadata({
   const authority = await fetchAuthorityBySlug(slug);
   if (!authority) return { title: 'Authority Not Found' };
 
+  const displayName = formatAuthorityDisplayName(authority);
+
   return {
-    title: `${authority.name} (${authority.shortName})`,
+    title: displayName,
     description: authority.description,
     alternates: { canonical: `/authorities/${authority.slug}` },
+    openGraph: {
+      url: `/authorities/${authority.slug}`,
+      title: `${displayName} - AvsarPath`,
+      description: authority.description,
+    },
   };
 }
 
@@ -54,8 +63,29 @@ export default async function AuthorityDetailPage({
     notFound();
   }
 
+  const displayName = formatAuthorityDisplayName(authority);
+  const authorityJsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: authority.name,
+      url: authority.officialUrl,
+      description: authority.description,
+      areaServed: authority.region,
+    },
+    buildBreadcrumbJsonLd([
+      { name: 'Home', itemPath: '/' },
+      { name: 'Authorities', itemPath: '/authorities' },
+      { name: authority.shortName, itemPath: `/authorities/${authority.slug}` },
+    ]),
+  ];
+
   return (
     <div className="space-y-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(authorityJsonLd) }}
+      />
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
@@ -73,7 +103,7 @@ export default async function AuthorityDetailPage({
           tabIndex={-1}
           className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
         >
-          {authority.name} ({authority.shortName})
+          {displayName}
         </h1>
         <p className="mt-2 max-w-3xl text-base text-slate-700">{authority.description}</p>
         <div className="mt-5 flex flex-wrap gap-3">

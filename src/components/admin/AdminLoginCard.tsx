@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock } from 'lucide-react';
 
 export function AdminLoginCard({ gate }: { gate: string }) {
   const router = useRouter();
@@ -38,12 +37,17 @@ export function AdminLoginCard({ gate }: { gate: string }) {
     <div className="flex min-h-screen w-full items-center justify-center bg-canvas px-4 py-12">
       <section className="w-full max-w-md rounded-2xl border border-hairline bg-card p-6 shadow-[0_14px_40px_rgba(31,27,22,0.07)] sm:p-8">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-ember text-ink shadow-2xs">
-            <Lock className="h-5 w-5" aria-hidden="true" />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/avsarpath.png"
+            alt="AvsarPath"
+            width={104}
+            height={40}
+            className="h-9 w-auto shrink-0 object-contain"
+          />
           <div>
             <h1 id="main-heading" tabIndex={-1} className="text-xl font-bold text-ink">
-              Navik Editorial Console
+              AvsarPath Editorial Console
             </h1>
             <p className="text-xs text-ink-muted">Protected internal publishing desk</p>
           </div>

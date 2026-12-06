@@ -5,10 +5,16 @@ import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 import { publicEnv } from '@/lib/env';
 
 export const metadata: Metadata = {
-  title: `About ${publicEnv.NEXT_PUBLIC_APP_NAME}`,
+  title: 'About Us',
   description:
-    'Learn about Navik — an independent Indian public-opportunity discovery platform built for verified notices and direct official links.',
+    'Learn about AvsarPath (AvsarPath.com) — an independent Indian Sarkari job and government exam discovery platform built for verified official notices.',
   alternates: { canonical: '/about' },
+  openGraph: {
+    url: '/about',
+    title: 'About Us - AvsarPath',
+    description:
+      'Learn about AvsarPath (AvsarPath.com) — an independent Indian Sarkari job and government exam discovery platform built for verified official notices.',
+  },
 };
 
 export default function AboutPage() {

@@ -139,7 +139,7 @@ export function CampaignsManagerTab({ onChanged }: { onChanged: () => void }) {
               required
               value={sponsorName}
               onChange={(e) => setSponsorName(e.target.value)}
-              placeholder="e.g. Navik Study Partner"
+              placeholder="e.g. AvsarPath Study Partner"
               className="mt-1 min-h-10 w-full rounded-lg border border-control bg-subtle px-3 text-ink"
             />
           </div>

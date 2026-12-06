@@ -6,8 +6,14 @@ import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 export const metadata: Metadata = {
   title: 'Correction Policy',
   description:
-    'How Navik handles error reports, corrigenda, broken official links, and revision transparency.',
+    'How AvsarPath handles error reports, corrigenda, broken official links, and revision transparency.',
   alternates: { canonical: '/correction-policy' },
+  openGraph: {
+    url: '/correction-policy',
+    title: 'Correction Policy - AvsarPath',
+    description:
+      'How AvsarPath handles error reports, corrigenda, broken official links, and revision transparency.',
+  },
 };
 
 export default function CorrectionPolicyPage() {
@@ -30,7 +36,7 @@ export default function CorrectionPolicyPage() {
         </h1>
         <p className="text-base text-slate-700">
           Public recruitment and scholarship notices change frequently through corrigenda, date
-          extensions, or portal updates. Navik treats corrections as a first-class editorial
+          extensions, or portal updates. AvsarPath treats corrections as a first-class editorial
           responsibility.
         </p>
 

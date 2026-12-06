@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   description:
     'Plain-English roadmaps and checklists for reading official notifications, tracking exam stages, and avoiding unofficial misinformation.',
   alternates: { canonical: '/guides' },
+  openGraph: {
+    url: '/guides',
+    title: 'Preparation & Verification Guides - AvsarPath',
+    description:
+      'Plain-English roadmaps and checklists for reading official notifications, tracking exam stages, and avoiding unofficial misinformation.',
+  },
 };
 
 export default function GuidesIndexPage() {

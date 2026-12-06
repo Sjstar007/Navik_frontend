@@ -6,8 +6,14 @@ import { publicEnv } from '@/lib/env';
 export const metadata: Metadata = {
   title: 'Disclaimer',
   description:
-    'Important independent-platform disclaimer for Navik. Not affiliated with any government department.',
+    'Important independent-platform disclaimer for AvsarPath. Not affiliated with any government department.',
   alternates: { canonical: '/disclaimer' },
+  openGraph: {
+    url: '/disclaimer',
+    title: 'Disclaimer - AvsarPath',
+    description:
+      'Important independent-platform disclaimer for AvsarPath. Not affiliated with any government department.',
+  },
 };
 
 export default function DisclaimerPage() {

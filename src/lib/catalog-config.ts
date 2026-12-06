@@ -86,11 +86,11 @@ export const CATEGORY_HUBS: Record<string, HubDefinition> = {
   exams: {
     slug: 'exams',
     href: '/exams',
-    title: 'Exams & Schedules',
+    title: 'All Government Exams & Recruitment Updates',
     shortTitle: 'Exams',
     description:
-      'Competitive examination calendars, city intimation slips, and verified exam schedules.',
-    defaultQuery: { type: 'EXAM' },
+      'Browse all verified competitive exams, state PSC recruitment notices, calendars, and official exam schedules across India.',
+    defaultQuery: { sort: 'updated' },
     featuredOnHome: true,
   },
   'admit-cards': {

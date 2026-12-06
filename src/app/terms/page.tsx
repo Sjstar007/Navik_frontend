@@ -5,8 +5,13 @@ import { publicEnv } from '@/lib/env';
 
 export const metadata: Metadata = {
   title: 'Terms of Use',
-  description: 'Terms governing use of the Navik public opportunity discovery website.',
+  description: 'Terms governing use of the AvsarPath public opportunity discovery website.',
   alternates: { canonical: '/terms' },
+  openGraph: {
+    url: '/terms',
+    title: 'Terms of Use - AvsarPath',
+    description: 'Terms governing use of the AvsarPath public opportunity discovery website.',
+  },
 };
 
 export default function TermsPage() {

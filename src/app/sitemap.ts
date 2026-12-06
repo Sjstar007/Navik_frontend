@@ -1,18 +1,26 @@
 import type { MetadataRoute } from 'next';
 import {
+  ALL_JOB_HUBS,
   AUTHORITIES_CATALOG,
   CATEGORY_HUBS,
   PREPARATION_GUIDES,
-  PRIMARY_JOB_HUBS,
 } from '@/lib/catalog-config';
 import { publicEnv } from '@/lib/env';
+import { fetchAllPublishedOpportunities, fetchAuthorities } from '@/lib/opportunities-service';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = 'force-dynamic';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, '');
   const now = new Date();
 
+  const [opportunitiesRes, liveAuthorities] = await Promise.all([
+    fetchAllPublishedOpportunities(10),
+    fetchAuthorities(),
+  ]);
+
   const staticPaths = [
-    '',
+    '/',
     '/about',
     '/how-we-verify',
     '/correction-policy',
@@ -25,18 +33,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const categoryPaths = Object.values(CATEGORY_HUBS).map((hub) => hub.href);
-  const jobHubPaths = PRIMARY_JOB_HUBS.map((hub) => hub.href);
-  const authorityPaths = AUTHORITIES_CATALOG.map((auth) => `/authorities/${auth.slug}`);
+  const jobHubPaths = ALL_JOB_HUBS.map((hub) => hub.href);
   const guidePaths = PREPARATION_GUIDES.map((guide) => `/guides/${guide.slug}`);
 
-  const allPaths = Array.from(
-    new Set([...staticPaths, ...categoryPaths, ...jobHubPaths, ...authorityPaths, ...guidePaths]),
-  );
+  const authorityList = liveAuthorities.length > 0 ? liveAuthorities : AUTHORITIES_CATALOG;
+  const authorityPaths = authorityList.map((auth) => `/authorities/${auth.slug}`);
 
-  return allPaths.map((path) => ({
+  const staticEntries: MetadataRoute.Sitemap = Array.from(
+    new Set([...staticPaths, ...categoryPaths, ...jobHubPaths, ...authorityPaths, ...guidePaths]),
+  ).map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: now,
-    changeFrequency: path === '' || path === '/updates' ? 'daily' : 'weekly',
-    priority: path === '' ? 1 : 0.7,
+    changeFrequency: path === '/' || path === '/updates' || path === '/exams' ? 'daily' : 'weekly',
+    priority: path === '/' ? 1 : path === '/exams' || path === '/updates' ? 0.9 : 0.7,
   }));
+
+  const opportunityEntries: MetadataRoute.Sitemap = opportunitiesRes.isSampleData
+    ? []
+    : opportunitiesRes.items.map((item) => ({
+        url: `${baseUrl}/opportunities/${item.slug}`,
+        lastModified: item.updatedAt ? new Date(item.updatedAt) : now,
+        changeFrequency: 'daily',
+        priority: 0.85,
+      }));
+
+  return [...staticEntries, ...opportunityEntries];
 }

@@ -1,31 +1,48 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { SiteFrame } from '@/components/layout/SiteFrame';
 import { publicEnv } from '@/lib/env';
 import './globals.css';
 
+const defaultTitle = `Sarkari Jobs 2026 | Govt Jobs, Exams, Results - ${publicEnv.NEXT_PUBLIC_APP_NAME}`;
+const defaultDescription = `Sarkari jobs, government exams, admit cards, answer keys, and official results on ${publicEnv.NEXT_PUBLIC_APP_NAME}.com — verified notices and direct official links across India.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.NEXT_PUBLIC_SITE_URL),
   title: {
-    default: `${publicEnv.NEXT_PUBLIC_APP_NAME} — Independent Public Opportunity Discovery`,
-    template: `%s | ${publicEnv.NEXT_PUBLIC_APP_NAME}`,
+    default: defaultTitle,
+    template: `%s - ${publicEnv.NEXT_PUBLIC_APP_NAME}`,
   },
-  description:
-    'Discover verified Indian government jobs, competitive exams, admit cards, answer keys, results, scholarships, admissions, courses, and schemes with traceable official sources.',
+  description: defaultDescription,
   openGraph: {
     type: 'website',
+    locale: 'en_IN',
     siteName: publicEnv.NEXT_PUBLIC_APP_NAME,
-    title: `${publicEnv.NEXT_PUBLIC_APP_NAME} — Independent Public Opportunity Discovery`,
-    description:
-      'Independent Indian public-opportunity discovery platform with traceable official sources and clear verification status.',
+    title: defaultTitle,
+    description: defaultDescription,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: defaultTitle,
+    description: defaultDescription,
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const umamiWebsiteId = publicEnv.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col antialiased">
         <SiteFrame>{children}</SiteFrame>
+        {umamiWebsiteId ? (
+          <Script
+            src={publicEnv.NEXT_PUBLIC_UMAMI_SCRIPT_URL}
+            data-website-id={umamiWebsiteId}
+            strategy="afterInteractive"
+          />
+        ) : null}
       </body>
     </html>
   );

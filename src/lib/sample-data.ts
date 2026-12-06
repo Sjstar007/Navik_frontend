@@ -76,7 +76,7 @@ export const SAMPLE_OPPORTUNITIES: OpportunityDetailDto[] = [
       },
     ],
     disclaimer:
-      'SAMPLE PREVIEW RECORD: This entry demonstrates the Navik UI layout. Always check ssc.gov.in for live official notices.',
+      'SAMPLE PREVIEW RECORD: This entry demonstrates the AvsarPath UI layout. Always check ssc.gov.in for live official notices.',
   },
   {
     id: '00000000-0000-4000-8000-000000000102',
@@ -102,7 +102,7 @@ export const SAMPLE_OPPORTUNITIES: OpportunityDetailDto[] = [
     isTentative: true,
     isSamplePreview: true,
     summary:
-      'Sample preview entry demonstrating how Navik displays tentative exam cycles and omits unconfirmed fee or vacancy values rather than guessing.',
+      'Sample preview entry demonstrating how AvsarPath displays tentative exam cycles and omits unconfirmed fee or vacancy values rather than guessing.',
     noticeNumber: 'SAMPLE-IBPS-PO-02',
     noticeYear: 2026,
     eligibilitySummary: 'Graduation in any discipline (confirm exact cut-off in official PDF).',
@@ -152,7 +152,7 @@ export const SAMPLE_OPPORTUNITIES: OpportunityDetailDto[] = [
     isTentative: false,
     isSamplePreview: true,
     summary:
-      'Sample preview for an RRB admit-card lifecycle update. Navik directs candidates strictly to regional RRB portals and never asks for roll numbers or DOB.',
+      'Sample preview for an RRB admit-card lifecycle update. AvsarPath directs candidates strictly to regional RRB portals and never asks for roll numbers or DOB.',
     noticeNumber: 'SAMPLE-RRB-NTPC-03',
     noticeYear: 2026,
     eligibilitySummary: 'Applies to registered candidates for the notified CEN cycle.',

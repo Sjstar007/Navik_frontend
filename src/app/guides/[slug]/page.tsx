@@ -4,6 +4,8 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 import { OfficialSourceLink } from '@/components/common/OfficialLinks';
 import { PREPARATION_GUIDES } from '@/lib/catalog-config';
+import { publicEnv } from '@/lib/env';
+import { buildBreadcrumbJsonLd, getSiteBaseUrl } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -18,6 +20,12 @@ export async function generateMetadata({
     title: guide.title,
     description: guide.summary,
     alternates: { canonical: `/guides/${guide.slug}` },
+    openGraph: {
+      url: `/guides/${guide.slug}`,
+      title: `${guide.title} - ${publicEnv.NEXT_PUBLIC_APP_NAME}`,
+      description: guide.summary,
+      type: 'article',
+    },
   };
 }
 
@@ -26,8 +34,40 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
   const guide = PREPARATION_GUIDES.find((g) => g.slug === slug);
   if (!guide) notFound();
 
+  const baseUrl = getSiteBaseUrl();
+  const appName = publicEnv.NEXT_PUBLIC_APP_NAME;
+  const guideJsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: guide.title,
+      description: guide.summary,
+      datePublished: '2026-01-15T00:00:00.000Z',
+      dateModified: '2026-12-01T00:00:00.000Z',
+      author: {
+        '@type': 'Organization',
+        name: appName,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: appName,
+        url: `${baseUrl}/`,
+      },
+      mainEntityOfPage: `${baseUrl}/guides/${guide.slug}`,
+    },
+    buildBreadcrumbJsonLd([
+      { name: 'Home', itemPath: '/' },
+      { name: 'Guides', itemPath: '/guides' },
+      { name: guide.title, itemPath: `/guides/${guide.slug}` },
+    ]),
+  ];
+
   return (
     <article className="space-y-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd) }}
+      />
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },

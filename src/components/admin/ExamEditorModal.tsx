@@ -8,7 +8,34 @@ import {
   type AdminOpportunityDetail,
 } from './admin-types';
 import { PUBLIC_WORKFLOW_TEXT } from '@/lib/seo';
+import { ALL_JOB_HUBS, CATEGORY_HUBS } from '@/lib/catalog-config';
 import { SearchableAuthoritySelect } from './SearchableAuthoritySelect';
+
+const categoryGroups = [
+  {
+    label: 'Recruitment and exams',
+    options: [
+      { slug: 'psc-central', shortTitle: 'Civil Services & Central' },
+      ...ALL_JOB_HUBS.filter((hub) => ['ssc', 'banking', 'railways'].includes(hub.slug)),
+      { slug: 'defence', shortTitle: 'Defence' },
+      { slug: 'teaching', shortTitle: 'Teaching' },
+      { slug: 'police', shortTitle: 'Police' },
+      { slug: 'psu', shortTitle: 'Public Sector Undertakings (PSU)' },
+    ],
+  },
+  {
+    label: 'State recruitment',
+    options: ALL_JOB_HUBS.filter((hub) => !['ssc', 'banking', 'railways'].includes(hub.slug)),
+  },
+  {
+    label: 'Other public listings',
+    options: Object.values(CATEGORY_HUBS).filter((hub) => hub.slug !== 'updates'),
+  },
+];
+
+const knownCategories = new Set(
+  categoryGroups.flatMap(({ options }) => options.map(({ slug }) => slug)),
+);
 
 interface ExamEditorModalProps {
   opportunityId: string | null; // null = create mode
@@ -42,6 +69,7 @@ export function ExamEditorModal({
   const [title, setTitle] = useState('');
   const [authorityId, setAuthorityId] = useState(authorities[0]?.id ?? '');
   const [category, setCategory] = useState('psc-central');
+  const [customCategory, setCustomCategory] = useState(false);
   const [opportunityType, setOpportunityType] = useState('EXAM');
   const [region, setRegion] = useState('All India');
   const [noticeNumber, setNoticeNumber] = useState('');
@@ -84,6 +112,7 @@ export function ExamEditorModal({
       setTitle(data.title);
       setAuthorityId(data.authorityId);
       setCategory(data.category);
+      setCustomCategory(!knownCategories.has(data.category));
       setOpportunityType(data.opportunityType);
       setRegion(data.region);
       setNoticeNumber(data.noticeNumber ?? '');
@@ -371,17 +400,61 @@ export function ExamEditorModal({
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-ink-secondary">
-                    Conducting Authority *
-                  </label>
-                  <SearchableAuthoritySelect
-                    ariaLabel="Conducting Authority"
-                    authorities={authorities}
-                    value={authorityId}
-                    onChange={setAuthorityId}
-                  />
-                </div>
+                <fieldset className="grid gap-4 rounded-lg border border-control p-3 sm:col-span-2 sm:grid-cols-2">
+                  <legend className="px-1 text-xs font-semibold text-ink-secondary">
+                    Taxonomy
+                  </legend>
+                  <div>
+                    <label
+                      htmlFor="exam-category"
+                      className="block text-xs font-semibold text-ink-secondary"
+                    >
+                      Category *
+                    </label>
+                    <select
+                      id="exam-category"
+                      value={customCategory ? '' : category}
+                      onChange={(event) => {
+                        setCustomCategory(!event.target.value);
+                        setCategory(event.target.value);
+                      }}
+                      className="mt-1 min-h-10 w-full rounded-lg border border-control bg-subtle px-3 text-ink"
+                    >
+                      {categoryGroups.map(({ label, options }) => (
+                        <optgroup key={label} label={label}>
+                          {options.map(({ slug, shortTitle }) => (
+                            <option key={slug} value={slug}>
+                              {shortTitle}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                      <option value="">Custom category</option>
+                    </select>
+                    {customCategory ? (
+                      <label className="mt-2 block text-xs font-semibold text-ink-secondary">
+                        Custom category slug *
+                        <input
+                          required
+                          value={category}
+                          onChange={(event) => setCategory(event.target.value)}
+                          className="mt-1 min-h-10 w-full rounded-lg border border-control bg-subtle px-3 text-ink"
+                        />
+                      </label>
+                    ) : null}
+                  </div>
+                  <div>
+                    <span className="block text-xs font-semibold text-ink-secondary">
+                      Subcategory (conducting authority) *
+                    </span>
+                    <SearchableAuthoritySelect
+                      ariaLabel="Subcategory (conducting authority)"
+                      authorities={authorities}
+                      value={authorityId}
+                      onChange={setAuthorityId}
+                    />
+                  </div>
+                </fieldset>
 
                 <div>
                   <label className="block text-xs font-semibold text-ink-secondary">Region *</label>
@@ -389,18 +462,6 @@ export function ExamEditorModal({
                     required
                     value={region}
                     onChange={(e) => setRegion(e.target.value)}
-                    className="mt-1 min-h-10 w-full rounded-lg border border-control bg-subtle px-3 text-ink"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-ink-secondary">
-                    Category Slug *
-                  </label>
-                  <input
-                    required
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
                     className="mt-1 min-h-10 w-full rounded-lg border border-control bg-subtle px-3 text-ink"
                   />
                 </div>

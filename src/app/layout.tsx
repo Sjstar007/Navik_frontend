@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const umamiWebsiteId = publicEnv.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
   const clarityProjectId = publicEnv.NEXT_PUBLIC_CLARITY_PROJECT_ID;
-  const umamiId = publicEnv.NEXT_PUBLIC_UMAMI_ID;
+  const umamiId = process.env.NEXT_PUBLIC_UMAMI_ID;
 
   return (
     <html lang="en">

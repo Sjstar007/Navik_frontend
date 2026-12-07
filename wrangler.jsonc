@@ -36,6 +36,7 @@
     "NEXT_PUBLIC_TIMEZONE": "Asia/Kolkata",
     "NEXT_PUBLIC_USE_SAMPLE_DATA": "false",
     "NEXT_PUBLIC_CLARITY_PROJECT_ID": "sjv9csrk1o",
+    "NEXT_PUBLIC_UMAMI_WEBSITE_ID": "76a91841-c6af-43a8-abff-ebf595a3f746",
     "NEXT_PUBLIC_UMAMI_SCRIPT_URL": "https://cloud.umami.is/script.js",
   },
 }

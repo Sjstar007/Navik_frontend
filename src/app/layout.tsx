@@ -43,7 +43,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const umamiWebsiteId = publicEnv.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
   const clarityProjectId = publicEnv.NEXT_PUBLIC_CLARITY_PROJECT_ID;
-  const umamiId = process.env.NEXT_PUBLIC_UMAMI_ID;
 
   return (
     <html lang="en">
@@ -54,9 +53,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityProjectId)});`}
           </Script>
         ) : null}
-
-        {umamiId ? <Script defer src="https://cloud.umami.is/script.js" data-website-id={JSON.stringify(umamiId)}></Script> : null}
-
         {umamiWebsiteId ? (
           <Script
             src={publicEnv.NEXT_PUBLIC_UMAMI_SCRIPT_URL}

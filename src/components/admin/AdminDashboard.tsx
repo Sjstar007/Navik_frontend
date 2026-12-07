@@ -15,6 +15,7 @@ import {
   Megaphone,
   Menu,
   Plus,
+  Tags,
   X,
 } from 'lucide-react';
 import { adminProxyFetch, type AdminAuthorityOption, type AdminOverviewStats } from './admin-types';
@@ -23,13 +24,14 @@ import { CampaignsManagerTab } from './CampaignsManagerTab';
 import { ExamsManagerTab } from './ExamsManagerTab';
 import { ImportSpreadsheetTab } from './ImportSpreadsheetTab';
 import { OpsToolsTab } from './OpsToolsTab';
+import { TaxonomyTab } from './TaxonomyTab';
 
 interface AdminDashboardProps {
   userEmail: string;
 }
 
 type DashboardSection =
-  'overview' | 'exams' | 'queue' | 'import' | 'campaigns' | 'reports' | 'health';
+  'overview' | 'exams' | 'queue' | 'import' | 'taxonomy' | 'campaigns' | 'reports' | 'health';
 
 interface NavGroup {
   label: string;
@@ -58,6 +60,10 @@ const SECTION_META: Record<DashboardSection, { title: string; subtitle: string }
   import: {
     title: 'CSV & Excel Importer',
     subtitle: 'Dry-run diff and bulk import exams + PYQs from spreadsheets.',
+  },
+  taxonomy: {
+    title: 'Categories & Subcategories',
+    subtitle: 'Browse public categories and the conducting bodies listed in each.',
   },
   campaigns: {
     title: 'Ads & Sponsored Campaigns',
@@ -141,6 +147,11 @@ export function AdminDashboard({ userEmail }: AdminDashboardProps) {
           label: 'Published Exams',
           icon: <BookOpenCheck className="h-4 w-4" aria-hidden="true" />,
           badge: stats?.publishedCount,
+        },
+        {
+          id: 'taxonomy',
+          label: 'Taxonomy',
+          icon: <Tags className="h-4 w-4" aria-hidden="true" />,
         },
         {
           id: 'import',
@@ -374,6 +385,8 @@ export function AdminDashboard({ userEmail }: AdminDashboardProps) {
               createSignal={createSignal}
               onChanged={() => void loadHeaderData()}
             />
+          ) : section === 'taxonomy' ? (
+            <TaxonomyTab />
           ) : section === 'import' ? (
             <ImportSpreadsheetTab onCommitted={() => void loadHeaderData()} />
           ) : section === 'campaigns' ? (

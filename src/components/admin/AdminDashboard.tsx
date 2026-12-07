@@ -63,7 +63,7 @@ const SECTION_META: Record<DashboardSection, { title: string; subtitle: string }
   },
   taxonomy: {
     title: 'Categories & Subcategories',
-    subtitle: 'Browse public categories and the conducting bodies listed in each.',
+    subtitle: 'Browse exam families, individual exams, and audit coverage.',
   },
   campaigns: {
     title: 'Ads & Sponsored Campaigns',

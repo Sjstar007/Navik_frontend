@@ -1,0 +1,3287 @@
+[
+  {
+    "name": "SSC",
+    "exams": [
+      {
+        "name": "SSC CGL",
+        "body": "SSC",
+        "status": "PRESENT",
+        "href": "/opportunities/in-002-ssc-combined-graduate-level-examination-2025"
+      },
+      {
+        "name": "SSC CHSL",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC MTS",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC GD Constable",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC CPO",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC JE CE",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC JE EE",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC JE ME",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC Stenographer",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC JHT",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC Selection Post",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC SA",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC AWO TPO",
+        "body": "SSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "NRA CET",
+        "body": "SSC",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "Banking",
+    "exams": [
+      {
+        "name": "IBPS PO",
+        "body": "IBPS",
+        "status": "PRESENT",
+        "href": "/opportunities/in-ibps-po-2026-ibps-probationary-officer-management-trainee-crp-po-mt-xvi-2026"
+      },
+      {
+        "name": "IBPS Clerk",
+        "body": "IBPS",
+        "status": "PRESENT",
+        "href": "/opportunities/in-011-ibps-customer-service-associate-clerk-crp-csa-xv-2025"
+      },
+      {
+        "name": "IBPS SO",
+        "body": "IBPS",
+        "status": "PRESENT",
+        "href": "/opportunities/in-ibps-so-2026-ibps-specialist-officer-crp-spl-xvi-2026"
+      },
+      {
+        "name": "IBPS RRB",
+        "body": "IBPS",
+        "status": "PRESENT",
+        "href": "/opportunities/in-ibps-rrb-clerk-2026-ibps-rrb-office-assistant-multipurpose-crp-rrbs-xv-2026"
+      },
+      {
+        "name": "SBI PO",
+        "body": "SBI",
+        "status": "PRESENT",
+        "href": "/opportunities/in-sbi-po-2026-sbi-probationary-officer-recruitment-2026-27"
+      },
+      {
+        "name": "SBI Clerk",
+        "body": "SBI",
+        "status": "PRESENT",
+        "href": "/opportunities/in-sbi-clerk-2026-sbi-junior-associate-customer-support-and-sales-clerk-recruitment-2026"
+      },
+      {
+        "name": "SBI SO",
+        "body": "SBI",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "SBI CBO",
+        "body": "SBI",
+        "status": "MISSING"
+      },
+      {
+        "name": "SBI Apprentice",
+        "body": "SBI",
+        "status": "MISSING"
+      },
+      {
+        "name": "RBI Grade B",
+        "body": "RBI",
+        "status": "PRESENT",
+        "href": "/opportunities/in-rbi-gradeb-dr-2026-rbi-officers-in-grade-b-dr-2026-general-depr-and-dsim"
+      },
+      {
+        "name": "RBI Assistant",
+        "body": "RBI",
+        "status": "PRESENT",
+        "href": "/opportunities/in-rbi-assistant-2025-rbi-assistant-2025-panel-year-2025"
+      },
+      {
+        "name": "RBI Office Attendant",
+        "body": "RBI",
+        "status": "MISSING"
+      },
+      {
+        "name": "RBI Security Guard",
+        "body": "RBI",
+        "status": "MISSING"
+      },
+      {
+        "name": "NABARD Grade A",
+        "body": "NABARD",
+        "status": "PRESENT",
+        "href": "/opportunities/in-nabard-gradea-2025-nabard-assistant-manager-grade-a-2025-rdbs-legal-protocol-and-security"
+      },
+      {
+        "name": "NABARD DA",
+        "body": "NABARD",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "LIC AAO",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-lic-aao-2025-lic-aao-generalist-recruitment-2025-32nd-batch"
+      },
+      {
+        "name": "LIC Assistant",
+        "body": "Insurance & Regulators",
+        "status": "MISSING"
+      },
+      {
+        "name": "LIC ADO",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-lic-ado-2023-lic-apprentice-development-officer-ado-recruitment-2023"
+      },
+      {
+        "name": "LIC HFL",
+        "body": "Insurance & Regulators",
+        "status": "MISSING"
+      },
+      {
+        "name": "NIACL AO",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-niacl-ao-2025-niacl-administrative-officer-generalist-specialist-scale-i-recruitment-2025"
+      },
+      {
+        "name": "NIACL Assistant",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-niacl-assistant-2024-niacl-assistant-class-iii-recruitment-2024"
+      },
+      {
+        "name": "NICL Exams",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-nicl-ao-2026-nicl-administrative-officer-generalist-specialist-scale-i-recruitment-2026"
+      },
+      {
+        "name": "UIIC Exams",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-uiic-ao-2026-uiic-administrative-officer-generalist-hindi-officer-scale-i-recruitment-2026"
+      },
+      {
+        "name": "GIC Exams",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-gicre-am-2024-gic-re-assistant-manager-scale-i-recruitment-2024-25"
+      },
+      {
+        "name": "OICL",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-oicl-ao-2024-oicl-administrative-officer-specialist-recruitment-2024"
+      },
+      {
+        "name": "SEBI Grade A",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-sebi-gradea-2025-sebi-officer-grade-a-assistant-manager-2025-general-legal-it-research-official-l"
+      },
+      {
+        "name": "IFSCA Grade A",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-ifsca-gradea-2025-ifsca-officer-grade-a-assistant-manager-2025-general-legal-and-it"
+      },
+      {
+        "name": "ECGC PO",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-ecgc-po-2025-ecgc-probationary-officer-2025-26-generalist-and-rajbhasha"
+      },
+      {
+        "name": "IDBI",
+        "body": "Insurance & Regulators",
+        "status": "MISSING"
+      },
+      {
+        "name": "SIDBI AM",
+        "body": "Insurance & Regulators",
+        "status": "PRESENT",
+        "href": "/opportunities/in-sidbi-gradeab-2025-sidbi-assistant-manager-grade-a-and-manager-grade-b-2025-26"
+      },
+      {
+        "name": "EPFO Assistant",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "EPFO SSA",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "ESIC UDC",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "ESIC Stenographer",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "ESIC MTS",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "ESIC SSO",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "FCI Exam",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "Nainital Bank",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "Central Bank of India",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "BOB",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "UBI",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "UCO LBO",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "IOB LBO",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "IOB SO",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "PNB LBO",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "Punjab and Sind LBO",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "BOI PO",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "J&K Bank Clerk",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "J&K Bank PO",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "HARCO Bank Clerk",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Co-op Bank",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Apex Bank CO & SM",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "APCOB",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSCB",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "Karnataka Bank",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "IPPB SO",
+        "body": "Other Banks & Bodies",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "UPSC",
+    "exams": [
+      {
+        "name": "IAS (UPSC CSE)",
+        "body": "Civil Services",
+        "status": "PRESENT",
+        "href": "/opportunities/upsc-cse-prelims-2027"
+      },
+      {
+        "name": "IES (UPSC ESE)",
+        "body": "Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "IFoS (Indian Forest Service)",
+        "body": "Forest",
+        "status": "MISSING"
+      },
+      {
+        "name": "CDS",
+        "body": "Defence (UPSC)",
+        "status": "MISSING"
+      },
+      {
+        "name": "NDA & NA",
+        "body": "Defence (UPSC)",
+        "status": "MISSING"
+      },
+      {
+        "name": "CMS (Combined Medical Services)",
+        "body": "Medical",
+        "status": "MISSING"
+      },
+      {
+        "name": "CAPF (ACs)",
+        "body": "Police (UPSC)",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPSC Geo Scientist",
+        "body": "Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "IES / ISS",
+        "body": "Economics/Statistics",
+        "status": "MISSING"
+      },
+      {
+        "name": "CISF AC (EXE) LDCE",
+        "body": "Departmental (LDCE)",
+        "status": "MISSING"
+      },
+      {
+        "name": "CBI (DSP) LDCE",
+        "body": "Departmental (LDCE)",
+        "status": "MISSING"
+      },
+      {
+        "name": "S.O./Steno (GD-B/GD-I) LDCE",
+        "body": "Departmental (LDCE)",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPSC EPFO",
+        "body": "Other UPSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPSC APFC",
+        "body": "Other UPSC",
+        "status": "MISSING"
+      },
+      {
+        "name": "NRA CET",
+        "body": "Other UPSC",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "State PSC",
+    "exams": [
+      {
+        "name": "RPSC RAS",
+        "body": "RPSC (Rajasthan)",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-001-rajasthan-state-and-subordinate-services-combined-competitive-exam-ras-2026"
+      },
+      {
+        "name": "RPSC Teacher",
+        "body": "RPSC (Rajasthan)",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-004-senior-teacher-secondary-education-competitive-exam-2025"
+      },
+      {
+        "name": "RPSC AEN",
+        "body": "RPSC (Rajasthan)",
+        "status": "MISSING"
+      },
+      {
+        "name": "RPSC Programmer",
+        "body": "RPSC (Rajasthan)",
+        "status": "MISSING"
+      },
+      {
+        "name": "RPSC Librarian",
+        "body": "RPSC (Rajasthan)",
+        "status": "MISSING"
+      },
+      {
+        "name": "RPSC Jailor",
+        "body": "RPSC (Rajasthan)",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPPSC",
+        "body": "UPPSC (Uttar Pradesh)",
+        "status": "PRESENT",
+        "href": "/opportunities/up-001-uppsc-combined-state-upper-subordinate-services-pcs-examination-2024"
+      },
+      {
+        "name": "UPPSC RO ARO",
+        "body": "UPPSC (Uttar Pradesh)",
+        "status": "PRESENT",
+        "href": "/opportunities/up-004-uppsc-review-officer-assistant-review-officer-ro-aro-examination-2023-mains-2025"
+      },
+      {
+        "name": "UPPSC Lecturer",
+        "body": "UPPSC (Uttar Pradesh)",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPPSC BEO",
+        "body": "UPPSC (Uttar Pradesh)",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPPSC Other Exams",
+        "body": "UPPSC (Uttar Pradesh)",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar PSC (BPSC)",
+        "body": "BPSC (Bihar)",
+        "status": "PRESENT",
+        "href": "/opportunities/br-002-integrated-71st-combined-competitive-examination-cce-2025"
+      },
+      {
+        "name": "BPSC AE",
+        "body": "BPSC (Bihar)",
+        "status": "MISSING"
+      },
+      {
+        "name": "BPSC Assistant Professor",
+        "body": "BPSC (Bihar)",
+        "status": "MISSING"
+      },
+      {
+        "name": "BPSC Lecturer",
+        "body": "BPSC (Bihar)",
+        "status": "MISSING"
+      },
+      {
+        "name": "BPSC Teacher",
+        "body": "BPSC (Bihar)",
+        "status": "MISSING"
+      },
+      {
+        "name": "BPSC AEDO",
+        "body": "BPSC (Bihar)",
+        "status": "MISSING"
+      },
+      {
+        "name": "BPSC Other Exams",
+        "body": "BPSC (Bihar)",
+        "status": "MISSING"
+      },
+      {
+        "name": "HPSC HCS",
+        "body": "HPSC (Haryana)",
+        "status": "MISSING"
+      },
+      {
+        "name": "PPSC",
+        "body": "PPSC (Punjab)",
+        "status": "PRESENT",
+        "href": "/opportunities/pb-ppsc-pcs-2025-punjab-state-civil-services-combined-competitive-examination-2025"
+      },
+      {
+        "name": "PPSC JE",
+        "body": "PPSC (Punjab)",
+        "status": "MISSING"
+      },
+      {
+        "name": "MPSC State Service",
+        "body": "MPSC (Maharashtra)",
+        "status": "PRESENT",
+        "href": "/opportunities/mh-001-mpsc-state-services-rajyaseva-preliminary-examination-2026"
+      },
+      {
+        "name": "MPSC Group B & C",
+        "body": "MPSC (Maharashtra)",
+        "status": "PRESENT",
+        "href": "/opportunities/mh-003-mpsc-group-b-non-gazetted-services-combined-preliminary-examination-2026"
+      },
+      {
+        "name": "MPSC AE",
+        "body": "MPSC (Maharashtra)",
+        "status": "MISSING"
+      },
+      {
+        "name": "MPSC M. Vehicle Inspector",
+        "body": "MPSC (Maharashtra)",
+        "status": "MISSING"
+      },
+      {
+        "name": "MPPSC State Service",
+        "body": "MPPSC (Madhya Pradesh)",
+        "status": "MISSING"
+      },
+      {
+        "name": "MPPSC Forest Service",
+        "body": "MPPSC (Madhya Pradesh)",
+        "status": "MISSING"
+      },
+      {
+        "name": "MPPSC AE",
+        "body": "MPPSC (Madhya Pradesh)",
+        "status": "MISSING"
+      },
+      {
+        "name": "WBPSC",
+        "body": "WBPSC (West Bengal)",
+        "status": "PRESENT",
+        "href": "/opportunities/wb-wbpsc-auditaccounts-2023-west-bengal-audit-and-accounts-service-recruitment-examination-2023"
+      },
+      {
+        "name": "WBPSC JE",
+        "body": "WBPSC (West Bengal)",
+        "status": "MISSING"
+      },
+      {
+        "name": "KPSC KAS",
+        "body": "KPSC (Karnataka)",
+        "status": "PRESENT",
+        "href": "/opportunities/ka-kpsc-kas-2026-kpsc-gazetted-probationers-karnataka-administrative-service-examination-2026-27"
+      },
+      {
+        "name": "KPSC JE",
+        "body": "KPSC (Karnataka)",
+        "status": "MISSING"
+      },
+      {
+        "name": "KPSC Assistant Engineer",
+        "body": "KPSC (Karnataka)",
+        "status": "MISSING"
+      },
+      {
+        "name": "JPSC CSE",
+        "body": "JPSC (Jharkhand)",
+        "status": "PRESENT",
+        "href": "/opportunities/jh-jpsc-cce-2025-jharkhand-combined-civil-services-examination-2025"
+      },
+      {
+        "name": "HPPSC",
+        "body": "HPPSC (Himachal Pradesh)",
+        "status": "PRESENT",
+        "href": "/opportunities/hp-hppsc-constable-f-2026-hppsc-police-constable-female-recruitment-2026"
+      },
+      {
+        "name": "HPPSC Assistant Engineer",
+        "body": "HPPSC (Himachal Pradesh)",
+        "status": "MISSING"
+      },
+      {
+        "name": "CGPSC",
+        "body": "CGPSC (Chhattisgarh)",
+        "status": "PRESENT",
+        "href": "/opportunities/cg-cgpsc-asstprof-med-2025-cgpsc-assistant-professor-medical-education-department-recruitment-2025"
+      },
+      {
+        "name": "CGPSC AE",
+        "body": "CGPSC (Chhattisgarh)",
+        "status": "MISSING"
+      },
+      {
+        "name": "OPSC OAS",
+        "body": "OPSC (Odisha)",
+        "status": "PRESENT",
+        "href": "/opportunities/od-opsc-ocs-2025-odisha-civil-services-examination-ocs-2025"
+      },
+      {
+        "name": "TNPSC Group 1",
+        "body": "TNPSC (Tamil Nadu)",
+        "status": "PRESENT",
+        "href": "/opportunities/tn-tnpsc-group1-2026-tnpsc-combined-civil-services-examination-i-group-i-services-2026"
+      },
+      {
+        "name": "TNPSC Group 2,3,4",
+        "body": "TNPSC (Tamil Nadu)",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "TSPSC Group 1",
+        "body": "TSPSC (Telangana)",
+        "status": "PRESENT",
+        "href": "/opportunities/ts-tgpsc-group1-2024-tgpsc-group-i-services-examination-2024-latest-completed-cycle"
+      },
+      {
+        "name": "TSPSC Group 4",
+        "body": "TSPSC (Telangana)",
+        "status": "PRESENT",
+        "href": "/opportunities/ts-tgpsc-group4-2025-tgpsc-group-iv-services-examination-2025"
+      },
+      {
+        "name": "TSPSC AEE",
+        "body": "TSPSC (Telangana)",
+        "status": "MISSING"
+      },
+      {
+        "name": "TSPSC Lecturer",
+        "body": "TSPSC (Telangana)",
+        "status": "MISSING"
+      },
+      {
+        "name": "UKPSC",
+        "body": "UKPSC (Uttarakhand)",
+        "status": "PRESENT",
+        "href": "/opportunities/uk-ukpsc-pcs-2026-uttarakhand-combined-state-civil-upper-subordinate-services-examination-2026"
+      },
+      {
+        "name": "UKPSC JE",
+        "body": "UKPSC (Uttarakhand)",
+        "status": "MISSING"
+      },
+      {
+        "name": "UKPSC Lecturer",
+        "body": "UKPSC (Uttarakhand)",
+        "status": "MISSING"
+      },
+      {
+        "name": "Arunachal (APPSC)",
+        "body": "APPSC (Arunachal Pradesh)",
+        "status": "PRESENT",
+        "href": "/opportunities/ar-appsc-cce-2026-arunachal-pradesh-public-service-combined-competitive-examination-appscce-2026"
+      },
+      {
+        "name": "APSC CCE",
+        "body": "APSC (Assam)",
+        "status": "PRESENT",
+        "href": "/opportunities/as-apsc-cce-2026-assam-public-service-commission-combined-competitive-examination-cce-2025"
+      },
+      {
+        "name": "APSC JE",
+        "body": "APSC (Assam)",
+        "status": "MISSING"
+      },
+      {
+        "name": "APSC Assistant Engineer",
+        "body": "APSC (Assam)",
+        "status": "MISSING"
+      },
+      {
+        "name": "Goa PSC",
+        "body": "Goa PSC",
+        "status": "PRESENT",
+        "href": "/opportunities/ga-gpsc-advt11-2026-goa-public-service-commission-recruitment-2026-advt-11-2026"
+      },
+      {
+        "name": "JKPSC KAS",
+        "body": "JKPSC (J&K)",
+        "status": "PRESENT",
+        "href": "/opportunities/jk-jkpsc-cce-2025-jkpsc-combined-competitive-main-examination-2025"
+      }
+    ]
+  },
+  {
+    "name": "Railways",
+    "exams": [
+      {
+        "name": "RRB NTPC",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RRB Group D",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RRB ALP",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RRB JE",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RRB JE EE",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RRB Technicians",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RRB Staff Nurse",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RRB Paramedical",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RRB Ministerial",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RRB Other Exam",
+        "body": "RRB",
+        "status": "MISSING"
+      },
+      {
+        "name": "RPF SI",
+        "body": "RPF",
+        "status": "MISSING"
+      },
+      {
+        "name": "RPF Constable",
+        "body": "RPF",
+        "status": "MISSING"
+      },
+      {
+        "name": "RPSF",
+        "body": "RPF",
+        "status": "MISSING"
+      },
+      {
+        "name": "DFCCIL Executive",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "DFCCIL Junior Executive",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "DFCCIL Junior Manager",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "DFCCIL MTS",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "DMRC CRA",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "DMRC Assistant Manager",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPMRC Station Controller",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPMRC JE",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPMRC Maintainer",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "NCRTC Station Controller",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "LMRC AM",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "Gujarat Metro",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "MH Metro Train Operator",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      },
+      {
+        "name": "KonkanRailway",
+        "body": "Metro / PSU Rail",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "Defence",
+    "exams": [
+      {
+        "name": "NDA",
+        "body": "UPSC Defence",
+        "status": "MISSING"
+      },
+      {
+        "name": "CDS",
+        "body": "UPSC Defence",
+        "status": "MISSING"
+      },
+      {
+        "name": "AFCAT",
+        "body": "Air Force",
+        "status": "MISSING"
+      },
+      {
+        "name": "IAF Group X",
+        "body": "Air Force",
+        "status": "MISSING"
+      },
+      {
+        "name": "IAF Group Y",
+        "body": "Air Force",
+        "status": "MISSING"
+      },
+      {
+        "name": "IAF Group C",
+        "body": "Air Force",
+        "status": "MISSING"
+      },
+      {
+        "name": "IAF Agniveer",
+        "body": "Air Force",
+        "status": "MISSING"
+      },
+      {
+        "name": "INET",
+        "body": "Navy",
+        "status": "MISSING"
+      },
+      {
+        "name": "Indian Navy SSR AA",
+        "body": "Navy",
+        "status": "MISSING"
+      },
+      {
+        "name": "Indian Navy MR",
+        "body": "Navy",
+        "status": "MISSING"
+      },
+      {
+        "name": "Navy Tradesman Mate",
+        "body": "Navy",
+        "status": "MISSING"
+      },
+      {
+        "name": "ICG Navik - GD",
+        "body": "Navy",
+        "status": "MISSING"
+      },
+      {
+        "name": "ICG Navik - DB",
+        "body": "Navy",
+        "status": "MISSING"
+      },
+      {
+        "name": "ICG AC",
+        "body": "Navy",
+        "status": "MISSING"
+      },
+      {
+        "name": "ICG Yantrik",
+        "body": "Navy",
+        "status": "MISSING"
+      },
+      {
+        "name": "Indian coast guard",
+        "body": "Navy",
+        "status": "MISSING"
+      },
+      {
+        "name": "Indian Army GD Agniveer",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "Army Technical Agniveer",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "Army Clerk Agniveer",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "Army Tradesman Agniveer",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "Army Havildar SAC",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "Indian Army Nursing",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "NDA Group C",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "IA EME",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "Territorial Army",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "ACC",
+        "body": "Army",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSF Constable",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSF Head Constable",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSF SI",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSF RO",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "CISF Recruitment",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "CISF Constable",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "CISF ASI",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "CRPF Recruitment",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "CRPF SI",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "ITBP",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSB Recruitment",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSB Constable",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "Assam Rifles",
+        "body": "CAPF / Paramilitary",
+        "status": "MISSING"
+      },
+      {
+        "name": "DRDO RAC",
+        "body": "Research / Other",
+        "status": "MISSING"
+      },
+      {
+        "name": "DRDO STA",
+        "body": "Research / Other",
+        "status": "MISSING"
+      },
+      {
+        "name": "DRDO Technician A",
+        "body": "Research / Other",
+        "status": "MISSING"
+      },
+      {
+        "name": "IB ACIO",
+        "body": "Research / Other",
+        "status": "MISSING"
+      },
+      {
+        "name": "IB Jr. IO",
+        "body": "Research / Other",
+        "status": "MISSING"
+      },
+      {
+        "name": "IB Recruitment",
+        "body": "Research / Other",
+        "status": "MISSING"
+      },
+      {
+        "name": "AOC Recruitment",
+        "body": "Research / Other",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "Teaching",
+    "exams": [
+      {
+        "name": "CTET",
+        "body": "National TET",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPTET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/up-018-uttar-pradesh-teacher-eligibility-test-uptet-2026-27"
+      },
+      {
+        "name": "TS TET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/ts-dse-tstet-2025-telangana-teacher-eligibility-test-ts-tet-tg-tet-june-2025"
+      },
+      {
+        "name": "TNTET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/tn-trb-tntet-2025-tamil-nadu-teacher-eligibility-test-tntet-2025"
+      },
+      {
+        "name": "JTET",
+        "body": "State TET",
+        "status": "MISSING"
+      },
+      {
+        "name": "KTET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/kl-pb-ktet-2025-kerala-teacher-eligibility-test-ktet-june-2025"
+      },
+      {
+        "name": "HTET",
+        "body": "State TET",
+        "status": "MISSING"
+      },
+      {
+        "name": "HP TET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/hp-hpbose-tet-nov-2026-hp-teacher-eligibility-test-hp-tet-november-2026-session"
+      },
+      {
+        "name": "OTET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/od-bse-otet-2025-odisha-teacher-eligibility-test-otet-2025"
+      },
+      {
+        "name": "UTET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/uk-ubse-utet-2026-uttarakhand-teacher-eligibility-test-utet-2026"
+      },
+      {
+        "name": "PSTET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/pb-pstet-2026-punjab-state-teacher-eligibility-test-pstet-2026"
+      },
+      {
+        "name": "APTET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/ap-dse-aptet-2025-andhra-pradesh-teacher-eligibility-test-ap-tet-october-2025"
+      },
+      {
+        "name": "Bihar TET",
+        "body": "State TET",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar STET",
+        "body": "State TET",
+        "status": "MISSING"
+      },
+      {
+        "name": "APSET",
+        "body": "State TET",
+        "status": "MISSING"
+      },
+      {
+        "name": "MH-SET",
+        "body": "State TET",
+        "status": "MISSING"
+      },
+      {
+        "name": "TN SET",
+        "body": "State TET",
+        "status": "MISSING"
+      },
+      {
+        "name": "TNSET",
+        "body": "State TET",
+        "status": "MISSING"
+      },
+      {
+        "name": "REET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-020-rajasthan-eligibility-examination-for-teachers-reet-2025"
+      },
+      {
+        "name": "Rajasthan PTET",
+        "body": "State TET",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-028-rajasthan-pre-teacher-education-test-ptet-2025"
+      },
+      {
+        "name": "DSSSB PGT",
+        "body": "State Teacher Recruitment",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "DSSSB PRT",
+        "body": "State Teacher Recruitment",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "DSSSB TGT",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/dl-dsssb-advt03-2026-dsssb-recruitment-2026-advt-03-26-tgt-special-educator-and-physical-education-t"
+      },
+      {
+        "name": "DSSSB Other Teaching Exam",
+        "body": "State Teacher Recruitment",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "KVS PRT",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "KVS TGT",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "KVS PGT",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "KVS/NVS TGT",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "NVS Recruitment",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "NVS TGT/PGT/PRT",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "NVS Catering Assistant",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "NVS Jr. SA",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "NVS Lab Attendant",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "NVS Staff Nurse",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "NVS Electrician",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "EMRS",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "UP-SUPER TET",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "UP TGT",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/up-016-upessc-assistant-teacher-trained-graduate-teacher-tgt-recruitment-2026"
+      },
+      {
+        "name": "UP LT",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPPSC Lecturer",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "TSPSC Lecturer",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "UKPSC Lecturer",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "RPSC Teacher",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-004-senior-teacher-secondary-education-competitive-exam-2025"
+      },
+      {
+        "name": "RSMSSB Teacher",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-019-primary-and-upper-primary-school-teacher-direct-recruitment-2025-reet-mains"
+      },
+      {
+        "name": "Gujarat Teacher",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/gj-seb-taths-2026-gujarat-teacher-aptitude-test-higher-secondary-tat-hs-2026"
+      },
+      {
+        "name": "Kerala Teacher",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/kl-pb-ktet-2025-kerala-teacher-eligibility-test-ktet-june-2025"
+      },
+      {
+        "name": "Karnataka Teacher",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "WB Teacher",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/wb-wbbpe-pryteacher-2025-west-bengal-primary-teacher-assistant-teacher-recruitment-2025"
+      },
+      {
+        "name": "JSSC Teacher",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/jh-jssc-jtstcce-2025-jharkhand-trained-secondary-teacher-combined-competitive-examination-2025"
+      },
+      {
+        "name": "Bihar Teacher PRT (1 - 5)",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Teacher (6 to 10)",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Teacher PGT (11-12)",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "BPSC Teacher",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Sakshamta Pariksha",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "TS DSC",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "TN TRB CS",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "TN TRB EC",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "TN TRB EE",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "TN TRB ME",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "TN TRB SGT",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "AEES Teacher",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "AWES",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "UP B.Ed Exam",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/up-019-up-b-ed-joint-entrance-examination-jee-2025"
+      },
+      {
+        "name": "Bihar BEd & D.Ed",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "Rajasthan D.Ed & B.Ed",
+        "body": "State Teacher Recruitment",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-029-rajasthan-pre-d-el-ed-bstc-entrance-exam-2025"
+      },
+      {
+        "name": "Jharkhand B.Ed",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "Delhi D.el.ed",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "Chandigarh JBT",
+        "body": "State Teacher Recruitment",
+        "status": "MISSING"
+      },
+      {
+        "name": "UGC NET",
+        "body": "NET / Eligibility",
+        "status": "MISSING"
+      },
+      {
+        "name": "CSIR NET",
+        "body": "NET / Eligibility",
+        "status": "MISSING"
+      },
+      {
+        "name": "Tripura TET",
+        "body": "NET / Eligibility",
+        "status": "PRESENT",
+        "href": "/opportunities/tr-trbt-tet-2026-tripura-teachers-eligibility-test-t-tet-2026"
+      }
+    ]
+  },
+  {
+    "name": "State Exams",
+    "exams": [
+      {
+        "name": "HSSC CET",
+        "body": "Haryana",
+        "status": "MISSING"
+      },
+      {
+        "name": "HSSC JE",
+        "body": "Haryana",
+        "status": "MISSING"
+      },
+      {
+        "name": "Raj CET",
+        "body": "Rajasthan",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-013-common-eligibility-test-cet-senior-secondary-level-2026"
+      },
+      {
+        "name": "RSMSSB JE",
+        "body": "Rajasthan",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-017-junior-engineer-jen-je-joint-direct-recruitment-2026"
+      },
+      {
+        "name": "RSMSSB LDC",
+        "body": "Rajasthan",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-018-clerk-grade-ii-junior-assistant-direct-recruitment-2026"
+      },
+      {
+        "name": "RSMSSB Patwari",
+        "body": "Rajasthan",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-007-patwar-direct-recruitment-2025"
+      },
+      {
+        "name": "RSMSSB VDO",
+        "body": "Rajasthan",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-008-village-development-officer-gram-vikas-adhikari-recruitment-2025"
+      },
+      {
+        "name": "RSMSSB Forest Guard",
+        "body": "Rajasthan",
+        "status": "MISSING"
+      },
+      {
+        "name": "RSMSSB Stenographer",
+        "body": "Rajasthan",
+        "status": "MISSING"
+      },
+      {
+        "name": "RSMSSB Mahila Supervisor",
+        "body": "Rajasthan",
+        "status": "MISSING"
+      },
+      {
+        "name": "RSMSSB Grade IV",
+        "body": "Rajasthan",
+        "status": "MISSING"
+      },
+      {
+        "name": "RSMSSB Jail Prahari",
+        "body": "Rajasthan",
+        "status": "MISSING"
+      },
+      {
+        "name": "RSMSSB Teacher",
+        "body": "Rajasthan",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-019-primary-and-upper-primary-school-teacher-direct-recruitment-2025-reet-mains"
+      },
+      {
+        "name": "Rajasthan Fireman",
+        "body": "Rajasthan",
+        "status": "MISSING"
+      },
+      {
+        "name": "Rajasthan Animal Attdnt.",
+        "body": "Rajasthan",
+        "status": "MISSING"
+      },
+      {
+        "name": "Rajasthan Nursing",
+        "body": "Rajasthan",
+        "status": "MISSING"
+      },
+      {
+        "name": "RSSB Jamadar",
+        "body": "Rajasthan",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPSSSC PET",
+        "body": "Uttar Pradesh",
+        "status": "PRESENT",
+        "href": "/opportunities/up-008-upsssc-preliminary-eligibility-test-pet-2025"
+      },
+      {
+        "name": "UPSSSC Exams",
+        "body": "Uttar Pradesh",
+        "status": "PRESENT",
+        "href": "/opportunities/up-008-upsssc-preliminary-eligibility-test-pet-2025"
+      },
+      {
+        "name": "UPSSSC Junior Engineer",
+        "body": "Uttar Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "UP Lekhpal",
+        "body": "Uttar Pradesh",
+        "status": "PRESENT",
+        "href": "/opportunities/up-010-upsssc-rajasva-lekhpal-revenue-lekhpal-main-examination-2025-26"
+      },
+      {
+        "name": "UP Gram Panchayat",
+        "body": "Uttar Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "UP Home Guard",
+        "body": "Uttar Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPPSC BEO",
+        "body": "Uttar Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSSC",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSSC BSO",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSSC Steno",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar AMIN",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Vidhan Sabha Exam",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Civil Court Peon",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar ASI Steno",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Police Home Guard",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Jeevika",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "BPSC AEDO",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "BTSC JE",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "BTSC NHM",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSPHCL Exams",
+        "body": "Bihar",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Patwari",
+        "body": "Madhya Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Vyapam Sub Engineer",
+        "body": "Madhya Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP ITI Training Officer",
+        "body": "Madhya Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Mahila Supervisor",
+        "body": "Madhya Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP GNTST PNST",
+        "body": "Madhya Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Excise",
+        "body": "Madhya Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Police ASI",
+        "body": "Madhya Pradesh",
+        "status": "MISSING"
+      },
+      {
+        "name": "Maha State Other Exams",
+        "body": "Maharashtra",
+        "status": "MISSING"
+      },
+      {
+        "name": "WCD Maharashtra",
+        "body": "Maharashtra",
+        "status": "MISSING"
+      },
+      {
+        "name": "Maharashtra SJSA",
+        "body": "Maharashtra",
+        "status": "MISSING"
+      },
+      {
+        "name": "Maharashtra Tech Services",
+        "body": "Maharashtra",
+        "status": "MISSING"
+      },
+      {
+        "name": "MJP JE & CEA",
+        "body": "Maharashtra",
+        "status": "MISSING"
+      },
+      {
+        "name": "NHM MH CHO",
+        "body": "Maharashtra",
+        "status": "MISSING"
+      },
+      {
+        "name": "Raj. HC LDC",
+        "body": "Maharashtra",
+        "status": "MISSING"
+      },
+      {
+        "name": "Raj. HC Grade 4",
+        "body": "Maharashtra",
+        "status": "MISSING"
+      },
+      {
+        "name": "JSSC",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/jh-jssc-constable-2026-jharkhand-constable-competitive-examination-jcce-2026"
+      },
+      {
+        "name": "JSSC JE",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "JSSC SI",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "JSSC Teacher",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/jh-jssc-jtstcce-2025-jharkhand-trained-secondary-teacher-combined-competitive-examination-2025"
+      },
+      {
+        "name": "JSSC Constable",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/jh-jssc-constable-2026-jharkhand-constable-competitive-examination-jcce-2026"
+      },
+      {
+        "name": "GSSSB",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/gj-gsssb-cce-378-2026-gsssb-combined-competitive-examination-cce-class-iii-group-a-and-b-2026-advt-3"
+      },
+      {
+        "name": "OSSC Exams",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/od-ossc-cgl-2025-ossc-combined-graduate-level-recruitment-examination-cglre-2025"
+      },
+      {
+        "name": "UKSSSC Exams",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/uk-uksssc-constable-2026-uksssc-police-constable-pac-irb-fireman-and-forest-guard-recruitment-2026"
+      },
+      {
+        "name": "CG JE",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "CG Lab Attendant",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/cg-cgvyapam-labattendant-2025-cg-vyapam-laboratory-attendant-recruitment-2025"
+      },
+      {
+        "name": "DSSSB JE",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/dl-dsssb-advt06-2026-dsssb-combined-examinations-2026-for-junior-engineer-and-multi-tasking-staff-ad"
+      },
+      {
+        "name": "DSSSB MTS",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/dl-dsssb-advt06-2026-dsssb-combined-examinations-2026-for-junior-engineer-and-multi-tasking-staff-ad"
+      },
+      {
+        "name": "DSSSB Section Officer",
+        "body": "Other States / Boards",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "DSSSB Other Exams",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/dl-dsssb-advt01-2026-dsssb-recruitment-2026-advt-01-26"
+      },
+      {
+        "name": "DDA JE",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "DDA JSA",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "DDA MTS",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "SCCL Clerk",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "High Court Exams",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "Delhi HC JJA",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "Patna High Court Steno",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "Telangana HC Office Sub",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "BHC C&P",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "India Post Postman",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "FSSAI Exams",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "ICMR Exams",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "NIELIT CCC Exam",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "NBE",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "BIS Sr. SA",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "NWDA LDC UDC",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "NWDA JE",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "Supreme Court JCO",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "SGPGI Nursing Officer",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "AIIMS Nursing Officer",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "AIIMS PARAMEDICAL",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "AIIMS Stenographer",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "A&N Exam",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/an-ana-hsl-2026-andaman-and-nicobar-administration-combined-higher-secondary-level-examination-2026-"
+      },
+      {
+        "name": "WB State Exams",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/wb-wbpsc-wbcs-2025-west-bengal-civil-service-executive-etc-examination-2025"
+      },
+      {
+        "name": "WBSSC",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "Arunachal (APSSB) CGL",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "HP",
+        "body": "Other States / Boards",
+        "status": "PRESENT",
+        "href": "/opportunities/hp-hpbose-tet-nov-2026-hp-teacher-eligibility-test-hp-tet-november-2026-session"
+      },
+      {
+        "name": "HURL",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "BVP Asst & DEO",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "AU Group C",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "CBSE JA",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "NTA Group C",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "TNMRB Exams",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "AS Police FG",
+        "body": "Other States / Boards",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "BSNL SET",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "JVVNL",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "Delhi Home Guard",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      },
+      {
+        "name": "Delhi D.el.ed",
+        "body": "Other States / Boards",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "Police",
+    "exams": [
+      {
+        "name": "Delhi Police Constable",
+        "body": "Delhi Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "Delhi Police MTS",
+        "body": "Delhi Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "DP Head Constable",
+        "body": "Delhi Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "UP Police",
+        "body": "Uttar Pradesh Police",
+        "status": "PRESENT",
+        "href": "/opportunities/up-012-up-police-constable-civil-police-pac-recruitment-2024"
+      },
+      {
+        "name": "UP Police Constable",
+        "body": "Uttar Pradesh Police",
+        "status": "PRESENT",
+        "href": "/opportunities/up-012-up-police-constable-civil-police-pac-recruitment-2024"
+      },
+      {
+        "name": "UP Police SI",
+        "body": "Uttar Pradesh Police",
+        "status": "PRESENT",
+        "href": "/opportunities/up-014-up-police-sub-inspector-si-recruitment-2025"
+      },
+      {
+        "name": "UP Police ASI",
+        "body": "Uttar Pradesh Police",
+        "status": "PRESENT",
+        "href": "/opportunities/up-015-up-police-sub-inspector-confidential-and-assistant-sub-inspector-clerk-and-accounts-recruitme"
+      },
+      {
+        "name": "Bihar Police Constable",
+        "body": "Bihar Police",
+        "status": "PRESENT",
+        "href": "/opportunities/br-011-csbc-bihar-police-constable-recruitment-2025"
+      },
+      {
+        "name": "Bihar Police SI",
+        "body": "Bihar Police",
+        "status": "PRESENT",
+        "href": "/opportunities/br-016-bpssc-police-sub-inspector-si-recruitment-2025"
+      },
+      {
+        "name": "Bihar Police Fireman",
+        "body": "Bihar Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Police Forest Guard",
+        "body": "Bihar Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Police ASI",
+        "body": "Bihar Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Police HC",
+        "body": "Bihar Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "Bihar Police Home Guard",
+        "body": "Bihar Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "WB Police Constable",
+        "body": "West Bengal Police",
+        "status": "PRESENT",
+        "href": "/opportunities/wb-wbprb-constable-2024-west-bengal-police-constable-male-and-female-recruitment-2024"
+      },
+      {
+        "name": "WB Police SI",
+        "body": "West Bengal Police",
+        "status": "PRESENT",
+        "href": "/opportunities/wb-wbprb-si-2024-west-bengal-police-sub-inspector-unarmed-and-armed-branch-recruitment-2024"
+      },
+      {
+        "name": "Kolkata Police Constable",
+        "body": "West Bengal Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "MH Police Constable",
+        "body": "Maharashtra Police",
+        "status": "PRESENT",
+        "href": "/opportunities/mh-007-maharashtra-police-constable-recruitment-police-shipai-bharti"
+      },
+      {
+        "name": "Maharashtra Police SI",
+        "body": "Maharashtra Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "RJ Police Constable",
+        "body": "Rajasthan Police",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-021-rajasthan-police-constable-recruitment-2025"
+      },
+      {
+        "name": "RJ Police SI",
+        "body": "Rajasthan Police",
+        "status": "PRESENT",
+        "href": "/opportunities/rj-005-sub-inspector-platoon-commander-combined-competitive-exam-2025"
+      },
+      {
+        "name": "TS Constable",
+        "body": "Telangana Police",
+        "status": "PRESENT",
+        "href": "/opportunities/ts-tslprb-pc-2026-tslprb-police-constable-spf-constable-fire-fighter-and-warder-recruitment-2026"
+      },
+      {
+        "name": "TS Police SI",
+        "body": "Telangana Police",
+        "status": "PRESENT",
+        "href": "/opportunities/ts-tslprb-si-2026-tslprb-sub-inspector-and-assistant-sub-inspector-fingerprint-bureau-recruitment-20"
+      },
+      {
+        "name": "AP Police Constable",
+        "body": "Andhra Pradesh Police",
+        "status": "PRESENT",
+        "href": "/opportunities/ap-apslprb-pc-2026-apslprb-police-constable-fireman-and-warder-recruitment-2026-27"
+      },
+      {
+        "name": "AP Police SI",
+        "body": "Andhra Pradesh Police",
+        "status": "PRESENT",
+        "href": "/opportunities/ap-apslprb-si-2026-apslprb-sub-inspector-of-police-recruitment-2026-27"
+      },
+      {
+        "name": "CG Police",
+        "body": "Chhattisgarh Police",
+        "status": "PRESENT",
+        "href": "/opportunities/cg-cgvyapam-policeconst-2025-chhattisgarh-police-constable-recruitment-2025"
+      },
+      {
+        "name": "CG Police SI",
+        "body": "Chhattisgarh Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "KSP SI",
+        "body": "Karnataka Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "KSP Constable",
+        "body": "Karnataka Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Police Constable",
+        "body": "Madhya Pradesh Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Police SI",
+        "body": "Madhya Pradesh Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP Police ASI",
+        "body": "Madhya Pradesh Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "Punjab Police Constable",
+        "body": "Punjab Police",
+        "status": "PRESENT",
+        "href": "/opportunities/pb-police-constable-2026-punjab-police-constable-recruitment-2026-district-and-armed-cadre"
+      },
+      {
+        "name": "Punjab Police SI",
+        "body": "Punjab Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "HP Police",
+        "body": "Himachal Pradesh Police",
+        "status": "PRESENT",
+        "href": "/opportunities/hp-hppsc-constable-f-2026-hppsc-police-constable-female-recruitment-2026"
+      },
+      {
+        "name": "J&K Police SI",
+        "body": "J&K Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "Assam Police",
+        "body": "Assam Police",
+        "status": "PRESENT",
+        "href": "/opportunities/as-slprb-combined-2026-assam-police-forest-apro-fire-and-emergency-services-and-dgcd-combined-recrui"
+      },
+      {
+        "name": "AS Police FG",
+        "body": "Assam Police",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "Odisha Police SI",
+        "body": "Odisha Police",
+        "status": "PRESENT",
+        "href": "/opportunities/od-oprb-si-2025-odisha-police-sub-inspector-of-police-si-armed-station-officer-and-assistant-jailor-"
+      },
+      {
+        "name": "Odisha Police Constable",
+        "body": "Odisha Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "Odisha Police Jail Warder",
+        "body": "Odisha Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "TNUSRB SI",
+        "body": "Tamil Nadu Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "TNUSRB Constable",
+        "body": "Tamil Nadu Police",
+        "status": "PRESENT",
+        "href": "/opportunities/tn-tnusrb-pc-2025-tnusrb-grade-ii-police-constable-grade-ii-jail-warder-and-fireman-recruitment-2025"
+      },
+      {
+        "name": "JKSSB Police",
+        "body": "J&K / Other",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "UK Police Constable",
+        "body": "Uttarakhand Police",
+        "status": "PRESENT",
+        "href": "/opportunities/uk-uksssc-constable-2026-uksssc-police-constable-pac-irb-fireman-and-forest-guard-recruitment-2026"
+      },
+      {
+        "name": "UK Police SI",
+        "body": "Uttarakhand Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "HR Police Constable",
+        "body": "Haryana Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "HR Police SI",
+        "body": "Haryana Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "GJ Police",
+        "body": "Gujarat Police",
+        "status": "PRESENT",
+        "href": "/opportunities/gj-gprb-lrd-2026-gujarat-police-lokrakshak-lrd-recruitment-2026"
+      },
+      {
+        "name": "JSSC SI",
+        "body": "Jharkhand Police",
+        "status": "MISSING"
+      },
+      {
+        "name": "JSSC Constable",
+        "body": "Jharkhand Police",
+        "status": "PRESENT",
+        "href": "/opportunities/jh-jssc-constable-2026-jharkhand-constable-competitive-examination-jcce-2026"
+      },
+      {
+        "name": "CCI Exam",
+        "body": "Other",
+        "status": "MISSING"
+      },
+      {
+        "name": "CRPF SI",
+        "body": "Other",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "GATE",
+    "exams": [
+      {
+        "name": "GATE EC",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE EE",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE IN",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE CSE",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE CY",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE PI",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE ME",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE CE",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE AE",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE AG",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE AR",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE BM",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE BT",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE CH",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE DA",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE EY",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE ES",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE GE",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE GG",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE XL",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE MA",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE MN",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE NM",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE PE",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE PH",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE ST",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE TF",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE XE",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE XH",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      },
+      {
+        "name": "GATE MT",
+        "body": "GATE Papers",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "PSU & Govt.",
+    "exams": [
+      {
+        "name": "BHEL Engineer Trainee",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "BARC Exams",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "BARC DAE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "BARC Trainee Category 1",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "NPCIL Scientific Asst.",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "NTPC Diploma Trainee",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "NLC Grad. Exec. Trainee",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "NMDC MA",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "NRL GET",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "SAIL Exams",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "IOCL JO",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "IOCL GRADE A",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "IOCL JE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "BEL",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "BEML",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "HAL Management Trainee",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "HPCL Engineer",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "NHPC JE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "SJVN Jr. Field Engineer",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "CIL MT CE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "CIL MT EE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "CIL MT ME",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "Northern Coalfields Ltd.",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "DVC Exam",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "PGCIL Diploma Trainee",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "PGCIL Assistant Trainee",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "PSPCL JE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "PSPCL ALM",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "PSTCL AE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "PSTCL JE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPPCL JE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPPCL Technician",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPRVUNL AE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPRVUNL JE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "TANGEDCO Asst. Engg.",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "TANGEDCO Field Assistant",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "TSSPDCL JLM",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "TSPSC AEE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "MAHATRANSCO AE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "MPPGCL AE",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "MPPGCL Junior Engineer",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "MJP JE & CEA",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "Vizag Steel Mngmt Trainee",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "BDL Management Trainee",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "NFC Stipendiary Trainee",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "NCRTC Station Controller",
+        "body": "PSU - Engineering",
+        "status": "MISSING"
+      },
+      {
+        "name": "ISRO SA",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "ISRO Scientist CE",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "ISRO Scientist CS",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "ISRO Scientist EE",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "ISRO Scientist ME",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "ISRO Technical Assistant",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "ISRO Technician",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "ISRO Draughtsman",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "IGCAR Stipendiary Trainee",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "IGCAR Technical Officer",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "NIC Scientist B",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "NIC Technical Assistant A",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "CSIR ASO/SO",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "CSIR JSA",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "ICAR Technician",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "ASRB AO",
+        "body": "Research / Science",
+        "status": "MISSING"
+      },
+      {
+        "name": "AAI JE ATC",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "AAI JE Technical",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "AAI JE Airport Operations",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "APPSC AE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "BPSC AE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "CGPSC AE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "DDA JE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "DMRC Assistant Manager",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "GPSC Assistant Engineer",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "HPPSC Assistant Engineer",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "HSSC JE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "JKSSB JE",
+        "body": "Other Govt. Bodies",
+        "status": "PRESENT",
+        "href": "/opportunities/jk-jkssb-je-civil-2026-jkssb-junior-engineer-civil-recruitment-2026-advt-11-2026"
+      },
+      {
+        "name": "JKSSB Draftsman",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "JSSC JE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "KPSC Assistant Engineer",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "KPSC JE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "MPSC AE",
+        "body": "Other Govt. Bodies",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "MPPSC AE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "NBCC JE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "RPSC AEN",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC JE EE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "SSC JE ME",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPSSSC Junior Engineer",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "UKPSC JE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "UPMRC JE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "WBPSC JE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "AE & JE EC",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "CWC Jr. Superintendent",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "CWC GeneralSupritendent",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "FCI Exam",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "BIS Sr. SA",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "NBE",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "ESIC UDC",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "EPFO SSA",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "FSSAI Exams",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      },
+      {
+        "name": "BSNL TTA",
+        "body": "Other Govt. Bodies",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "Engineering Entrance",
+    "exams": [
+      {
+        "name": "JEE Main",
+        "body": "National",
+        "status": "PRESENT",
+        "href": "/opportunities/in-038-jee-main-2027-session-1"
+      },
+      {
+        "name": "JEE Advanced",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "BITSAT",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "VITEEE",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "SRMJEEE (UG)",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "AMU-AT (B.Tech.)",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "COMEDK UGET",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "CUSAT CAT",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "NIMCET",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "MHT-CET (Engg)",
+        "body": "State CETs",
+        "status": "PRESENT",
+        "href": "/opportunities/mh-014-mht-cet-2026-pcm-and-pcb-groups"
+      },
+      {
+        "name": "KCET (UG)",
+        "body": "State CETs",
+        "status": "PRESENT",
+        "href": "/opportunities/ka-kea-kcet-2026-karnataka-common-entrance-test-kcet-ugcet-2026"
+      },
+      {
+        "name": "KEAM",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "WBJEE",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "AP EAPCET (Engg)",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "GUJCET (Engg)",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "TS EAMCET (Engg)",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "Assam CEE",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "CG PET",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "GCET",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "JKCET",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "MHTCET",
+        "body": "State CETs",
+        "status": "PRESENT",
+        "href": "/opportunities/mh-014-mht-cet-2026-pcm-and-pcb-groups"
+      },
+      {
+        "name": "TCS NQT",
+        "body": "Placements / Jobs",
+        "status": "MISSING"
+      },
+      {
+        "name": "Infosys",
+        "body": "Placements / Jobs",
+        "status": "MISSING"
+      },
+      {
+        "name": "Tech Mahindra",
+        "body": "Placements / Jobs",
+        "status": "MISSING"
+      },
+      {
+        "name": "Deloitte",
+        "body": "Placements / Jobs",
+        "status": "MISSING"
+      },
+      {
+        "name": "L&T",
+        "body": "Placements / Jobs",
+        "status": "MISSING"
+      },
+      {
+        "name": "CoCubes",
+        "body": "Placements / Jobs",
+        "status": "MISSING"
+      },
+      {
+        "name": "Elitmus",
+        "body": "Placements / Jobs",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "Law Entrance Exams",
+    "exams": [
+      {
+        "name": "CLAT UG",
+        "body": "Law",
+        "status": "MISSING"
+      },
+      {
+        "name": "CLAT PG",
+        "body": "Law",
+        "status": "MISSING"
+      },
+      {
+        "name": "AIBE (Law)",
+        "body": "Law",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "Medical Entrance",
+    "exams": [
+      {
+        "name": "NEET",
+        "body": "National",
+        "status": "UNCERTAIN"
+      },
+      {
+        "name": "JIPMER",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "NBE",
+        "body": "National",
+        "status": "MISSING"
+      },
+      {
+        "name": "AIIMS Nursing Officer",
+        "body": "Nursing / Paramedical",
+        "status": "MISSING"
+      },
+      {
+        "name": "AIIMS PARAMEDICAL",
+        "body": "Nursing / Paramedical",
+        "status": "MISSING"
+      },
+      {
+        "name": "AIIMS Stenographer",
+        "body": "Nursing / Paramedical",
+        "status": "MISSING"
+      },
+      {
+        "name": "SGPGI Nursing Officer",
+        "body": "Nursing / Paramedical",
+        "status": "MISSING"
+      },
+      {
+        "name": "Rajasthan Nursing",
+        "body": "Nursing / Paramedical",
+        "status": "MISSING"
+      },
+      {
+        "name": "MP GNTST PNST",
+        "body": "Nursing / Paramedical",
+        "status": "MISSING"
+      },
+      {
+        "name": "NHM MH CHO",
+        "body": "Nursing / Paramedical",
+        "status": "MISSING"
+      },
+      {
+        "name": "KCET (UG) - Medical",
+        "body": "State CETs",
+        "status": "PRESENT",
+        "href": "/opportunities/ka-kea-kcet-2026-karnataka-common-entrance-test-kcet-ugcet-2026"
+      },
+      {
+        "name": "MHT-CET (Medical)",
+        "body": "State CETs",
+        "status": "PRESENT",
+        "href": "/opportunities/mh-014-mht-cet-2026-pcm-and-pcb-groups"
+      },
+      {
+        "name": "TS EAMCET (Med)",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "GUJCET (Medical)",
+        "body": "State CETs",
+        "status": "MISSING"
+      },
+      {
+        "name": "AP EAPCET (Med)",
+        "body": "State CETs",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "Management",
+    "exams": [
+      {
+        "name": "CAT",
+        "body": "MBA Entrance",
+        "status": "MISSING"
+      }
+    ]
+  },
+  {
+    "name": "CUET",
+    "exams": [
+      {
+        "name": "CUET UG",
+        "body": "CUET",
+        "status": "MISSING"
+      },
+      {
+        "name": "CUET PG",
+        "body": "CUET",
+        "status": "MISSING"
+      }
+    ]
+  }
+]

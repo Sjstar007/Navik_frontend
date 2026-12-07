@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { publicEnv } from '@/lib/env';
 
-export const runtime = 'edge';
 export const alt = `${publicEnv.NEXT_PUBLIC_APP_NAME} — Verified Sarkari Jobs & Govt Exams`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';

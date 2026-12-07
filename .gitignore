@@ -15,6 +15,8 @@ node_modules/
 dist/
 build/
 .next/
+.open-next/
+.wrangler/
 out/
 *.tsbuildinfo
 next-env.d.ts

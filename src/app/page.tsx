@@ -10,7 +10,7 @@ import {
 import { HotTopicsCarousel } from '@/components/opportunities/HotTopicsCarousel';
 import type { RawSearchParams } from '@/components/opportunities/ListingHubView';
 import { SponsoredCarousel } from '@/components/opportunities/SponsoredCarousel';
-import { GlobalSearch } from '@/components/search/GlobalSearch';
+// import { GlobalSearch } from '@/components/search/GlobalSearch';
 import { AUTHORITIES_CATALOG } from '@/lib/catalog-config';
 import { publicEnv } from '@/lib/env';
 import {
@@ -123,7 +123,7 @@ export default async function HomePage({
         totalMatchingCount={examsResult.total}
         totalExamsCount={summary?.examsOnlyTotal ?? examsResult.total}
         authoritiesCount={authoritiesCount}
-        searchSlot={<GlobalSearch showSuggestions inputId="home-search-input" />}
+        // searchSlot={<GlobalSearch showSuggestions inputId="home-search-input" />}
         bannerSlot={examsResult.isSampleData ? <SamplePreviewBanner /> : undefined}
         paginationSlot={
           <Pagination

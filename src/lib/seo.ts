@@ -34,7 +34,12 @@ export function buildWebsiteAndOrganizationJsonLd() {
       name: appName,
       alternateName: `${appName}.com`,
       url: `${baseUrl}/`,
-      logo: `${baseUrl}/assets/avsarpath.png`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${baseUrl}/icon-512x512.png`,
+        width: 512,
+        height: 512,
+      },
       description:
         'Independent Indian public-opportunity discovery platform for verified Sarkari jobs, government exams, admit cards, answer keys, and results.',
     },

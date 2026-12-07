@@ -31,7 +31,7 @@ describe('AvsarPath Frontend HomePage', () => {
     expect(publicEnv.NEXT_PUBLIC_TIMEZONE).toBe('Asia/Kolkata');
   });
 
-  it('renders the focused Exam Discovery homepage with search, categories, HotTopicsCarousel, and disclaimer', async () => {
+  it('renders the focused Exam Discovery homepage without hero search, with categories, HotTopicsCarousel, and disclaimer', async () => {
     const pageUi = await HomePage({ searchParams: Promise.resolve({}) });
     render(pageUi);
 
@@ -41,7 +41,7 @@ describe('AvsarPath Frontend HomePage', () => {
         name: /Sarkari Jobs, Government Exams & Results — Verified from Official Notices/i,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('search')).toBeInTheDocument();
+    expect(screen.queryByRole('search')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Select Your Exam/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^All India/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^Madhya Pradesh/i })).toBeInTheDocument();

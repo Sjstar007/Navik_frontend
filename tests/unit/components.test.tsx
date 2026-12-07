@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { OfficialActionButton } from '@/components/common/OfficialLinks';
+import { Footer } from '@/components/layout/Footer';
 import { OpportunityCard } from '@/components/opportunities/OpportunityCard';
 import { SAMPLE_OPPORTUNITIES } from '@/lib/sample-data';
 
@@ -48,5 +49,15 @@ describe('Opportunity & Navigation Components', () => {
     render(<OpportunityCard opportunity={publishedSample} />);
 
     expect(screen.getByText(/Notice date:/i)).toBeInTheDocument();
+  });
+
+  it('renders footer copyright notice with current year and brand domain', () => {
+    render(<Footer />);
+    const year = String(new Date().getFullYear());
+    expect(
+      screen.getByText(
+        new RegExp(`© ${year} AvsarPath \\(AvsarPath\\.com\\)\\. All rights reserved\\.`, 'i'),
+      ),
+    ).toBeInTheDocument();
   });
 });

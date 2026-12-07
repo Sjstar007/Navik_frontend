@@ -3,6 +3,7 @@ import { publicEnv } from '@/lib/env';
 
 export function Footer() {
   const appName = publicEnv.NEXT_PUBLIC_APP_NAME;
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="border-t border-hairline bg-card text-ink-secondary">
@@ -101,6 +102,13 @@ export function Footer() {
           affiliated with SSC, IBPS, SBI, RRB, UPSC, state commissions, or any government
           department. We do not submit applications or process candidate results. Always verify
           final details on the official authority website; the official notice prevails.
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-hairline pt-6 text-xs text-ink-secondary sm:flex-row">
+          <p>
+            © {currentYear} {appName} ({appName}.com). All rights reserved.
+          </p>
+          <p>Independent Indian Public Exam Information Platform.</p>
         </div>
       </div>
     </footer>

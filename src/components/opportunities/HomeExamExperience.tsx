@@ -157,7 +157,7 @@ interface HomeExamExperienceProps {
   totalMatchingCount?: number;
   totalExamsCount?: number;
   authoritiesCount: number;
-  searchSlot: ReactNode;
+  searchSlot?: ReactNode;
   bannerSlot?: ReactNode;
   paginationSlot?: ReactNode;
 }
@@ -317,7 +317,7 @@ export function HomeExamExperience({
               official fees, age limits, eligibility, dates in IST, and traceable official notices.
             </p>
 
-            <div className="mt-6 max-w-2xl">{searchSlot}</div>
+            {searchSlot ? <div className="mt-6 max-w-2xl">{searchSlot}</div> : null}
           </div>
 
           <ul

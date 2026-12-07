@@ -18,10 +18,8 @@ import {
 } from 'lucide-react';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { formatIstDate, getOpportunityTypeLabel } from '@/lib/formatters';
+import { classifyExamCategory, matchesRegionFilter, type ExamCategoryId } from '@/lib/home-filters';
 import type { HomeSummaryDto, OpportunityCardDto } from '@/types/opportunity';
-
-export type ExamCategoryId =
-  'all' | 'psc-central' | 'entrance-board' | 'police' | 'teaching-health';
 
 interface CategoryDefinition {
   id: ExamCategoryId;
@@ -46,60 +44,6 @@ const PINNED_REGIONS = [
   'Haryana',
   'Madhya Pradesh',
 ] as const;
-
-function matchesRegionFilter(examRegion: string, selectedRegion: string): boolean {
-  if (selectedRegion === 'All States') return true;
-  const normalizedExam = examRegion.trim().toLowerCase();
-  const normalizedSelected = selectedRegion.trim().toLowerCase();
-  if (normalizedSelected === 'all india') {
-    return normalizedExam === 'all india' || normalizedExam.includes('central');
-  }
-  return normalizedExam === normalizedSelected || normalizedExam.includes(normalizedSelected);
-}
-
-function classifyExamCategory(item: OpportunityCardDto): Exclude<ExamCategoryId, 'all'> {
-  const haystack =
-    `${item.title} ${item.authorityName} ${item.authoritySlug} ${item.category}`.toLowerCase();
-
-  if (
-    haystack.includes('police') ||
-    haystack.includes('constable') ||
-    haystack.includes('sub-inspector') ||
-    haystack.includes('sub inspector') ||
-    haystack.includes('platoon') ||
-    haystack.includes('csbc') ||
-    haystack.includes('bpssc')
-  ) {
-    return 'police';
-  }
-
-  if (
-    haystack.includes('lecturer') ||
-    haystack.includes('teacher') ||
-    haystack.includes('professor') ||
-    haystack.includes('nurse') ||
-    haystack.includes('btsc') ||
-    haystack.includes('htet') ||
-    haystack.includes('tet')
-  ) {
-    return 'teaching-health';
-  }
-
-  if (
-    haystack.includes('cet') ||
-    haystack.includes('bcece') ||
-    haystack.includes('board') ||
-    haystack.includes('hsc') ||
-    haystack.includes('d.el.ed') ||
-    haystack.includes('entrance') ||
-    haystack.includes('nta') ||
-    item.opportunityType === 'EXAM'
-  ) {
-    return 'entrance-board';
-  }
-
-  return 'psc-central';
-}
 
 function getAuthorityMonogram(item: OpportunityCardDto): string {
   const slug = item.authoritySlug.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -212,56 +156,35 @@ export function HomeExamExperience({
       counts.set(pinned, 0);
     }
 
-    if (summary?.regionCounts && summary.regionCounts.length > 0) {
-      for (const entry of summary.regionCounts) {
-        const reg = entry.name.trim();
-        if (!reg) continue;
-        let matchedPinned = false;
-        for (const pinned of PINNED_REGIONS) {
-          if (matchesRegionFilter(reg, pinned)) {
-            counts.set(pinned, (counts.get(pinned) ?? 0) + entry.count);
-            matchedPinned = true;
-            break;
-          }
-        }
-        if (!matchedPinned) {
-          counts.set(reg, (counts.get(reg) ?? 0) + entry.count);
-        }
-      }
-    } else {
-      for (const exam of exams) {
-        const reg = exam.region.trim();
-        if (!reg) continue;
-        let matchedPinned = false;
-        for (const pinned of PINNED_REGIONS) {
-          if (matchesRegionFilter(reg, pinned)) {
-            counts.set(pinned, (counts.get(pinned) ?? 0) + 1);
-            matchedPinned = true;
-            break;
-          }
-        }
-        if (!matchedPinned) {
-          counts.set(reg, (counts.get(reg) ?? 0) + 1);
-        }
-      }
+    const regions = summary?.regionCounts ?? exams.map((exam) => ({ name: exam.region, count: 1 }));
+    for (const { name, count } of regions) {
+      const region = name.trim();
+      if (region) counts.set(region, (counts.get(region) ?? 0) + count);
     }
 
     const extraTopStates = Array.from(counts.entries())
       .filter(
         ([name, count]) =>
-          !PINNED_REGIONS.includes(name as (typeof PINNED_REGIONS)[number]) && count >= 4,
+          !PINNED_REGIONS.includes(name as (typeof PINNED_REGIONS)[number]) && count > 0,
       )
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .slice(0, 6)
       .map(([name]) => name);
 
     return [
-      { label: 'All States', value: 'All States', count: resolvedTotalExams },
-      ...[...PINNED_REGIONS, ...extraTopStates].map((name) => ({
-        label: name,
-        value: name,
-        count: counts.get(name) ?? 0,
-      })),
+      {
+        label: 'All States',
+        value: 'All States',
+        count:
+          summary?.regionCounts.reduce((total, region) => total + region.count, 0) ??
+          resolvedTotalExams,
+      },
+      ...[...PINNED_REGIONS.filter((name) => (counts.get(name) ?? 0) > 0), ...extraTopStates].map(
+        (name) => ({
+          label: name,
+          value: name,
+          count: counts.get(name) ?? 0,
+        }),
+      ),
     ];
   }, [exams, resolvedTotalExams, summary]);
 

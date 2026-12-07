@@ -1,0 +1,15 @@
+# AvsarPath
+
+> AvsarPath is an independent directory of Indian government jobs, competitive exams, and official notices.
+
+Opportunity pages link to the conducting authority and identify the source, dates, and verification status. Use the official notice for deadlines and eligibility.
+
+## Directory
+
+- [Government jobs](https://avsarpath.com/jobs): Recruitment listings by sector and region.
+- [Competitive exams](https://avsarpath.com/exams): Exam listings and schedules.
+- [Admit cards](https://avsarpath.com/admit-cards): Hall ticket release notices.
+- [Results](https://avsarpath.com/results): Results and merit list notices.
+- [Preparation guides](https://avsarpath.com/guides): Guidance on official notices and applications.
+- [How we verify](https://avsarpath.com/how-we-verify): Sources, verification, and corrections.
+- [Sitemap](https://avsarpath.com/sitemap.xml): Canonical directory URLs.

@@ -67,6 +67,7 @@ const WORKFLOW_LINE_PATTERNS = [
   /\bwas not yet captured at research time[^.]*\.?/gi,
   /\bwere not yet captured at research time[^.]*\.?/gi,
   /\bper secondary sources\b:?/gi,
+  /(?:^|(?<=[.!?]\s))[^.!?]*\b(?:extract PDF fields|verify any|to confirm from|do not infer|fetched via Scrapling|confirm on official notice)\b.*$/i,
 ];
 
 export function sanitizePublicSummary(
@@ -89,7 +90,7 @@ export function sanitizePublicSummary(
     .trim();
 
   if (cleaned.length < 35) {
-    return `${context.title} conducted by ${context.authorityName} (${context.region}). Check verified dates, fees, eligibility, and official notice link on ${publicEnv.NEXT_PUBLIC_APP_NAME}.`;
+    return `${context.title} conducted by ${context.authorityName} (${context.region}). Check verified dates, fees, eligibility, and the official notice on ${publicEnv.NEXT_PUBLIC_APP_NAME}.`;
   }
 
   return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
@@ -107,4 +108,57 @@ export function buildMetaDescription(
   const lastSpace = sliced.lastIndexOf(' ');
   const trimmed = lastSpace > 90 ? sliced.slice(0, lastSpace) : sliced;
   return `${trimmed.replace(/[.,;:\s]+$/, '')}...`;
+}
+
+export const PUBLIC_WORKFLOW_TEXT =
+  /\b(?:extract PDF fields|verify any|to confirm from|do not infer|fetched via Scrapling|confirm on official notice)\b/i;
+
+const EDITORIAL_COPY: Record<string, { title: string; summary: string }> = {
+  'sbi-sco-2026-27-31': {
+    title: 'SBI Specialist Cadre Officer Recruitment (Advt 31)',
+    summary:
+      'SBI Specialist Cadre Officer recruitment under Advt CRPD/SCO/2026-27/31. See the application deadline and official SBI careers link.',
+  },
+  'sbi-sco-2026-27-32': {
+    title: 'SBI Specialist Cadre Officer Recruitment (Advt 32)',
+    summary:
+      'SBI Specialist Cadre Officer recruitment under Advt CRPD/SCO/2026-27/32. See the application deadline and official SBI careers link.',
+  },
+  'nta-cmat-reg-dec2026': {
+    title: 'NTA CMAT Registration and Fee Payment',
+    summary:
+      'CMAT registration and fee payment dates, with the official National Testing Agency notices link for the application window.',
+  },
+};
+
+export function getPublicOpportunityTitle(item: {
+  slug: string;
+  title: string;
+  authorityName: string;
+}) {
+  if (!PUBLIC_WORKFLOW_TEXT.test(item.title) && !/^sbi-sco-2026-27-3[12]$/.test(item.slug)) {
+    return item.title;
+  }
+  return EDITORIAL_COPY[item.slug]?.title ?? `${item.authorityName} opportunity`;
+}
+
+export function getPublicOpportunitySummary(item: { slug: string; summary: string }) {
+  const replacement = EDITORIAL_COPY[item.slug]?.summary;
+  return PUBLIC_WORKFLOW_TEXT.test(item.summary) && replacement ? replacement : item.summary;
+}
+
+export function buildOpportunityMetaTitle(title: string) {
+  const budget = 60 - ` - ${publicEnv.NEXT_PUBLIC_APP_NAME}`.length;
+  if (title.length <= budget) return title;
+
+  const year = title.match(/\b20\d{2}(?:[-–]\d{2})?\b/)?.[0];
+  const ending = year ? ` … ${year}` : '…';
+  const prefix = title.slice(0, budget - ending.length);
+  const split = prefix.lastIndexOf(' ');
+  const shortened = (split > 0 ? prefix.slice(0, split) : prefix).replace(/[\s,:;–-]+$/, '');
+  return year && shortened.includes(year) ? `${shortened}…` : `${shortened}${ending}`;
+}
+
+export function serializeJsonLd(value: unknown) {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
 }

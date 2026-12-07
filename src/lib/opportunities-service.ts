@@ -1,12 +1,13 @@
-import { apiFetch } from './api-client';
+import { cache } from 'react';
+import { ApiClientError, apiFetch } from './api-client';
 import { AUTHORITIES_CATALOG, REGION_OPTIONS } from './catalog-config';
 import { isSamplePreviewEnabled } from './env';
 import { SAMPLE_OPPORTUNITIES } from './sample-data';
+import { getPublicOpportunityTitle } from './seo';
 import type {
   AuthorityDto,
   CategoryApiDto,
   CorrectionReportPayload,
-  HomeSummaryDto,
   OpportunityCardDto,
   OpportunityDetailDto,
   OpportunityQueryParams,
@@ -89,6 +90,11 @@ function filterSampleOpportunities(params: OpportunityQueryParams): PaginatedOpp
   const pageSize = Math.min(100, Math.max(1, params.pageSize ?? 12));
 
   let filtered = SAMPLE_OPPORTUNITIES.filter((item) => item.publicationStatus === 'PUBLISHED');
+
+  if (params.excludeTypes) {
+    const excluded = params.excludeTypes.split(',');
+    filtered = filtered.filter((item) => !excluded.includes(item.opportunityType));
+  }
 
   if (params.q) {
     filtered = filtered.filter((item) => matchesSearchQuery(item, params.q ?? ''));
@@ -176,7 +182,11 @@ export async function fetchOpportunities(
       `/opportunities${queryString}`,
       PUBLIC_REVALIDATE_INIT,
     );
-    return { ...res.data, isSampleData: false };
+    return {
+      ...res.data,
+      items: res.data.items.map((item) => ({ ...item, title: getPublicOpportunityTitle(item) })),
+      isSampleData: false,
+    };
   } catch (error) {
     if (isSamplePreviewEnabled()) {
       return filterSampleOpportunities(params);
@@ -194,46 +204,43 @@ export async function fetchOpportunities(
   }
 }
 
-export async function fetchHomeSummary(): Promise<HomeSummaryDto | null> {
-  try {
-    const res = await apiFetch<{ data: HomeSummaryDto }>(
-      '/opportunities/summary',
-      PUBLIC_REVALIDATE_INIT,
-    );
-    return res.data;
-  } catch {
-    return null;
-  }
-}
-
 export async function fetchAllPublishedOpportunities(
-  maxPages = 10,
+  filters: OpportunityQueryParams = {},
 ): Promise<PaginatedOpportunitiesResponse> {
-  const firstPage = await fetchOpportunities({ sort: 'updated', page: 1, pageSize: 100 });
-  if (firstPage.apiError || firstPage.isSampleData || firstPage.totalPages <= 1) {
-    return firstPage;
+  const query = { ...filters, pageSize: 100 };
+  const firstPage = await fetchOpportunities({ ...query, page: 1 });
+  if (firstPage.apiError || firstPage.totalPages <= 1) return firstPage;
+
+  const items = [...firstPage.items];
+  for (let page = 2; page <= firstPage.totalPages; page += 4) {
+    const batchSize = Math.min(4, firstPage.totalPages - page + 1);
+    const batch = await Promise.all(
+      Array.from({ length: batchSize }, (_, index) =>
+        fetchOpportunities({ ...query, page: page + index }),
+      ),
+    );
+    for (const result of batch) {
+      if (result.apiError || result.isSampleData !== firstPage.isSampleData) {
+        return {
+          ...firstPage,
+          items: [],
+          apiError: 'The complete opportunity inventory is unavailable.',
+        };
+      }
+      items.push(...result.items);
+    }
   }
 
-  const pageNumbers: number[] = [];
-  const limit = Math.min(firstPage.totalPages, maxPages);
-  for (let p = 2; p <= limit; p += 1) {
-    pageNumbers.push(p);
+  const uniqueItems = [...new Map(items.map((item) => [item.slug, item])).values()];
+  if (uniqueItems.length !== firstPage.total) {
+    return {
+      ...firstPage,
+      items: [],
+      apiError: 'The opportunity inventory changed while loading.',
+    };
   }
 
-  const rest = await Promise.all(
-    pageNumbers.map((page) => fetchOpportunities({ sort: 'updated', page, pageSize: 100 })),
-  );
-
-  const combined = [...firstPage.items];
-  for (const res of rest) {
-    combined.push(...res.items);
-  }
-
-  return {
-    ...firstPage,
-    items: combined,
-    pageSize: combined.length || firstPage.pageSize,
-  };
+  return { ...firstPage, items: uniqueItems };
 }
 
 export interface RegionApiDto {
@@ -250,27 +257,39 @@ export async function fetchRegions(): Promise<RegionApiDto[]> {
   }
 }
 
-export async function fetchOpportunityBySlug(slug: string): Promise<{
-  item: OpportunityDetailDto | null;
-  isSampleData: boolean;
-}> {
-  try {
-    const res = await apiFetch<{ data: OpportunityDetailDto }>(
-      `/opportunities/${encodeURIComponent(slug)}`,
-      PUBLIC_REVALIDATE_INIT,
-    );
-    return { item: res.data, isSampleData: false };
-  } catch {
-    if (isSamplePreviewEnabled()) {
-      const found =
-        SAMPLE_OPPORTUNITIES.find(
-          (entry) => entry.slug === slug && entry.publicationStatus === 'PUBLISHED',
-        ) ?? null;
-      return { item: found, isSampleData: Boolean(found) };
+export const fetchOpportunityBySlug = cache(
+  async (
+    slug: string,
+  ): Promise<{
+    item: OpportunityDetailDto | null;
+    isSampleData: boolean;
+  }> => {
+    const path = `/opportunities/${encodeURIComponent(slug)}`;
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        const res = await apiFetch<{ data: OpportunityDetailDto }>(path, {
+          ...PUBLIC_REVALIDATE_INIT,
+          signal: AbortSignal.timeout(3500),
+        });
+        return { item: res.data, isSampleData: false };
+      } catch (error) {
+        if (isSamplePreviewEnabled()) {
+          const found =
+            SAMPLE_OPPORTUNITIES.find(
+              (entry) => entry.slug === slug && entry.publicationStatus === 'PUBLISHED',
+            ) ?? null;
+          return { item: found, isSampleData: Boolean(found) };
+        }
+        if (error instanceof ApiClientError && error.status === 404) {
+          return { item: null, isSampleData: false };
+        }
+        if (attempt === 1 || (error instanceof ApiClientError && error.status < 500)) {
+          throw error;
+        }
+      }
     }
-    return { item: null, isSampleData: false };
-  }
-}
+  },
+);
 
 export async function fetchAuthorities(): Promise<AuthorityDto[]> {
   try {

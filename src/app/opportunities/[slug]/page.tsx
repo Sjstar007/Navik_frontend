@@ -20,7 +20,16 @@ import {
   getOpportunityTypeLabel,
 } from '@/lib/formatters';
 import { fetchOpportunities, fetchOpportunityBySlug } from '@/lib/opportunities-service';
-import { buildBreadcrumbJsonLd, buildMetaDescription, sanitizePublicSummary } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildMetaDescription,
+  buildOpportunityMetaTitle,
+  getPublicOpportunitySummary,
+  getPublicOpportunityTitle,
+  sanitizePublicSummary,
+  serializeJsonLd,
+} from '@/lib/seo';
+import { buildJobPostingJsonLd } from '@/lib/job-posting';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,20 +57,21 @@ export async function generateMetadata({
     return { title: 'Exam Not Found' };
   }
 
-  const cleanDescription = buildMetaDescription(item.summary, {
-    title: item.title,
+  const title = buildOpportunityMetaTitle(getPublicOpportunityTitle(item));
+  const cleanDescription = buildMetaDescription(getPublicOpportunitySummary(item), {
+    title: getPublicOpportunityTitle(item),
     authorityName: item.authorityName,
     region: item.region,
   });
 
   return {
-    title: item.title,
+    title,
     description: cleanDescription,
     alternates: { canonical: `/opportunities/${item.slug}` },
     robots: item.isSamplePreview ? { index: false, follow: false } : undefined,
     openGraph: {
       url: `/opportunities/${item.slug}`,
-      title: `${item.title} - AvsarPath`,
+      title: `${title} - AvsarPath`,
       description: cleanDescription,
       type: 'article',
     },
@@ -88,69 +98,27 @@ export default async function OpportunityDetailPage({
     .filter((entry) => entry.slug !== item.slug)
     .slice(0, 3);
 
-  const cleanSummary = sanitizePublicSummary(item.summary, {
-    title: item.title,
-    authorityName: item.authorityName,
-    region: item.region,
-  });
-
-  const isRecruitmentJob =
-    !item.isSamplePreview &&
-    item.publicationStatus === 'PUBLISHED' &&
-    item.lifecycleStatus !== 'CANCELLED' &&
-    (item.opportunityType === 'JOB' ||
-      item.opportunityType === 'APPRENTICESHIP' ||
-      item.opportunityType === 'INTERNSHIP' ||
-      item.opportunityType === 'FELLOWSHIP' ||
-      /\b(recruitment|vacancy|vacancies|post|constable|officer|teacher|nurse|engineer|clerk|apprentice|sub-inspector|headmaster|principal)\b/i.test(
-        item.title,
-      ));
-
-  const fallbackCycleDate =
-    item.noticeYear && item.noticeYear < 2026
-      ? `${item.noticeYear}-01-01T00:00:00.000Z`
-      : (item.publishedAt ?? item.updatedAt);
-  const schemaDatePosted = item.sourcePublishedAt ?? fallbackCycleDate;
-
-  const jobPostingJsonLd = isRecruitmentJob
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'JobPosting',
-        title: item.title,
-        description: cleanSummary,
-        datePosted: schemaDatePosted,
-        validThrough: item.applicationCloseAt ?? undefined,
-        employmentType: 'FULL_TIME',
-        hiringOrganization: {
-          '@type': 'Organization',
-          name: item.authorityName,
-          sameAs: item.officialSourceUrl,
-        },
-        jobLocation: {
-          '@type': 'Place',
-          address: {
-            '@type': 'PostalAddress',
-            addressRegion: item.region,
-            addressCountry: 'IN',
-          },
-        },
-        applicantLocationRequirements: {
-          '@type': 'Country',
-          name: 'IN',
-        },
-      }
-    : null;
+  const title = getPublicOpportunityTitle(item);
+  const summary = getPublicOpportunitySummary(item);
+  const summaryContext = { title, authorityName: item.authorityName, region: item.region };
+  const cleanSummary = sanitizePublicSummary(summary, summaryContext);
+  const jobPostingJsonLd = buildJobPostingJsonLd(
+    item,
+    title,
+    buildMetaDescription(summary, summaryContext),
+  );
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', itemPath: '/' },
     { name: 'Exams', itemPath: '/exams' },
     { name: item.authorityName, itemPath: `/authorities/${item.authoritySlug}` },
-    { name: item.title, itemPath: `/opportunities/${item.slug}` },
+    { name: title, itemPath: `/opportunities/${item.slug}` },
   ]);
 
   const keyDate = formatIstDate(item.importantDate ?? item.applicationCloseAt);
   const openDate = formatIstDate(item.applicationOpenAt);
   const sourcePublished = formatIstDate(item.sourcePublishedAt);
+  const addedAt = formatIstDate(item.publishedAt);
   const verifiedAt = formatIstDateTime(item.humanVerifiedAt);
   const feeHeadline = extractHeadlineMetric(item.feeSummary, 'See notice');
   const qualificationHeadline = extractHeadlineMetric(
@@ -163,12 +131,12 @@ export default async function OpportunityDetailPage({
     <article className="space-y-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       {jobPostingJsonLd ? (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jobPostingJsonLd) }}
         />
       ) : null}
 
@@ -176,7 +144,7 @@ export default async function OpportunityDetailPage({
         items={[
           { label: 'Home', href: '/' },
           { label: 'Select Exam', href: '/#select-exam' },
-          { label: item.title, href: `/opportunities/${item.slug}` },
+          { label: title, href: `/opportunities/${item.slug}` },
         ]}
       />
 
@@ -197,7 +165,7 @@ export default async function OpportunityDetailPage({
           tabIndex={-1}
           className="mt-4 max-w-4xl text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl"
         >
-          {item.title}
+          {title}
         </h1>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-ink-secondary">
@@ -248,6 +216,16 @@ export default async function OpportunityDetailPage({
             </>
           ) : null}
         </div>
+        {addedAt || item.humanVerifiedAt ? (
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-secondary">
+            {addedAt ? <span>Added to AvsarPath: {addedAt}</span> : null}
+            {item.humanVerifiedAt && item.confidenceStatus === 'VERIFIED' ? (
+              <Link href="/how-we-verify" className="underline">
+                Reviewed by the AvsarPath editorial team
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
       </header>
 
       {/* At-a-Glance 3-Card Exam Breakdown (adapted from s2.png via unslop) */}
@@ -416,7 +394,7 @@ export default async function OpportunityDetailPage({
           <ImportantDates opportunity={item} />
 
           {/* Previous Years' Question Papers */}
-          <PreviousYearPapersSection papers={item.previousYearPapers} examTitle={item.title} />
+          <PreviousYearPapersSection papers={item.previousYearPapers} examTitle={title} />
 
           {/* Update / Corrigendum Timeline */}
           <UpdateTimeline events={item.events} corrigenda={item.corrigenda} />

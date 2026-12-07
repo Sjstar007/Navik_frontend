@@ -3,20 +3,18 @@ import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 import { Pagination } from '@/components/common/Pagination';
 import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
 import { ErrorState } from '@/components/common/States';
-import {
-  HomeExamExperience,
-  type ExamCategoryId,
-} from '@/components/opportunities/HomeExamExperience';
+import { HomeExamExperience } from '@/components/opportunities/HomeExamExperience';
 import { HotTopicsCarousel } from '@/components/opportunities/HotTopicsCarousel';
 import type { RawSearchParams } from '@/components/opportunities/ListingHubView';
 import { SponsoredCarousel } from '@/components/opportunities/SponsoredCarousel';
-// import { GlobalSearch } from '@/components/search/GlobalSearch';
+import { GlobalSearch } from '@/components/search/GlobalSearch';
+import { filterHomeInventory, type ExamCategoryId } from '@/lib/home-filters';
 import { AUTHORITIES_CATALOG } from '@/lib/catalog-config';
 import { publicEnv } from '@/lib/env';
 import {
   fetchActiveCampaigns,
   fetchAuthorities,
-  fetchHomeSummary,
+  fetchAllPublishedOpportunities,
   fetchOpportunities,
 } from '@/lib/opportunities-service';
 import { buildWebsiteAndOrganizationJsonLd } from '@/lib/seo';
@@ -63,16 +61,8 @@ export default async function HomePage({
   const rawRegion = readParam(sp.region)?.trim();
   const activeRegion = rawRegion && rawRegion.length > 0 ? rawRegion : 'All States';
 
-  const [examsResult, summary, authorities, hotTopicsResult, activeCampaigns] = await Promise.all([
-    fetchOpportunities({
-      sort: 'updated',
-      excludeTypes: 'SCHEME,SCHOLARSHIP',
-      homeCategory: activeCategory !== 'all' ? activeCategory : undefined,
-      region: activeRegion !== 'All States' ? activeRegion : undefined,
-      page,
-      pageSize: 24,
-    }),
-    fetchHomeSummary(),
+  const [examsResult, authorities, hotTopicsResult, activeCampaigns] = await Promise.all([
+    fetchAllPublishedOpportunities({ sort: 'updated', excludeTypes: 'SCHEME,SCHOLARSHIP' }),
     fetchAuthorities(),
     fetchOpportunities({
       status: 'APPLICATION_OPEN',
@@ -93,9 +83,15 @@ export default async function HomePage({
     );
   }
 
-  const examItems = examsResult.items.filter(
-    (item) => item.opportunityType !== 'SCHEME' && item.opportunityType !== 'SCHOLARSHIP',
+  const { matchingItems, summary } = filterHomeInventory(
+    examsResult.items,
+    activeCategory,
+    activeRegion,
   );
+  const pageSize = 24;
+  const totalPages = Math.max(1, Math.ceil(matchingItems.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const examItems = matchingItems.slice((currentPage - 1) * pageSize, currentPage * pageSize);
   const hotTopics = hotTopicsResult.items
     .filter((item) => item.opportunityType !== 'SCHEME' && item.opportunityType !== 'SCHOLARSHIP')
     .slice(0, 8);
@@ -120,17 +116,17 @@ export default async function HomePage({
         summary={summary}
         activeCategory={activeCategory}
         activeRegion={activeRegion}
-        totalMatchingCount={examsResult.total}
-        totalExamsCount={summary?.examsOnlyTotal ?? examsResult.total}
+        totalMatchingCount={matchingItems.length}
+        totalExamsCount={summary.examsOnlyTotal}
         authoritiesCount={authoritiesCount}
-        // searchSlot={<GlobalSearch showSuggestions inputId="home-search-input" />}
+        searchSlot={<GlobalSearch inputId="home-search-input" />}
         bannerSlot={examsResult.isSampleData ? <SamplePreviewBanner /> : undefined}
         paginationSlot={
           <Pagination
             basePath="/"
             searchParams={paginationSearchParams}
-            page={examsResult.page}
-            totalPages={examsResult.totalPages}
+            page={currentPage}
+            totalPages={totalPages}
             hash="select-exam"
           />
         }

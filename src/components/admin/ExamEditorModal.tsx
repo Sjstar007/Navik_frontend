@@ -7,6 +7,7 @@ import {
   type AdminAuthorityOption,
   type AdminOpportunityDetail,
 } from './admin-types';
+import { PUBLIC_WORKFLOW_TEXT } from '@/lib/seo';
 import { SearchableAuthoritySelect } from './SearchableAuthoritySelect';
 
 interface ExamEditorModalProps {
@@ -119,6 +120,11 @@ export function ExamEditorModal({
     e.preventDefault();
     setError(null);
     setSaveSuccess(null);
+
+    if (PUBLIC_WORKFLOW_TEXT.test(title) || PUBLIC_WORKFLOW_TEXT.test(summary)) {
+      setError('Remove editorial workflow instructions from the public title and summary.');
+      return;
+    }
 
     if (opportunityId && !confirmingSave) {
       setConfirmingSave(true);

@@ -18,6 +18,16 @@
   "observability": {
     "enabled": true,
   },
+  "routes": [
+    {
+      "pattern": "avsarpath.com",
+      "custom_domain": true,
+    },
+    {
+      "pattern": "www.avsarpath.com",
+      "custom_domain": true,
+    },
+  ],
   "vars": {
     "NEXT_PUBLIC_APP_NAME": "AvsarPath",
     "NEXT_PUBLIC_SITE_URL": "https://avsarpath.com",

@@ -1,12 +1,38 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ExamsManagerTab } from '@/components/admin/ExamsManagerTab';
+import { ImportSpreadsheetTab } from '@/components/admin/ImportSpreadsheetTab';
 import { ClientPagination } from '@/components/common/ClientPagination';
 import { Pagination } from '@/components/common/Pagination';
 import { PreviousYearPapersSection } from '@/components/opportunities/PreviousYearPapersSection';
 import { sealAdminSession, unsealAdminSession } from '@/lib/admin-session';
 
 describe('Previous Years Papers & Admin Session Security', () => {
+  it('requires a fresh import preview after editing input or changing auto-publish', async () => {
+    const preview = { data: { summary: { total: 1, create: 1, update: 0, error: 0 }, rows: [] } };
+    const fetchMock = vi.fn().mockImplementation(async () => Response.json(preview));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      render(<ImportSpreadsheetTab onCommitted={() => {}} />);
+      const input = screen.getByRole('textbox');
+      const previewButton = screen.getByRole('button', { name: /Run Dry-Run Preview/ });
+      fireEvent.change(input, { target: { value: 'title\nOriginal' } });
+      fireEvent.click(previewButton);
+      await screen.findByRole('button', { name: /Confirm & Import/ });
+
+      fireEvent.change(input, { target: { value: 'title\nChanged' } });
+      expect(screen.queryByRole('button', { name: /Confirm & Import/ })).not.toBeInTheDocument();
+
+      fireEvent.click(previewButton);
+      await screen.findByRole('button', { name: /Confirm & Import/ });
+      fireEvent.click(screen.getByRole('checkbox', { name: /Auto-publish/ }));
+      expect(screen.queryByRole('button', { name: /Confirm & Import/ })).not.toBeInTheDocument();
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('renders Previous Years Papers with official PDF links', () => {
     render(
       <PreviousYearPapersSection

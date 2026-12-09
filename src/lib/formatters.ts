@@ -121,3 +121,17 @@ export function getOpportunityTypeLabel(type: OpportunityType): string {
   };
   return labels[type];
 }
+
+export function formatAuthorityDisplayName(auth: {
+  name: string;
+  shortName?: string | null;
+}): string {
+  const short = auth.shortName?.trim();
+  if (!short || short.toLowerCase() === auth.name.trim().toLowerCase()) {
+    return auth.name;
+  }
+  if (auth.name.toLowerCase().includes(`(${short.toLowerCase()})`)) {
+    return auth.name;
+  }
+  return `${auth.name} (${short})`;
+}

@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import './civic.css';
+@import './civic-fonts.css';
 
 :root {
   /* heydamir/unslop Warm Cream + Ember Orange Tokens */

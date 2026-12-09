@@ -163,6 +163,7 @@ export interface OpportunityQueryParams {
   qualification?: string;
   sort?: OpportunitySortOption;
   page?: number;
+  withPapers?: boolean;
   pageSize?: number;
 }
 

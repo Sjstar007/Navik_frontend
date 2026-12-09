@@ -237,10 +237,7 @@ function FilterFormFields({
       </div>
 
       <div className="flex flex-col gap-2 pt-2">
-        <button
-          type="submit"
-          className="min-h-11 w-full rounded-lg bg-ember px-4 text-sm font-semibold text-ink transition-colors hover:bg-ember-hover"
-        >
+        <button type="submit" className="civic-button-primary w-full">
           Apply Filters
         </button>
         <Link

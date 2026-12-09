@@ -76,14 +76,14 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
         ]}
       />
 
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+      <header className="rounded-stitch-md border border-light-outline-variant bg-white p-6 sm:p-8">
         <span className="rounded bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
           {guide.category}
         </span>
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+          className="mt-3 font-headline text-headline-lg-mobile md:text-display-lg"
         >
           {guide.title}
         </h1>
@@ -91,7 +91,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
       </header>
 
       <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-        <h2 className="text-lg font-bold text-slate-900">Key Checklist Steps</h2>
+        <h2 className="text-title-lg">Key Checklist Steps</h2>
         <ol className="mt-4 list-decimal space-y-3 pl-5 text-base text-slate-800">
           {guide.steps.map((step, idx) => (
             <li key={idx}>{step}</li>

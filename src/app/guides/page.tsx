@@ -30,7 +30,7 @@ export default function GuidesIndexPage() {
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+          className="font-headline text-headline-lg-mobile md:text-display-lg"
         >
           Preparation &amp; Verification Guides
         </h1>
@@ -42,7 +42,10 @@ export default function GuidesIndexPage() {
 
       <ul className="grid gap-4 md:grid-cols-2">
         {PREPARATION_GUIDES.map((guide) => (
-          <li key={guide.slug} className="rounded-xl border border-hairline bg-card p-6">
+          <li
+            key={guide.slug}
+            className="rounded-stitch-md border border-light-outline-variant bg-white p-5"
+          >
             <span className="rounded bg-raised px-2 py-0.5 text-xs font-semibold text-ink-secondary">
               {guide.category}
             </span>

@@ -26,11 +26,11 @@ export default function CorrectionPolicyPage() {
         ]}
       />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
+      <div className="rounded-stitch-md border border-light-outline-variant bg-white p-6 sm:p-8 space-y-4">
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="text-2xl font-bold text-slate-900 sm:text-3xl"
+          className="font-headline text-headline-lg-mobile md:text-display-lg"
         >
           Correction Policy
         </h1>
@@ -40,7 +40,7 @@ export default function CorrectionPolicyPage() {
           responsibility.
         </p>
 
-        <h2 className="text-lg font-bold text-slate-900">How Corrections Work</h2>
+        <h2 className="text-title-lg">How Corrections Work</h2>
         <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700">
           <li>
             Visitors can submit a correction report on any opportunity or via the Contact page.
@@ -55,10 +55,7 @@ export default function CorrectionPolicyPage() {
         </ol>
 
         <div className="pt-2">
-          <Link
-            href="/contact"
-            className="inline-flex min-h-11 items-center rounded-lg bg-ember px-4 text-sm font-semibold text-ink hover:bg-ember-hover"
-          >
+          <Link href="/contact" className="civic-button-primary">
             Submit a Correction Report
           </Link>
         </div>

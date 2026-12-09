@@ -29,11 +29,11 @@ export default function AboutPage() {
         ]}
       />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
+      <div className="rounded-stitch-md border border-light-outline-variant bg-white p-6 sm:p-8 space-y-4">
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="text-2xl font-bold text-slate-900 sm:text-3xl"
+          className="font-headline text-headline-lg-mobile md:text-display-lg"
         >
           About {appName}
         </h1>
@@ -44,7 +44,7 @@ export default function AboutPage() {
           courses, and public schemes clearly—and reach the authentic official portal.
         </p>
 
-        <h2 className="pt-2 text-lg font-bold text-slate-900">What {appName} Does Not Do</h2>
+        <h2 className="pt-2 text-title-lg">What {appName} Does Not Do</h2>
         <ul className="list-disc space-y-2 pl-5 text-sm text-slate-700">
           <li>We are not a government portal, commission, or recruitment board.</li>
           <li>We do not submit job or exam applications on behalf of candidates.</li>

@@ -26,11 +26,11 @@ export default function TermsPage() {
         ]}
       />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
+      <div className="rounded-stitch-md border border-light-outline-variant bg-white p-6 sm:p-8 space-y-4">
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="text-2xl font-bold text-slate-900 sm:text-3xl"
+          className="font-headline text-headline-lg-mobile md:text-display-lg"
         >
           Terms of Use
         </h1>

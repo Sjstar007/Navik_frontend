@@ -45,10 +45,7 @@ export function GlobalSearch({
               className="min-h-12 w-full rounded-xl border border-control bg-card pr-4 pl-10 text-base text-ink placeholder:text-ink-muted shadow-2xs transition-colors focus:border-ember focus:bg-card"
             />
           </div>
-          <button
-            type="submit"
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-ember px-6 text-sm font-semibold text-ink shadow-2xs transition-colors hover:bg-ember-hover"
-          >
+          <button type="submit" className="civic-button-primary px-6">
             Search Exams
           </button>
         </div>

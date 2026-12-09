@@ -39,7 +39,7 @@ export default async function ContactPage({
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+          className="font-headline text-headline-lg-mobile md:text-display-lg"
         >
           Contact &amp; Report a Correction
         </h1>

@@ -33,12 +33,7 @@ export function OfficialActionButton({ url, label }: OfficialActionButtonProps) 
   const domain = extractHostname(url);
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-[#0f766e] px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#115e59]"
-    >
+    <a href={url} target="_blank" rel="noopener noreferrer" className="civic-button-primary">
       <span>{label || 'Go to Official Website'}</span>
       <span className="rounded bg-black/20 px-2 py-0.5 text-[11px] font-normal text-teal-50">
         {domain}

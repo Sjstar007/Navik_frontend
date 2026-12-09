@@ -23,11 +23,11 @@ export default function PrivacyPage() {
         ]}
       />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
+      <div className="rounded-stitch-md border border-light-outline-variant bg-white p-6 sm:p-8 space-y-4">
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="text-2xl font-bold text-slate-900 sm:text-3xl"
+          className="font-headline text-headline-lg-mobile md:text-display-lg"
         >
           Privacy Policy
         </h1>
@@ -36,16 +36,14 @@ export default function PrivacyPage() {
           search, and official source links does not require creating an account.
         </p>
 
-        <h2 className="text-lg font-bold text-slate-900">Information We Do Not Collect</h2>
+        <h2 className="text-title-lg">Information We Do Not Collect</h2>
         <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
           <li>Candidate roll numbers, registration numbers, or exam portal passwords.</li>
           <li>Date of birth, Aadhaar, PAN, or identity documents.</li>
           <li>Personal data for sale or third-party data brokerage.</li>
         </ul>
 
-        <h2 className="text-lg font-bold text-slate-900">
-          Correction Reports &amp; Operational Logs
-        </h2>
+        <h2 className="text-title-lg">Correction Reports &amp; Operational Logs</h2>
         <p className="text-sm text-slate-700">
           If you submit a correction report and optionally include an email address, that email is
           used solely to follow up on the reported issue. Technical logs exclude personal query

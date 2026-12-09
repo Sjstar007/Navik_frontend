@@ -54,16 +54,28 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
 
     const isXlsx = file.name.toLowerCase().endsWith('.xlsx');
     setFormat(isXlsx ? 'xlsx' : 'csv');
+    setContent('');
+    setBusy(true);
 
-    if (isXlsx) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setContent(typeof reader.result === 'string' ? reader.result : '');
-      };
-      reader.readAsDataURL(file);
-    } else {
-      const text = await file.text();
-      setContent(text);
+    try {
+      if (file.size > 4 * 1024 * 1024) {
+        throw new Error('The selected spreadsheet exceeds 4 MB.');
+      }
+      if (isXlsx) {
+        const data = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+          reader.onerror = () => reject(new Error('Could not read the selected spreadsheet.'));
+          reader.readAsDataURL(file);
+        });
+        setContent(data);
+      } else {
+        setContent(await file.text());
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not read the selected spreadsheet.');
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -75,6 +87,7 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
     setBusy(true);
     setError(null);
     setCommitResult(null);
+    setPreview(null);
     try {
       const data = await adminProxyFetch<PreviewResponse>('import/preview', {
         method: 'POST',
@@ -94,7 +107,8 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
   };
 
   const runCommit = async () => {
-    if (!content) return;
+    if (busy || !content || !preview || preview.summary.create + preview.summary.update === 0)
+      return;
     setBusy(true);
     setError(null);
     try {
@@ -156,6 +170,7 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
             <input
               type="file"
               accept=".csv,.xlsx,text/csv"
+              disabled={busy}
               onChange={handleFilePick}
               className="visually-hidden"
             />
@@ -166,7 +181,12 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
               <input
                 type="checkbox"
                 checked={autoPublishVerified}
-                onChange={(e) => setAutoPublishVerified(e.target.checked)}
+                disabled={busy}
+                onChange={(e) => {
+                  setAutoPublishVerified(e.target.checked);
+                  setPreview(null);
+                  setCommitResult(null);
+                }}
                 className="mt-0.5"
               />
               <span>
@@ -195,11 +215,13 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
           <textarea
             rows={4}
             value={format === 'csv' ? content : '(Binary XLSX loaded — ready for preview)'}
-            readOnly={format === 'xlsx'}
+            readOnly={busy || format === 'xlsx'}
             onChange={(e) => {
               setFormat('csv');
               setFileName('manual-paste.csv');
               setContent(e.target.value);
+              setPreview(null);
+              setCommitResult(null);
             }}
             placeholder="external_id,title,authority,category,region,fee,official_notice_url,verification_status"
             className="mt-1.5 w-full rounded-xl border border-control bg-subtle p-3 font-mono text-xs text-ink"
@@ -264,6 +286,12 @@ export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void 
               </button>
             ) : null}
           </div>
+
+          {preview.summary.error === preview.summary.total && preview.summary.total > 0 && (
+            <p role="status" className="text-xs text-rose-900">
+              No rows can be imported. Correct the validation errors below and run a new preview.
+            </p>
+          )}
 
           {preview.truncated ? (
             <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">

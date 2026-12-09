@@ -41,10 +41,7 @@ export function EmptyState({
       <h2 className="mt-3 text-lg font-semibold text-ink">{title}</h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-ink-secondary">{description}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
-        <Link
-          href="/updates"
-          className="inline-flex min-h-11 items-center rounded-lg bg-ember px-4 text-sm font-semibold text-ink hover:bg-ember-hover"
-        >
+        <Link href="/updates" className="civic-button-primary">
           Browse Latest Updates
         </Link>
         {resetHref && resetHref !== '/updates' ? (

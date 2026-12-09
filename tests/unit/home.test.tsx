@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import HomePage from '@/app/page';
+import HomePage from '@/app/discover/page';
 import { publicEnv } from '@/lib/env';
 import { SAMPLE_OPPORTUNITIES } from '@/lib/sample-data';
 
@@ -30,31 +30,28 @@ describe('AvsarPath Frontend HomePage', () => {
     expect(publicEnv.NEXT_PUBLIC_TIMEZONE).toBe('Asia/Kolkata');
   });
 
-  it('renders the focused Exam Discovery homepage with hero search, with categories, HotTopicsCarousel, and disclaimer', async () => {
-    const pageUi = await HomePage({ searchParams: Promise.resolve({}) });
-    render(pageUi);
-
+  it('renders the Stitch hero and routes sub-categories to filtered opportunities', async () => {
+    render(await HomePage());
     expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: /Sarkari Jobs, Government Exams & Results — Verified from Official Notices/i,
-      }),
+      screen.getByRole('heading', { level: 1, name: /Verified government opportunities/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Search Exams' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Select Your Exam/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^All India/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^Rajasthan/i })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /^Madhya Pradesh/i })).not.toBeInTheDocument();
-    expect(screen.getByText(/Independent information platform/i)).toBeInTheDocument();
+    const search = screen.getByRole('search', { name: '' });
+    expect(search).toHaveAttribute('action', '/search');
+    expect(
+      screen.getByRole('heading', { name: /Browse Categories & Sub-Categories/i }),
+    ).toBeInTheDocument();
 
-    // Verify category tab interaction filters exam cards without crashing
-    const policeTab = screen.getByRole('tab', { name: /Police & Recruitment/i });
-    fireEvent.click(policeTab);
-    expect(policeTab).toHaveAttribute('aria-selected', 'true');
-
-    // Verify instant keyword filtering works
-    const filterInput = screen.getByLabelText(/Filter exams by title or authority/i);
-    fireEvent.change(filterInput, { target: { value: 'nonexistent-exam-xyz' } });
-    expect(screen.getByText(/No matching exams found/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'SSC' }));
+    expect(screen.getByRole('link', { name: 'Graduate Level' })).toHaveAttribute(
+      'href',
+      '/opportunities?sub=graduate-level',
+    );
+    expect(
+      screen.queryByRole('heading', { name: 'Railways & Public Transport' }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset all filters' }));
+    expect(
+      screen.getByRole('heading', { name: 'Railways & Public Transport' }),
+    ).toBeInTheDocument();
   });
 });

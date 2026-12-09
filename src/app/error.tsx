@@ -23,11 +23,7 @@ export default function GlobalError({
         We could not display this page right now. Please try again or return to the home page.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <button
-          type="button"
-          onClick={reset}
-          className="min-h-11 rounded-lg bg-ember px-5 text-sm font-semibold text-ink hover:bg-ember-hover"
-        >
+        <button type="button" onClick={reset} className="civic-button-primary">
           Try Again
         </button>
         <Link

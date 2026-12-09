@@ -92,7 +92,7 @@ export async function ListingHubView({
         <h1
           id="main-heading"
           tabIndex={-1}
-          className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+          className="font-headline text-headline-lg-mobile md:text-display-lg"
         >
           {title}
         </h1>

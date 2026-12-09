@@ -49,6 +49,7 @@ export function MobileNav({ links, appName }: MobileNavProps) {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-expanded={isOpen}
+        aria-haspopup="dialog"
         aria-controls="mobile-nav-dialog"
         className="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg border border-control bg-card px-3 text-sm font-medium text-ink hover:bg-subtle"
       >
@@ -97,7 +98,9 @@ export function MobileNav({ links, appName }: MobileNavProps) {
             <ul className="space-y-1">
               {links.map((link) => {
                 const isCurrent =
-                  link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
+                  link.href === '/'
+                    ? pathname === '/' || pathname === '/opportunities'
+                    : pathname === link.href || pathname.startsWith(`${link.href}/`);
                 return (
                   <li key={link.href}>
                     <Link

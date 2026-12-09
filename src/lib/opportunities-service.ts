@@ -91,6 +91,12 @@ function filterSampleOpportunities(params: OpportunityQueryParams): PaginatedOpp
 
   let filtered = SAMPLE_OPPORTUNITIES.filter((item) => item.publicationStatus === 'PUBLISHED');
 
+  if (params.withPapers) {
+    filtered = filtered.filter((item) =>
+      item.previousYearPapers?.some(({ paperUrl }) => /^https?:\/\//i.test(paperUrl)),
+    );
+  }
+
   if (params.excludeTypes) {
     const excluded = params.excludeTypes.split(',');
     filtered = filtered.filter((item) => !excluded.includes(item.opportunityType));
@@ -166,6 +172,7 @@ function buildQueryString(params: OpportunityQueryParams): string {
   if (params.qualification) sp.set('qualification', params.qualification);
   if (params.sort) sp.set('sort', params.sort);
   if (params.page && params.page > 1) sp.set('page', String(params.page));
+  if (params.withPapers) sp.set('withPapers', '1');
   if (params.pageSize) sp.set('pageSize', String(params.pageSize));
   const str = sp.toString();
   return str ? `?${str}` : '';

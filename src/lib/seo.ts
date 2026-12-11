@@ -208,7 +208,7 @@ const EDITORIAL_COPY: Record<string, { title: string; summary: string }> = {
       'State Bank of India (SBI) Specialist Cadre Officer recruitment under Advt CRPD/SCO/2026-27/32. Apply online through 20 Dec 2026 via the official SBI careers notice.',
   },
   'nta-cmat-reg-dec2026': {
-    title: 'NTA CMAT 2026 Registration & Fee Payment (Last Date 20 Dec)',
+    title: 'NTA CMAT 2026 Registration & Fee Dates',
     summary:
       'CMAT registration and fee payment window runs from 23 Nov to 20 Dec 2026 on the official National Testing Agency portal.',
   },
@@ -296,7 +296,9 @@ export function buildOpportunityMetaTitle(input: MetaTitleInput) {
     : base;
   const prefix = bodyWithoutYear.slice(0, budget - ending.length);
   const split = prefix.lastIndexOf(' ');
-  const shortened = (split > 12 ? prefix.slice(0, split) : prefix).replace(/[\s,:;–-]+$/, '');
+  const shortened = (split > 12 ? prefix.slice(0, split) : prefix)
+    .replace(/\s*\([^)]*$/, '')
+    .replace(/[\s,:;–-]+$/, '');
   return `${shortened}${ending}`.trim();
 }
 

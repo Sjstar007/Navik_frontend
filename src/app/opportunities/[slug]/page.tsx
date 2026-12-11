@@ -18,6 +18,7 @@ import {
   extractHostname,
   getOpportunityTypeLabel,
 } from '@/lib/formatters';
+import { publicEnv } from '@/lib/env';
 import { fetchOpportunities, fetchOpportunityBySlug } from '@/lib/opportunities-service';
 import {
   buildBreadcrumbJsonLd,
@@ -30,7 +31,17 @@ import {
 } from '@/lib/seo';
 import { buildJobPostingJsonLd } from '@/lib/job-posting';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  try {
+    const result = await fetchOpportunities({ sort: 'updated', pageSize: 20 });
+    if (result.apiError || result.isSampleData) return [];
+    return result.items.map((item) => ({ slug: item.slug }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -44,12 +55,23 @@ export async function generateMetadata({
     return { title: 'Exam Not Found' };
   }
 
-  const title = buildOpportunityMetaTitle(getPublicOpportunityTitle(item));
+  const publicTitle = getPublicOpportunityTitle(item);
+  const title = buildOpportunityMetaTitle({
+    title: publicTitle,
+    vacancySummary: item.vacancySummary,
+    lifecycleStatus: item.lifecycleStatus,
+  });
   const cleanDescription = buildMetaDescription(getPublicOpportunitySummary(item), {
-    title: getPublicOpportunityTitle(item),
+    title: publicTitle,
     authorityName: item.authorityName,
     region: item.region,
+    vacancySummary: item.vacancySummary,
+    applicationCloseAt: item.applicationCloseAt,
+    importantDate: item.importantDate,
+    importantDateLabel: item.importantDateLabel,
+    lifecycleStatus: item.lifecycleStatus,
   });
+  const fullTitle = `${title} - ${publicEnv.NEXT_PUBLIC_APP_NAME}`;
 
   return {
     title,
@@ -58,9 +80,18 @@ export async function generateMetadata({
     robots: item.isSamplePreview ? { index: false, follow: false } : undefined,
     openGraph: {
       url: `/opportunities/${item.slug}`,
-      title: `${title} - AvsarPath`,
+      title: fullTitle,
       description: cleanDescription,
       type: 'article',
+      publishedTime: item.sourcePublishedAt ?? item.publishedAt ?? undefined,
+      modifiedTime: item.updatedAt ?? undefined,
+      images: ['/opengraph-image'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullTitle,
+      description: cleanDescription,
+      images: ['/opengraph-image'],
     },
   };
 }
@@ -87,7 +118,16 @@ export default async function OpportunityDetailPage({
 
   const title = getPublicOpportunityTitle(item);
   const summary = getPublicOpportunitySummary(item);
-  const summaryContext = { title, authorityName: item.authorityName, region: item.region };
+  const summaryContext = {
+    title,
+    authorityName: item.authorityName,
+    region: item.region,
+    vacancySummary: item.vacancySummary,
+    applicationCloseAt: item.applicationCloseAt,
+    importantDate: item.importantDate,
+    importantDateLabel: item.importantDateLabel,
+    lifecycleStatus: item.lifecycleStatus,
+  };
   const cleanSummary = sanitizePublicSummary(summary, summaryContext);
   const jobPostingJsonLd = buildJobPostingJsonLd(
     item,

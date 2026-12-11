@@ -6,7 +6,8 @@ export function buildJobPostingJsonLd(
   description: string,
   now = Date.now(),
 ) {
-  const { applicationOpenAt, applicationCloseAt, sourcePublishedAt } = item;
+  const { applicationOpenAt, applicationCloseAt, sourcePublishedAt, publishedAt } = item;
+  const datePosted = sourcePublishedAt ?? applicationOpenAt ?? publishedAt;
   if (
     item.isSamplePreview ||
     item.publicationStatus !== 'PUBLISHED' ||
@@ -16,8 +17,8 @@ export function buildJobPostingJsonLd(
     !applicationCloseAt ||
     !(Date.parse(applicationCloseAt) > now) ||
     (applicationOpenAt && !(Date.parse(applicationOpenAt) <= now)) ||
-    !sourcePublishedAt ||
-    !(Date.parse(sourcePublishedAt) <= now)
+    !datePosted ||
+    !(Date.parse(datePosted) <= now)
   ) {
     return null;
   }
@@ -25,7 +26,9 @@ export function buildJobPostingJsonLd(
   const isRecruitment =
     ['JOB', 'APPRENTICESHIP', 'INTERNSHIP', 'FELLOWSHIP'].includes(item.opportunityType) ||
     (item.opportunityType === 'EXAM' &&
-      /\b(?:recruitment|vacanc(?:y|ies)|officer|assistant|clerk|constable)\b/i.test(title));
+      /\b(?:recruitment|direct recruitment|vacanc(?:y|ies)|officers?|assistant|clerk|constables?|sub[- ]?inspectors?|engineers?|managers?|grade\s*[a-d]|specialist|po|so|apprentice|teacher|lecturer|stenographer|mts|je)\b/i.test(
+        `${title} ${description}`,
+      ));
   if (!isRecruitment) return null;
 
   return {
@@ -33,7 +36,7 @@ export function buildJobPostingJsonLd(
     '@type': 'JobPosting',
     title,
     description,
-    datePosted: sourcePublishedAt,
+    datePosted,
     validThrough: applicationCloseAt,
     hiringOrganization: {
       '@type': 'Organization',

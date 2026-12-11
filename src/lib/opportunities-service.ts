@@ -178,7 +178,7 @@ function buildQueryString(params: OpportunityQueryParams): string {
   return str ? `?${str}` : '';
 }
 
-const PUBLIC_REVALIDATE_INIT = { next: { revalidate: 60 } } as const;
+const PUBLIC_REVALIDATE_INIT = { next: { revalidate: 3600 } } as const;
 
 export async function fetchOpportunities(
   params: OpportunityQueryParams = {},
@@ -385,7 +385,7 @@ export const fetchHindiAuthorityTranslation = cache(async (slug: string) => {
   try {
     const result = await apiFetch<{ data: { name: string; description: string } }>(
       `/authorities/${encodeURIComponent(slug)}/translations/hi`,
-      { cache: 'no-store' },
+      PUBLIC_REVALIDATE_INIT,
     );
     return result.data;
   } catch {
@@ -407,7 +407,7 @@ export async function fetchHindiOpportunityTranslations(slugs: string[]) {
     const query = new URLSearchParams({ slugs: slugs.join(',') });
     const result = await apiFetch<{ data: HindiOpportunityTranslation[] }>(
       `/opportunity-translations/hi?${query}`,
-      { cache: 'no-store' },
+      PUBLIC_REVALIDATE_INIT,
     );
     return new Map(result.data.map((row) => [row.slug, row]));
   } catch {

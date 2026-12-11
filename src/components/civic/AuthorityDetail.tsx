@@ -147,18 +147,36 @@ export default async function AuthorityDetail({
                 {translation ? (
                   translation.description
                 ) : (
-                  <span lang="en">{authority.description}</span>
+                  <span lang="en">
+                    {authority.description} Covers {authority.region} recruitment notifications,
+                    exam schedules, admit cards, answer keys, and official results sourced from{' '}
+                    {authority.officialDomain}.
+                  </span>
                 )}
                 {locale === 'hi' && !translation && (
                   <span className="mt-2 block text-label-sm">{t('Available in English')}</span>
                 )}
               </p>
               {publishedCount !== undefined && (
-                <dl className="max-w-md border-t border-light-outline-variant pt-2">
-                  <dt className="text-label-sm text-light-on-surface-variant">
-                    {t('Published listings')}
-                  </dt>
-                  <dd className="text-title-lg font-bold">{publishedCount}</dd>
+                <dl className="grid max-w-xl grid-cols-3 gap-4 border-t border-light-outline-variant pt-3">
+                  <div>
+                    <dt className="text-label-sm text-light-on-surface-variant">
+                      {t('Published listings')}
+                    </dt>
+                    <dd className="text-title-lg font-bold">{publishedCount}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-label-sm text-light-on-surface-variant">
+                      {t('Application Open')}
+                    </dt>
+                    <dd className="text-title-lg font-bold">{filters[1]?.items.length ?? 0}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-label-sm text-light-on-surface-variant">
+                      {t('Results & Keys')}
+                    </dt>
+                    <dd className="text-title-lg font-bold">{filters[2]?.items.length ?? 0}</dd>
+                  </div>
                 </dl>
               )}
             </div>

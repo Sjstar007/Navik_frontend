@@ -25,10 +25,14 @@ export default async function OpportunitiesPage({
   searchParams,
   basePath,
   locale = 'en',
+  heroTitle,
+  heroSubtitle,
 }: {
   searchParams: Promise<RawSearchParams>;
   basePath: string;
   locale?: Locale;
+  heroTitle?: string;
+  heroSubtitle?: string;
 }) {
   const t = (text: string) => translate(locale, text);
   const raw = await searchParams;
@@ -120,13 +124,36 @@ export default async function OpportunitiesPage({
                 id="main-heading"
                 className="font-headline text-headline-lg-mobile md:text-display-lg"
               >
-                {t('Verified Opportunities')}
+                {heroTitle ?? t('Verified Opportunities')}
               </h1>
               <p className="mt-1 text-body-lg text-light-on-surface-variant">
-                {t(
-                  'Filter government jobs, exams, admit cards, results, and scholarships. Every listing links straight to its official notice.',
-                )}
+                {heroSubtitle ??
+                  t(
+                    'Filter government jobs, exams, admit cards, results, and scholarships. Every listing links straight to its official notice.',
+                  )}
               </p>
+              {basePath === '/' && locale === 'en' && (
+                <nav
+                  aria-label="Popular exam sections"
+                  className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-label-sm text-light-primary"
+                >
+                  <Link href="/jobs" className="hover:underline">
+                    Sarkari Naukri &amp; Govt Jobs 2026
+                  </Link>
+                  <Link href="/admit-cards" className="hover:underline">
+                    Admit Card
+                  </Link>
+                  <Link href="/answer-keys" className="hover:underline">
+                    Answer Key
+                  </Link>
+                  <Link href="/results" className="hover:underline">
+                    Sarkari Result &amp; Cut Off
+                  </Link>
+                  <Link href="/past-papers" className="hover:underline">
+                    Syllabus &amp; Previous Year Papers
+                  </Link>
+                </nav>
+              )}
             </div>
             {!inventory.apiError && (
               <p className="font-stitch-mono text-mono-sm">

@@ -6,10 +6,57 @@ import {
   fetchHindiOpportunityTranslations,
   fetchOpportunityBySlug,
 } from '@/lib/opportunities-service';
+import {
+  buildMetaDescription,
+  getPublicOpportunitySummary,
+  getPublicOpportunityTitle,
+} from '@/lib/seo';
 import type { Metadata } from 'next';
 
-export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'अवसर का विवरण' };
+export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const [{ item }, translations] = await Promise.all([
+    fetchOpportunityBySlug(slug),
+    fetchHindiOpportunityTranslations([slug]),
+  ]);
+  if (!item) return { title: 'अवसर नहीं मिला' };
+  const translation = translations.get(slug);
+  const title = translation?.title ?? getPublicOpportunityTitle(item);
+  const description =
+    translation?.summary ??
+    buildMetaDescription(getPublicOpportunitySummary(item), {
+      title,
+      authorityName: item.authorityName,
+      region: item.region,
+      vacancySummary: item.vacancySummary,
+      applicationCloseAt: item.applicationCloseAt,
+      lifecycleStatus: item.lifecycleStatus,
+    });
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/hi/opportunities/${slug}` },
+    openGraph: {
+      url: `/hi/opportunities/${slug}`,
+      title,
+      description,
+      images: ['/opengraph-image'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/opengraph-image'],
+    },
+  };
+}
 
 export default async function HindiOpportunityPage({
   params,

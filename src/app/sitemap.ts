@@ -48,10 +48,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/guides/${guide.slug}`,
       lastModified: guide.updatedAt,
     })),
-    ...authorities.map((authority) => ({
-      url: `${baseUrl}/authorities/${authority.slug}`,
-      lastModified: authority.updatedAt ?? undefined,
-    })),
+    ...authorities
+      .filter((authority) => (authority.publishedCount ?? 0) > 1)
+      .map((authority) => ({
+        url: `${baseUrl}/authorities/${authority.slug}`,
+        lastModified: authority.updatedAt ?? undefined,
+      })),
     ...opportunities.items
       .filter((item) => !opportunities.isSampleData && !item.isSamplePreview)
       .map((item) => ({

@@ -267,6 +267,14 @@ export default async function OpportunitiesPage({
                   <h2 lang={hindi?.has(item.slug) ? 'hi' : 'en'} className="text-title-lg">
                     {hindi?.get(item.slug)?.title ?? item.title}
                   </h2>
+                  {hindi?.get(item.slug)?.summary && (
+                    <p
+                      lang="hi"
+                      className="line-clamp-2 text-body-md text-light-on-surface-variant"
+                    >
+                      {hindi.get(item.slug)?.summary}
+                    </p>
+                  )}
                   <p className="text-body-md text-light-on-surface-variant">
                     <span lang="en">{item.authorityName}</span>
                     {item.applicationCloseAt

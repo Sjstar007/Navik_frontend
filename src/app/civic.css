@@ -161,3 +161,10 @@
   --color-primary-hover: var(--color-dark-ink);
   --color-primary-ink: var(--color-light-on-primary);
 }
+
+.civic-frame[lang='hi'] {
+  --font-body: 'Noto Sans Devanagari', 'Kohinoor Devanagari', Mangal, sans-serif;
+  --font-label: var(--font-body);
+  --font-headline: var(--font-body);
+  --font-stitch-mono: var(--font-body);
+}

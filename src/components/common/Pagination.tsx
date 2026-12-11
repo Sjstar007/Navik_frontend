@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { translate, type Locale } from '@/lib/localization';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getPaginationWindow } from '@/lib/pagination';
 
@@ -8,6 +9,7 @@ interface PaginationProps {
   page: number;
   totalPages: number;
   hash?: string;
+  locale?: Locale;
 }
 
 function buildPageHref(
@@ -30,7 +32,14 @@ function buildPageHref(
   return hash ? `${base}#${hash.replace(/^#/, '')}` : base;
 }
 
-export function Pagination({ basePath, searchParams, page, totalPages, hash }: PaginationProps) {
+export function Pagination({
+  basePath,
+  searchParams,
+  page,
+  totalPages,
+  hash,
+  locale = 'en',
+}: PaginationProps) {
   const safeTotalPages = Math.max(1, totalPages);
   if (safeTotalPages <= 1 && page <= 1) return null;
 
@@ -41,12 +50,18 @@ export function Pagination({ basePath, searchParams, page, totalPages, hash }: P
 
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={translate(locale, 'Pagination')}
       className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-4"
     >
       <div className="tabular-nums text-sm text-ink-secondary">
-        Page <span className="font-semibold text-ink">{page}</span> of{' '}
-        <span className="font-semibold text-ink">{safeTotalPages}</span>
+        {locale === 'hi' ? (
+          `पृष्ठ ${page} / ${safeTotalPages}`
+        ) : (
+          <>
+            Page <span className="font-semibold text-ink">{page}</span> of{' '}
+            <span className="font-semibold text-ink">{safeTotalPages}</span>
+          </>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">
@@ -56,7 +71,7 @@ export function Pagination({ basePath, searchParams, page, totalPages, hash }: P
             className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-control bg-card px-3 text-sm font-medium text-ink hover:bg-subtle"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Previous</span>
+            <span>{translate(locale, 'Previous')}</span>
           </Link>
         ) : (
           <span
@@ -64,7 +79,7 @@ export function Pagination({ basePath, searchParams, page, totalPages, hash }: P
             className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-hairline bg-subtle px-3 text-sm font-medium text-ink-muted"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Previous</span>
+            <span>{translate(locale, 'Previous')}</span>
           </span>
         )}
 
@@ -99,7 +114,7 @@ export function Pagination({ basePath, searchParams, page, totalPages, hash }: P
             href={buildPageHref(basePath, searchParams, page + 1, hash)}
             className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-control bg-card px-3 text-sm font-medium text-ink hover:bg-subtle"
           >
-            <span>Next</span>
+            <span>{locale === 'hi' ? translate(locale, 'Next Page') : 'Next'}</span>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         ) : (
@@ -107,7 +122,7 @@ export function Pagination({ basePath, searchParams, page, totalPages, hash }: P
             aria-disabled="true"
             className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-hairline bg-subtle px-3 text-sm font-medium text-ink-muted"
           >
-            <span>Next</span>
+            <span>{locale === 'hi' ? translate(locale, 'Next Page') : 'Next'}</span>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </span>
         )}

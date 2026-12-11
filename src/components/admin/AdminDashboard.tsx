@@ -11,6 +11,7 @@ import {
   FileSpreadsheet,
   Inbox,
   LayoutDashboard,
+  Languages,
   LogOut,
   Megaphone,
   Menu,
@@ -19,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { adminProxyFetch, type AdminAuthorityOption, type AdminOverviewStats } from './admin-types';
+import { AuthorityTranslationsTab } from './AuthorityTranslationsTab';
 import { AdminOverviewTab } from './AdminOverviewTab';
 import { CampaignsManagerTab } from './CampaignsManagerTab';
 import { ExamsManagerTab } from './ExamsManagerTab';
@@ -31,7 +33,15 @@ interface AdminDashboardProps {
 }
 
 type DashboardSection =
-  'overview' | 'exams' | 'queue' | 'import' | 'taxonomy' | 'campaigns' | 'reports' | 'health';
+  | 'overview'
+  | 'exams'
+  | 'queue'
+  | 'import'
+  | 'taxonomy'
+  | 'translations'
+  | 'campaigns'
+  | 'reports'
+  | 'health';
 
 interface NavGroup {
   label: string;
@@ -64,6 +74,10 @@ const SECTION_META: Record<DashboardSection, { title: string; subtitle: string }
   taxonomy: {
     title: 'Categories & Subcategories',
     subtitle: 'Browse exam families, individual exams, and audit coverage.',
+  },
+  translations: {
+    title: 'Hindi Authority Translations',
+    subtitle: 'Review Hindi names and descriptions alongside the English source.',
   },
   campaigns: {
     title: 'Ads & Sponsored Campaigns',
@@ -152,6 +166,11 @@ export function AdminDashboard({ userEmail }: AdminDashboardProps) {
           id: 'taxonomy',
           label: 'Taxonomy',
           icon: <Tags className="h-4 w-4" aria-hidden="true" />,
+        },
+        {
+          id: 'translations',
+          label: 'Hindi Translations',
+          icon: <Languages className="h-4 w-4" aria-hidden="true" />,
         },
         {
           id: 'import',
@@ -387,6 +406,8 @@ export function AdminDashboard({ userEmail }: AdminDashboardProps) {
             />
           ) : section === 'taxonomy' ? (
             <TaxonomyTab />
+          ) : section === 'translations' ? (
+            <AuthorityTranslationsTab authorities={authorities} />
           ) : section === 'import' ? (
             <ImportSpreadsheetTab onCommitted={() => void loadHeaderData()} />
           ) : section === 'campaigns' ? (

@@ -1,5 +1,6 @@
 'use client';
 
+import { translate, type Locale } from '@/lib/localization';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { formatPageRange, getPaginationWindow } from '@/lib/pagination';
 
@@ -9,6 +10,7 @@ interface ClientPaginationProps {
   totalItems: number;
   pageSize: number;
   itemLabel?: string;
+  locale?: Locale;
   loading?: boolean;
   pageSizeOptions?: number[];
   onPageChange: (nextPage: number) => void;
@@ -21,6 +23,7 @@ export function ClientPagination({
   totalItems,
   pageSize,
   itemLabel = 'items',
+  locale = 'en',
   loading = false,
   pageSizeOptions,
   onPageChange,
@@ -36,12 +39,18 @@ export function ClientPagination({
 
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={translate(locale, 'Pagination')}
       className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-3 text-xs text-ink-secondary"
     >
       <div className="flex flex-wrap items-center gap-3">
         <span className="tabular-nums">
-          {totalItems > 0 ? (
+          {locale === 'hi' ? (
+            totalItems ? (
+              `${totalItems} में से ${start}–${end} संस्थाएँ`
+            ) : (
+              '0 संस्थाएँ'
+            )
+          ) : totalItems > 0 ? (
             <>
               Showing{' '}
               <strong className="text-ink">
@@ -83,7 +92,7 @@ export function ClientPagination({
             className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-control bg-card px-2.5 font-medium text-ink hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-45"
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Prev</span>
+            <span>{locale === 'hi' ? translate(locale, 'Previous') : 'Prev'}</span>
           </button>
 
           <div className="hidden items-center gap-1 sm:flex">
@@ -123,7 +132,7 @@ export function ClientPagination({
             onClick={() => onPageChange(Math.min(safeTotalPages, page + 1))}
             className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-control bg-card px-2.5 font-medium text-ink hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-45"
           >
-            <span>Next</span>
+            <span>{locale === 'hi' ? translate(locale, 'Next Page') : 'Next'}</span>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>

@@ -1,3 +1,4 @@
+import { localizedPath, normalizePilotSearch, translate, type Locale } from '@/lib/localization';
 import Link from 'next/link';
 import { BadgeCheck, Search } from 'lucide-react';
 import { SamplePreviewBanner } from '@/components/common/SamplePreviewBanner';
@@ -9,6 +10,7 @@ import {
   fetchActiveCampaigns,
   fetchAllPublishedOpportunities,
   fetchRegions,
+  fetchHindiOpportunityTranslations,
 } from '@/lib/opportunities-service';
 import {
   matchesDirectorySelection,
@@ -22,10 +24,13 @@ import { CivicCampaignLink } from './CivicCampaignLink';
 export default async function OpportunitiesPage({
   searchParams,
   basePath,
+  locale = 'en',
 }: {
   searchParams: Promise<RawSearchParams>;
   basePath: string;
+  locale?: Locale;
 }) {
+  const t = (text: string) => translate(locale, text);
   const raw = await searchParams;
   function read(name: string) {
     const value = raw[name];
@@ -61,7 +66,7 @@ export default async function OpportunitiesPage({
   }
 
   const [inventory, regions, campaigns] = await Promise.all([
-    fetchAllPublishedOpportunities({ q, region, sort: 'updated' }),
+    fetchAllPublishedOpportunities({ q: q && normalizePilotSearch(q), region, sort: 'updated' }),
     fetchRegions(),
     fetchActiveCampaigns('SEARCH_SIDEBAR'),
   ]);
@@ -89,6 +94,10 @@ export default async function OpportunitiesPage({
     ? Math.max(1, Math.min(totalPages, Math.floor(requestedPage)))
     : 1;
   const items = matching.slice((page - 1) * pageSize, page * pageSize);
+  const hindi =
+    locale === 'hi'
+      ? await fetchHindiOpportunityTranslations(items.map((item) => item.slug))
+      : null;
   const inputClass =
     'w-full rounded-stitch-md border border-light-outline-variant bg-white px-4 py-2.5 text-body-md';
 
@@ -97,13 +106,13 @@ export default async function OpportunitiesPage({
       <section className="border-b border-light-outline-variant">
         <div className="mx-auto max-w-[1200px] space-y-4 px-gutter-md py-gutter-xl md:px-page-margin">
           <nav
-            aria-label="Breadcrumb"
+            aria-label={t('Breadcrumb')}
             className="font-stitch-mono text-mono-sm text-light-on-surface-variant"
           >
-            <Link href="/" className="hover:underline">
-              Home
+            <Link href={localizedPath('/', locale)} className="hover:underline">
+              {t('Home')}
             </Link>{' '}
-            / Opportunities
+            / {t('Opportunities')}
           </nav>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
@@ -111,16 +120,19 @@ export default async function OpportunitiesPage({
                 id="main-heading"
                 className="font-headline text-headline-lg-mobile md:text-display-lg"
               >
-                Verified Opportunities
+                {t('Verified Opportunities')}
               </h1>
               <p className="mt-1 text-body-lg text-light-on-surface-variant">
-                Filter government jobs, exams, admit cards, results, and scholarships. Every listing
-                links straight to its official notice.
+                {t(
+                  'Filter government jobs, exams, admit cards, results, and scholarships. Every listing links straight to its official notice.',
+                )}
               </p>
             </div>
             {!inventory.apiError && (
               <p className="font-stitch-mono text-mono-sm">
-                Showing {items.length} of {matching.length} opportunities
+                {locale === 'hi'
+                  ? `${matching.length} में से ${items.length} अवसर`
+                  : `Showing ${items.length} of ${matching.length} opportunities`}
               </p>
             )}
           </div>
@@ -142,26 +154,27 @@ export default async function OpportunitiesPage({
                 name="q"
                 type="search"
                 defaultValue={q}
-                aria-label="Filter opportunities by title, authority, or notice number"
-                placeholder="Search SSC CGL, IBPS PO, RRB, Rajasthan…"
+                aria-label={t('Filter opportunities by title, authority, or notice number')}
+                placeholder={t('Search SSC CGL, IBPS PO, RRB, Rajasthan…')}
                 className="min-w-0 flex-1 px-1 py-2 text-body-md"
               />
               <DirectoryFilterDialog
                 basePath={basePath}
                 selection={filters}
+                locale={locale}
                 facets={inventory.apiError ? null : facets}
               />
               <button type="submit" className="sr-only">
-                Search opportunities
+                {t('Search opportunities')}
               </button>
             </div>
             <select
               name="region"
-              aria-label="Region"
+              aria-label={t('Region')}
               defaultValue={region ?? ''}
               className={inputClass}
             >
-              <option value="">All India &amp; States</option>
+              <option value="">{t('All India & States')}</option>
               {regions.map(({ name }) => (
                 <option key={name} value={name}>
                   {name}
@@ -170,14 +183,14 @@ export default async function OpportunitiesPage({
             </select>
             <select
               name="status"
-              aria-label="Lifecycle status"
+              aria-label={t('Lifecycle status')}
               defaultValue={status ?? ''}
               className={inputClass}
             >
-              <option value="">All Lifecycle Stages</option>
+              <option value="">{t('All Lifecycle Stages')}</option>
               {statuses.map(([id, label]) => (
                 <option key={id} value={id}>
-                  {label}
+                  {t(label)}
                 </option>
               ))}
             </select>
@@ -187,36 +200,36 @@ export default async function OpportunitiesPage({
       <section className="border-b border-light-outline-variant">
         <div className="mx-auto max-w-[1200px] space-y-6 px-gutter-md py-gutter-xl md:px-page-margin">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <nav aria-label="Opportunity types" className="flex flex-wrap gap-2">
+            <nav aria-label={t('Opportunity types')} className="flex flex-wrap gap-2">
               {[{ id: undefined, label: 'All Types' }, ...types].map(({ id, label }) => (
                 <Link
-                  key={label}
+                  key={t(label)}
                   href={href({ type: id })}
                   aria-current={type === id ? 'true' : undefined}
                   className={`rounded-full border px-4 py-1.5 text-label-sm ${type === id ? 'border-dark-ink bg-dark-ink text-white' : 'border-light-outline-variant bg-white'}`}
                 >
-                  {label}
+                  {t(label)}
                 </Link>
               ))}
             </nav>
             {Object.values(filters).some(Boolean) && (
               <Link href={basePath} className="text-label-lg text-light-primary hover:underline">
-                Reset all filters
+                {t('Reset all filters')}
               </Link>
             )}
           </div>
           <nav
-            aria-label="Opportunity categories"
+            aria-label={t('Opportunity categories')}
             className="flex flex-wrap gap-x-6 gap-y-2 border-b border-light-outline-variant"
           >
             {[{ id: undefined, tab: 'All Categories' }, ...civicCatalog].map(({ id, tab }) => (
               <Link
-                key={tab}
+                key={t(tab)}
                 href={href({ category: id, sub: undefined })}
                 aria-current={category?.id === id ? 'true' : undefined}
                 className={`border-b-2 pb-3 text-label-lg ${category?.id === id ? 'border-orange' : 'border-transparent text-light-on-surface-variant'}`}
               >
-                {tab}
+                {t(tab)}
               </Link>
             ))}
           </nav>
@@ -224,45 +237,56 @@ export default async function OpportunitiesPage({
             <p className="text-label-lg">
               {subcategory[1]}{' '}
               <Link href={href({ sub: undefined })} className="ml-2 underline">
-                Clear sub-category
+                {t('Clear sub-category')}
               </Link>
             </p>
           )}
           {inventory.isSampleData && <SamplePreviewBanner />}
           {inventory.apiError ? (
-            <ErrorState retryHref={href({})} />
+            locale === 'hi' ? (
+              <p role="status" className="civic-card">
+                {t('Listings are temporarily unavailable. Try again shortly.')}
+              </p>
+            ) : (
+              <ErrorState retryHref={href({})} />
+            )
           ) : items.length ? (
             <div className="grid gap-4 md:grid-cols-2">
               {items.map((item) => (
                 <article key={item.id} className="civic-card flex flex-col justify-between gap-3">
                   <div className="flex flex-wrap justify-between gap-2 font-stitch-mono text-mono-sm uppercase text-light-on-surface-variant">
                     <span>
-                      {item.category.replaceAll('-', ' ')} · {item.region}
+                      {item.category.replaceAll('-', ' ')} · {t(item.region)}
                     </span>
                     <span
                       className={`rounded-full border px-2.5 py-1 font-label text-label-sm normal-case ${item.lifecycleStatus === 'APPLICATION_OPEN' ? 'border-light-secondary/35 bg-verified-tint text-light-secondary' : item.lifecycleStatus === 'RESULT_DECLARED' ? 'border-orange-border bg-orange-tint text-dark-ink' : item.lifecycleStatus === 'ADMIT_CARD_OUT' ? 'border-light-primary-container bg-light-primary-container text-light-primary' : 'border-light-outline-variant bg-light-surface-container text-dark-ink'}`}
                     >
-                      {getLifecycleStatusMeta(item.lifecycleStatus).label}
+                      {t(getLifecycleStatusMeta(item.lifecycleStatus).label)}
                     </span>
                   </div>
-                  <h2 className="text-title-lg">{item.title}</h2>
+                  <h2 lang={hindi?.has(item.slug) ? 'hi' : 'en'} className="text-title-lg">
+                    {hindi?.get(item.slug)?.title ?? item.title}
+                  </h2>
                   <p className="text-body-md text-light-on-surface-variant">
-                    {item.authorityName}
+                    <span lang="en">{item.authorityName}</span>
                     {item.applicationCloseAt
-                      ? ` · Application deadline ${formatIstDate(item.applicationCloseAt)}`
+                      ? ` · ${t('Application deadline')} ${formatIstDate(item.applicationCloseAt)}`
                       : ''}
                   </p>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-light-outline-variant pt-3">
                     {item.confidenceStatus === 'VERIFIED' && (
                       <span className="inline-flex items-center gap-1 text-label-sm text-light-secondary">
-                        <BadgeCheck size={16} className="text-orange" /> Verified source
+                        <BadgeCheck size={16} className="text-orange" /> {t('Verified source')}
                       </span>
                     )}
                     <Link
-                      href={`/opportunities/${item.slug}`}
+                      href={localizedPath(`/opportunities/${item.slug}`, locale)}
                       className="text-label-lg text-light-primary hover:underline"
                     >
-                      View fact sheet →
+                      {t('View fact sheet →')}
+                      {locale === 'hi' &&
+                        !hindi?.has(item.slug) &&
+                        ` · ${t('Available in English')}`}
                     </Link>
                   </div>
                 </article>
@@ -270,16 +294,18 @@ export default async function OpportunitiesPage({
             </div>
           ) : (
             <p className="rounded-stitch-md border border-light-outline-variant bg-light-surface-container p-8 text-center">
-              No opportunities match these filters.
+              {t('No opportunities match these filters.')}
             </p>
           )}
           {totalPages > 1 && (
             <nav
-              aria-label="Pagination"
+              aria-label={t('Pagination')}
               className="flex flex-wrap items-center justify-between gap-3 border-t border-light-outline-variant pt-5"
             >
               <p className="font-stitch-mono text-mono-sm text-light-on-surface-variant">
-                Page {page} of {totalPages} · {pageSize} listings per page
+                {locale === 'hi'
+                  ? `पृष्ठ ${page} / ${totalPages} · प्रति पृष्ठ ${pageSize} सूचियाँ`
+                  : `Page ${page} of ${totalPages} · ${pageSize} listings per page`}
               </p>
               <div className="flex gap-2 text-label-sm">
                 {page > 1 ? (
@@ -287,14 +313,14 @@ export default async function OpportunitiesPage({
                     href={href({ page: page > 2 ? String(page - 1) : undefined })}
                     className="rounded-stitch border border-light-outline-variant bg-white px-4 py-2"
                   >
-                    Previous
+                    {t('Previous')}
                   </Link>
                 ) : (
                   <span
                     aria-disabled="true"
                     className="rounded-stitch border border-light-outline-variant bg-light-surface-container px-4 py-2"
                   >
-                    Previous
+                    {t('Previous')}
                   </span>
                 )}
                 {page < totalPages ? (
@@ -302,14 +328,14 @@ export default async function OpportunitiesPage({
                     href={href({ page: String(page + 1) })}
                     className="rounded-stitch border border-light-outline-variant bg-white px-4 py-2"
                   >
-                    Next Page →
+                    {t('Next Page →')}
                   </Link>
                 ) : (
                   <span
                     aria-disabled="true"
                     className="rounded-stitch border border-light-outline-variant bg-light-surface-container px-4 py-2"
                   >
-                    Next Page
+                    {t('Next Page')}
                   </span>
                 )}
               </div>
@@ -318,35 +344,35 @@ export default async function OpportunitiesPage({
         </div>
       </section>
       <section
-        aria-label="Sponsored campaigns"
+        aria-label={t('Sponsored campaigns')}
         className="border-b border-light-outline-variant bg-light-surface-container"
       >
         <div className="mx-auto max-w-[1200px] px-gutter-md py-gutter-lg md:px-page-margin">
           <div className="mb-2 flex items-center justify-between gap-3">
             <span className="font-stitch-mono text-mono-sm uppercase text-light-on-surface-variant">
-              Sponsored · Campaign Slot
+              {t('Sponsored · Campaign Slot')}
             </span>
             <Link href="/contact" className="text-label-sm hover:underline">
-              Sponsorship policy
+              {t('Sponsorship policy')}
             </Link>
           </div>
           <article className="flex flex-wrap items-center justify-between gap-4 rounded-stitch-md border border-light-outline-variant bg-white p-5">
             <div>
               <span className="rounded-stitch border border-orange-border bg-orange-tint px-2 py-1 font-stitch-mono text-mono-sm">
-                AD SLOT 01 · DIRECTORY
+                {t('AD SLOT 01 · DIRECTORY')}
               </span>
               <h2 className="mt-2 text-title-md">
-                {campaigns[0]?.title ?? 'Reserve this campaign slot'}
+                {campaigns[0]?.title ?? t('Reserve this campaign slot')}
               </h2>
               <p className="text-body-md text-light-on-surface-variant">
-                {campaigns[0]?.description ?? 'Clearly labeled sponsorship placement.'}
+                {campaigns[0]?.description ?? t('Clearly labeled sponsorship placement.')}
               </p>
             </div>
             {campaigns[0] ? (
               <CivicCampaignLink campaign={campaigns[0]} />
             ) : (
               <Link href="/contact" className="civic-button-primary">
-                Enquire about sponsorship
+                {t('Enquire about sponsorship')}
               </Link>
             )}
           </article>

@@ -8,6 +8,25 @@ import { PreviousYearPapersSection } from '@/components/opportunities/PreviousYe
 import { sealAdminSession, unsealAdminSession } from '@/lib/admin-session';
 
 describe('Previous Years Papers & Admin Session Security', () => {
+  it('switches the template and importer by upload language', () => {
+    render(<ImportSpreadsheetTab onCommitted={() => {}} />);
+    const selector = screen.getByRole('combobox', { name: 'Upload language' });
+    expect(screen.getByRole('link', { name: 'Download CSV Template' })).toHaveAttribute(
+      'href',
+      '/api/admin/proxy/import/template.csv',
+    );
+
+    fireEvent.change(selector, { target: { value: 'hi' } });
+    expect(screen.getByRole('link', { name: 'Download Hindi CSV template' })).toHaveAttribute(
+      'href',
+      '/api/admin/proxy/opportunity-translations/import/template.csv',
+    );
+    expect(screen.queryByRole('checkbox', { name: /Auto-publish/ })).not.toBeInTheDocument();
+
+    fireEvent.change(selector, { target: { value: 'en' } });
+    expect(screen.getByRole('button', { name: /Run Dry-Run Preview/ })).toBeInTheDocument();
+  });
+
   it('requires a fresh import preview after editing input or changing auto-publish', async () => {
     const preview = { data: { summary: { total: 1, create: 1, update: 0, error: 0 }, rows: [] } };
     const fetchMock = vi.fn().mockImplementation(async () => Response.json(preview));

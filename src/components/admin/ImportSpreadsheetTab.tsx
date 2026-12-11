@@ -1,5 +1,6 @@
 'use client';
 
+import { HindiTranslationImport } from './HindiTranslationImport';
 import { useState } from 'react';
 import { Download, FileSpreadsheet, Upload } from 'lucide-react';
 import { adminProxyFetch } from './admin-types';
@@ -29,6 +30,49 @@ interface PreviewResponse {
 }
 
 export function ImportSpreadsheetTab({ onCommitted }: { onCommitted: () => void }) {
+  const [language, setLanguage] = useState<'en' | 'hi'>('en');
+  const [target, setTarget] = useState<'opportunity' | 'authority'>('opportunity');
+
+  return (
+    <div className="space-y-6">
+      <label className="block max-w-xs space-y-2 text-sm font-semibold text-ink">
+        <span className="block">Upload language</span>
+        <select
+          value={language}
+          onChange={(event) => setLanguage(event.target.value === 'hi' ? 'hi' : 'en')}
+          className="w-full rounded-lg border border-control bg-card px-3 py-2"
+        >
+          <option value="en">English</option>
+          <option value="hi" lang="hi">
+            हिंदी (Hindi)
+          </option>
+        </select>
+      </label>
+      {language === 'hi' ? (
+        <>
+          <label className="block max-w-xs space-y-2 text-sm font-semibold text-ink">
+            <span className="block">Hindi CSV type</span>
+            <select
+              value={target}
+              onChange={(event) =>
+                setTarget(event.target.value === 'authority' ? 'authority' : 'opportunity')
+              }
+              className="w-full rounded-lg border border-control bg-card px-3 py-2"
+            >
+              <option value="opportunity">Exam and opportunity listings</option>
+              <option value="authority">Authority translations</option>
+            </select>
+          </label>
+          <HindiTranslationImport key={target} kind={target} />
+        </>
+      ) : (
+        <EnglishSpreadsheetImport onCommitted={onCommitted} />
+      )}
+    </div>
+  );
+}
+
+function EnglishSpreadsheetImport({ onCommitted }: { onCommitted: () => void }) {
   const [fileName, setFileName] = useState('');
   const [format, setFormat] = useState<'csv' | 'xlsx'>('csv');
   const [content, setContent] = useState('');

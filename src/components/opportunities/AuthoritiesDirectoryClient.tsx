@@ -1,5 +1,6 @@
 'use client';
 
+import { localizedPath, normalizePilotSearch, translate, type Locale } from '@/lib/localization';
 import { useState } from 'react';
 import Link from 'next/link';
 import { BadgeCheck, Search } from 'lucide-react';
@@ -9,11 +10,16 @@ import type { AuthorityDto } from '@/types/opportunity';
 
 interface AuthoritiesDirectoryClientProps {
   authorities: AuthorityDto[];
+  locale?: Locale;
 }
 
 const AUTHORITIES_PAGE_SIZE = 9;
 
-export function AuthoritiesDirectoryClient({ authorities }: AuthoritiesDirectoryClientProps) {
+export function AuthoritiesDirectoryClient({
+  authorities,
+  locale = 'en',
+}: AuthoritiesDirectoryClientProps) {
+  const t = (text: string) => translate(locale, text);
   const [query, setQuery] = useState('');
   const [level, setLevel] = useState('all');
   const [page, setPage] = useState(1);
@@ -24,10 +30,11 @@ export function AuthoritiesDirectoryClient({ authorities }: AuthoritiesDirectory
     ['state', 'State PSC & Boards'],
     ['banking', 'Banking & Regulatory'],
     ['education', 'Testing & Education'],
-  ];
+  ] as const;
   const filtered = authorities.filter((authority) => {
     const facts = `${authority.name} ${authority.shortName} ${authority.region} ${authority.officialDomain}`;
-    if (!facts.toLowerCase().includes(query.trim().toLowerCase())) return false;
+    if (!facts.toLowerCase().includes(normalizePilotSearch(query.trim()).toLowerCase()))
+      return false;
     if (level === 'central')
       return (
         authority.region === 'All India' &&
@@ -51,11 +58,11 @@ export function AuthoritiesDirectoryClient({ authorities }: AuthoritiesDirectory
     <>
       <section className="border-b border-light-outline-variant">
         <div className="mx-auto max-w-[1200px] space-y-4 px-gutter-md py-gutter-xl md:px-page-margin">
-          <nav aria-label="Breadcrumb" className="font-stitch-mono text-mono-sm">
-            <Link href="/" className="hover:underline">
-              Home
+          <nav aria-label={t('Breadcrumb')} className="font-stitch-mono text-mono-sm">
+            <Link href={localizedPath('/', locale)} className="hover:underline">
+              {t('Home')}
             </Link>{' '}
-            / Authorities
+            / {t('Authorities')}
           </nav>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -63,15 +70,18 @@ export function AuthoritiesDirectoryClient({ authorities }: AuthoritiesDirectory
                 id="main-heading"
                 className="font-headline text-headline-lg-mobile md:text-display-lg"
               >
-                Official Authorities Directory
+                {t('Official Authorities Directory')}
               </h1>
               <p className="mt-1 text-body-lg text-light-on-surface-variant">
-                Browse {authorities.length} central commissions, state PSCs, recruitment boards, and
-                ministries tracked on AvsarPath.
+                {locale === 'hi'
+                  ? `AvsarPath पर सूचीबद्ध ${authorities.length} आयोग, भर्ती बोर्ड और मंत्रालय देखें।`
+                  : `Browse ${authorities.length} central commissions, state PSCs, recruitment boards, and ministries tracked on AvsarPath.`}
               </p>
             </div>
             <p role="status" className="font-stitch-mono text-mono-sm">
-              Showing {visible.length} of {filtered.length} authorities
+              {locale === 'hi'
+                ? `${filtered.length} में से ${visible.length} संस्थाएँ`
+                : `Showing ${visible.length} of ${filtered.length} authorities`}
             </p>
           </div>
           <div
@@ -81,8 +91,8 @@ export function AuthoritiesDirectoryClient({ authorities }: AuthoritiesDirectory
             <Search className="ml-2 size-5 shrink-0" aria-hidden="true" />
             <input
               type="search"
-              aria-label="Search authorities by name, acronym, or state"
-              placeholder="Search by name, acronym, or state…"
+              aria-label={t('Search authorities by name, acronym, or state')}
+              placeholder={t('Search by name, acronym, or state…')}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -98,7 +108,7 @@ export function AuthoritiesDirectoryClient({ authorities }: AuthoritiesDirectory
           <div
             className="flex flex-wrap gap-2"
             role="group"
-            aria-label="Filter authorities by level"
+            aria-label={t('Filter authorities by level')}
           >
             {groups.map(([id, label]) => (
               <button
@@ -106,39 +116,45 @@ export function AuthoritiesDirectoryClient({ authorities }: AuthoritiesDirectory
                 type="button"
                 aria-pressed={level === id}
                 onClick={() => {
-                  setLevel(id!);
+                  setLevel(id);
                   setPage(1);
                 }}
                 className="rounded-full border border-light-outline-variant bg-white px-4 py-1.5 text-label-sm aria-pressed:border-dark-ink aria-pressed:bg-dark-ink aria-pressed:text-white"
               >
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
           {!visible.length && (
             <p className="rounded-stitch-md border border-light-outline-variant bg-light-surface-container p-8 text-center">
-              No matching authorities found.
+              {t('No matching authorities found.')}
             </p>
           )}
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((auth) => (
               <li key={auth.slug}>
                 <Link
-                  href={`/authorities/${auth.slug}`}
+                  href={localizedPath(`/authorities/${auth.slug}`, locale)}
                   className="flex h-full flex-col justify-between gap-3 rounded-stitch-md border border-light-outline-variant bg-white p-5 hover:border-orange"
                 >
                   <p className="font-stitch-mono text-mono-sm uppercase text-light-on-surface-variant">
-                    {auth.region}
+                    {t(auth.region)}
                   </p>
-                  <h2 className="text-title-md">{formatAuthorityDisplayName(auth)}</h2>
-                  <p className="text-body-md text-light-on-surface-variant">{auth.description}</p>
+                  <h2 lang="en" className="text-title-md">
+                    {formatAuthorityDisplayName(auth)}
+                  </h2>
+                  <p lang="en" className="text-body-md text-light-on-surface-variant">
+                    {auth.description}
+                  </p>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-light-outline-variant pt-2 text-label-sm">
                     <span className="inline-flex items-center gap-1 text-light-secondary">
                       <BadgeCheck size={16} className="text-orange" aria-hidden="true" />
                       {auth.officialDomain}
                     </span>
                     {typeof auth.publishedCount === 'number' && (
-                      <span>{auth.publishedCount} opportunities</span>
+                      <span>
+                        {auth.publishedCount} {locale === 'hi' ? 'अवसर' : 'opportunities'}
+                      </span>
                     )}
                   </div>
                 </Link>
@@ -151,6 +167,7 @@ export function AuthoritiesDirectoryClient({ authorities }: AuthoritiesDirectory
             totalItems={filtered.length}
             pageSize={AUTHORITIES_PAGE_SIZE}
             itemLabel="authorities"
+            locale={locale}
             onPageChange={setPage}
           />
         </div>

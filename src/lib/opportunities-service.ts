@@ -380,3 +380,37 @@ export async function submitCorrectionReport(
     message: 'Thank you. Your correction report has been recorded for editorial review.',
   };
 }
+
+export const fetchHindiAuthorityTranslation = cache(async (slug: string) => {
+  try {
+    const result = await apiFetch<{ data: { name: string; description: string } }>(
+      `/authorities/${encodeURIComponent(slug)}/translations/hi`,
+      { cache: 'no-store' },
+    );
+    return result.data;
+  } catch {
+    return null;
+  }
+});
+
+export interface HindiOpportunityTranslation {
+  slug: string;
+  title: string;
+  summary: string;
+  eligibility: string;
+  qualification: string;
+}
+
+export async function fetchHindiOpportunityTranslations(slugs: string[]) {
+  if (!slugs.length) return new Map<string, HindiOpportunityTranslation>();
+  try {
+    const query = new URLSearchParams({ slugs: slugs.join(',') });
+    const result = await apiFetch<{ data: HindiOpportunityTranslation[] }>(
+      `/opportunity-translations/hi?${query}`,
+      { cache: 'no-store' },
+    );
+    return new Map(result.data.map((row) => [row.slug, row]));
+  } catch {
+    return new Map<string, HindiOpportunityTranslation>();
+  }
+}

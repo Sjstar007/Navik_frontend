@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { translate, type Locale } from '@/lib/localization';
 import { Menu, X } from 'lucide-react';
 
 export interface NavLinkItem {
@@ -13,9 +14,10 @@ export interface NavLinkItem {
 interface MobileNavProps {
   links: NavLinkItem[];
   appName: string;
+  locale?: Locale;
 }
 
-export function MobileNav({ links, appName }: MobileNavProps) {
+export function MobileNav({ links, appName, locale = 'en' }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openBtnRef = useRef<HTMLButtonElement>(null);
@@ -54,13 +56,13 @@ export function MobileNav({ links, appName }: MobileNavProps) {
         className="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg border border-control bg-card px-3 text-sm font-medium text-ink hover:bg-subtle"
       >
         <Menu className="h-4 w-4" aria-hidden="true" />
-        <span>Menu</span>
+        <span>{translate(locale, 'Menu')}</span>
       </button>
 
       <dialog
         ref={dialogRef}
         id="mobile-nav-dialog"
-        aria-label={`${appName} navigation menu`}
+        aria-label={locale === 'hi' ? `${appName} नेविगेशन मेनू` : `${appName} navigation menu`}
         onCancel={(event) => {
           event.preventDefault();
           handleClose();
@@ -87,14 +89,17 @@ export function MobileNav({ links, appName }: MobileNavProps) {
             <button
               type="button"
               onClick={handleClose}
-              aria-label="Close navigation menu"
+              aria-label={translate(locale, 'Close navigation menu')}
               className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-hairline text-ink-secondary hover:bg-subtle"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto px-3 py-4">
+          <nav
+            aria-label={translate(locale, 'Mobile navigation')}
+            className="flex-1 overflow-y-auto px-3 py-4"
+          >
             <ul className="space-y-1">
               {links.map((link) => {
                 const isCurrent =

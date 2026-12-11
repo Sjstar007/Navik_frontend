@@ -1,6 +1,8 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
+import { localeForPath, localizedPath, translate } from '@/lib/localization';
+import { LanguageSwitch } from './LanguageSwitch';
 import { usePathname } from 'next/navigation';
 import { CivicHeader, CivicFooter } from './CivicFrame';
 
@@ -12,23 +14,36 @@ export function SiteFrame({ children }: Readonly<{ children: ReactNode }>) {
     return <main className="min-h-screen w-full flex-1">{children}</main>;
   }
 
+  const locale = localeForPath(pathname);
+  const publicPath = localizedPath(pathname, 'en');
   const fullWidth =
-    pathname === '/' ||
-    pathname === '/opportunities' ||
+    publicPath === '/' ||
+    publicPath === '/opportunities' ||
     pathname === '/discover' ||
     pathname === '/past-papers' ||
-    pathname.startsWith('/opportunities/') ||
-    pathname === '/authorities' ||
-    pathname.startsWith('/authorities/') ||
+    publicPath.startsWith('/opportunities/') ||
+    publicPath === '/authorities' ||
+    publicPath.startsWith('/authorities/') ||
     pathname.startsWith('/exams/') ||
     pathname === '/how-we-verify';
 
   return (
-    <div className="civic-frame flex min-h-screen flex-1 flex-col bg-cream font-body text-light-on-surface">
+    <div
+      lang={locale}
+      className="civic-frame flex min-h-screen flex-1 flex-col bg-cream font-body text-light-on-surface"
+    >
       <a href="#main-heading" className="skip-link visually-hidden">
-        Skip to main content
+        {translate(locale, 'Skip to main content')}
       </a>
-      <CivicHeader opportunitiesActive={pathname === '/' || pathname === '/opportunities'} />
+      <CivicHeader
+        locale={locale}
+        opportunitiesActive={publicPath === '/' || publicPath === '/opportunities'}
+        languageSwitch={
+          <Suspense fallback={null}>
+            <LanguageSwitch pathname={pathname} locale={locale} />
+          </Suspense>
+        }
+      />
       <main
         id="top"
         className={
@@ -39,7 +54,7 @@ export function SiteFrame({ children }: Readonly<{ children: ReactNode }>) {
       >
         {children}
       </main>
-      <CivicFooter />
+      <CivicFooter locale={locale} />
     </div>
   );
 }

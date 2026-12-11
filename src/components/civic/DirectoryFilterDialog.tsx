@@ -1,5 +1,6 @@
 'use client';
 
+import { translate, type Locale } from '@/lib/localization';
 import { BadgeCheck, SlidersHorizontal, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
@@ -14,6 +15,7 @@ import {
 
 interface Props {
   basePath: string;
+  locale?: Locale;
   selection: DirectorySelection & { q?: string; region?: string };
   facets: DirectoryFacet[] | null;
 }
@@ -21,7 +23,8 @@ interface Props {
 const selectStyle =
   'mt-2 w-full rounded-stitch-md border border-light-outline-variant bg-white px-4 py-3 text-body-lg';
 
-export function DirectoryFilterDialog({ basePath, selection, facets }: Props) {
+export function DirectoryFilterDialog({ basePath, selection, facets, locale = 'en' }: Props) {
+  const t = (text: string) => translate(locale, text);
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState(selection);
@@ -78,7 +81,7 @@ export function DirectoryFilterDialog({ basePath, selection, facets }: Props) {
         }}
         className="civic-button-primary"
       >
-        Filter
+        {t('Filter')}
       </button>
       <dialog
         ref={dialog}
@@ -91,7 +94,7 @@ export function DirectoryFilterDialog({ basePath, selection, facets }: Props) {
             className="flex items-center gap-3 text-lg font-bold sm:text-[22px]"
           >
             <SlidersHorizontal size={20} aria-hidden="true" />
-            Filter Opportunities
+            {t('Filter Opportunities')}
           </h2>
           <div className="flex items-center gap-3">
             {count !== null && (
@@ -99,7 +102,7 @@ export function DirectoryFilterDialog({ basePath, selection, facets }: Props) {
                 aria-live="polite"
                 className="font-stitch-mono text-label-sm text-light-secondary"
               >
-                {count} matching
+                {locale === 'hi' ? `${count} परिणाम` : `${count} matching`}
               </span>
             )}
             <button
@@ -107,12 +110,12 @@ export function DirectoryFilterDialog({ basePath, selection, facets }: Props) {
               onClick={reset}
               className="text-label-lg text-light-primary hover:underline"
             >
-              Clear all
+              {t('Clear all')}
             </button>
             <button
               type="button"
               onClick={() => dialog.current?.close()}
-              aria-label="Close filters"
+              aria-label={t('Close filters')}
               className="grid size-8 place-items-center rounded-full hover:bg-light-surface-container"
             >
               <X size={17} />
@@ -121,21 +124,23 @@ export function DirectoryFilterDialog({ basePath, selection, facets }: Props) {
         </header>
         {chips.some(({ value }) => value) && (
           <div
-            aria-label="Active filters"
+            aria-label={t('Active filters')}
             className="flex flex-wrap items-center gap-2 border-b border-light-outline-variant bg-light-surface-container px-5 py-4 sm:px-6"
           >
-            <span className="font-stitch-mono text-mono-sm">ACTIVE:</span>
+            <span className="font-stitch-mono text-mono-sm">{t('ACTIVE:')}</span>
             {chips.map(
               ({ key, value }) =>
                 value && (
                   <button
                     type="button"
                     key={key}
-                    aria-label={`Remove ${value} filter`}
+                    aria-label={
+                      locale === 'hi' ? `${t(value)} फ़िल्टर हटाएँ` : `Remove ${value} filter`
+                    }
                     onClick={() => setFilter(key)}
                     className="inline-flex items-center gap-2 rounded-full border border-orange-border bg-orange-tint px-3 py-1 text-label-lg"
                   >
-                    {value}
+                    {t(value)}
                     <X size={14} aria-hidden="true" />
                   </button>
                 ),
@@ -144,39 +149,39 @@ export function DirectoryFilterDialog({ basePath, selection, facets }: Props) {
         )}
         <div className="space-y-5 px-5 py-5 sm:px-6">
           <label className="block text-label-lg">
-            Category
+            {t('Category')}
             <select
               value={draft.category ?? ''}
               onChange={(event) => setFilter('category', event.target.value || undefined)}
               className={selectStyle}
             >
-              <option value="">All Categories</option>
+              <option value="">{t('All Categories')}</option>
               {civicCatalog.map(({ id, tab }) => (
                 <option key={id} value={id}>
-                  {tab}
+                  {t(tab)}
                 </option>
               ))}
             </select>
           </label>
           <label className="block text-label-lg">
-            Sub-Category
+            {t('Sub-Category')}
             <select
               value={draft.sub ?? ''}
               onChange={(event) => setFilter('sub', event.target.value || undefined)}
               className={selectStyle}
             >
-              <option value="">All Sub-Categories</option>
+              <option value="">{t('All Sub-Categories')}</option>
               {(category ? [category] : civicCatalog).flatMap(({ sub }) =>
                 sub.map(([id, label]) => (
                   <option key={id} value={id}>
-                    {label}
+                    {t(label)}
                   </option>
                 )),
               )}
             </select>
           </label>
           <fieldset>
-            <legend className="mb-2 text-label-lg">Opportunity Type</legend>
+            <legend className="mb-2 text-label-lg">{t('Opportunity Type')}</legend>
             <div className="flex flex-wrap gap-2">
               {[{ id: undefined, label: 'All Types' }, ...types].map(({ id, label }) => (
                 <button
@@ -186,29 +191,29 @@ export function DirectoryFilterDialog({ basePath, selection, facets }: Props) {
                   onClick={() => setFilter('type', id)}
                   className="rounded-full border border-light-outline-variant px-3 py-1.5 text-label-lg aria-pressed:border-dark-ink aria-pressed:bg-dark-ink aria-pressed:text-white"
                 >
-                  {label}
+                  {t(label)}
                 </button>
               ))}
             </div>
           </fieldset>
           <label className="block text-label-lg">
-            Lifecycle Status
+            {t('Lifecycle Status')}
             <select
               value={draft.status ?? ''}
               onChange={(event) => setFilter('status', event.target.value || undefined)}
               className={selectStyle}
             >
-              <option value="">All Lifecycle Stages</option>
+              <option value="">{t('All Lifecycle Stages')}</option>
               {statuses.map(([id, label]) => (
                 <option key={id} value={id}>
-                  {label}
+                  {t(label)}
                 </option>
               ))}
             </select>
           </label>
           <label className="flex cursor-pointer items-center gap-2 rounded-stitch-md border border-light-outline-variant bg-light-surface-container px-4 py-2.5 text-label-lg">
             <BadgeCheck size={18} className="text-orange" aria-hidden="true" />
-            Verified sources only
+            {t('Verified sources only')}
             <input
               type="checkbox"
               className="ml-auto size-4 accent-light-primary"
@@ -219,10 +224,12 @@ export function DirectoryFilterDialog({ basePath, selection, facets }: Props) {
         </div>
         <footer className="flex justify-between gap-3 border-t border-light-outline-variant px-5 py-4 sm:px-6">
           <button type="button" onClick={reset} className="civic-button-secondary px-5 py-3">
-            Reset
+            {t('Reset')}
           </button>
           <button type="button" onClick={apply} className="civic-button-primary px-5 py-3">
-            Show {count === null ? '' : `${count} `}Opportunities
+            {locale === 'hi'
+              ? `${count === null ? '' : `${count} `}अवसर दिखाएँ`
+              : `Show ${count === null ? '' : `${count} `}Opportunities`}
           </button>
         </footer>
       </dialog>

@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
+import { localizedPath, translate, type Locale } from '@/lib/localization';
 import Link from 'next/link';
 import { MobileNav, type NavLinkItem } from './MobileNav';
 
@@ -9,11 +11,23 @@ const mobileLinks: NavLinkItem[] = [
   { href: '/past-papers', label: 'Past Papers' },
 ];
 
-export function CivicHeader({ opportunitiesActive }: { opportunitiesActive: boolean }) {
+export function CivicHeader({
+  opportunitiesActive,
+  locale = 'en',
+  languageSwitch,
+}: {
+  opportunitiesActive: boolean;
+  locale?: Locale;
+  languageSwitch?: ReactNode;
+}) {
+  const t = (text: string) => translate(locale, text);
   return (
     <header className="sticky top-0 z-30 bg-cream border-b border-light-outline-variant">
       <div className="civic-container h-16 flex items-center justify-between gap-gutter-sm lg:gap-gutter-md">
-        <Link href="/" className="inline-flex items-center gap-gutter-sm shrink-0">
+        <Link
+          href={localizedPath('/', locale)}
+          className="inline-flex items-center gap-gutter-sm shrink-0"
+        >
           <Image
             src="/assets/avsarpath.png"
             alt="AvsarPath"
@@ -24,39 +38,39 @@ export function CivicHeader({ opportunitiesActive }: { opportunitiesActive: bool
         </Link>
 
         <nav
-          aria-label="Primary navigation"
+          aria-label={t('Primary navigation')}
           className="hidden lg:flex items-center gap-gutter-lg whitespace-nowrap"
         >
           <Link
-            href="/"
+            href={localizedPath('/', locale)}
             aria-current={opportunitiesActive ? 'page' : undefined}
             className="font-label text-label-lg text-light-on-surface hover:text-light-primary aria-[current=page]:underline aria-[current=page]:decoration-orange aria-[current=page]:underline-offset-8"
           >
-            Opportunities
+            {t('Opportunities')}
           </Link>
           <Link
-            href="/authorities"
+            href={localizedPath('/authorities', locale)}
             className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
           >
-            Authorities
+            {t('Authorities')}
           </Link>
           <Link
             href="/exams"
             className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
           >
-            Exam Hubs
+            {t('Exam Hubs')}
           </Link>
           <Link
             href="/past-papers"
             className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
           >
-            Past Papers
+            {t('Past Papers')}
           </Link>
           <Link
             href="/how-we-verify"
             className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
           >
-            How We Verify
+            {t('How We Verify')}
           </Link>
         </nav>
 
@@ -65,15 +79,24 @@ export function CivicHeader({ opportunitiesActive }: { opportunitiesActive: bool
             <span className="material-symbols-outlined text-[14px] text-orange" aria-hidden="true">
               verified
             </span>
-            Official sources only
+            {t('Official sources only')}
           </span>
-          <MobileNav links={mobileLinks} appName="AvsarPath" />
+          {languageSwitch}
+          <MobileNav
+            locale={locale}
+            links={mobileLinks.map(({ href, label }) => ({
+              href: localizedPath(href, locale),
+              label: t(label),
+            }))}
+            appName="AvsarPath"
+          />
         </div>
       </div>
     </header>
   );
 }
-export function CivicFooter() {
+export function CivicFooter({ locale = 'en' }: { locale?: Locale } = {}) {
+  const t = (text: string) => translate(locale, text);
   return (
     <footer className="bg-cream">
       <div className="civic-container py-section">
@@ -89,8 +112,9 @@ export function CivicFooter() {
               />
             </div>
             <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              India&apos;s independent discovery and verification layer for government
-              opportunities.
+              {t(
+                "India's independent discovery and verification layer for government opportunities.",
+              )}
             </p>
             <p className="font-stitch-mono text-mono-sm text-light-on-surface-variant">
               avsarpath.com · @avsarpath_updates
@@ -98,31 +122,39 @@ export function CivicFooter() {
           </div>
 
           <div className="flex flex-col gap-gutter-sm">
-            <h3 className="font-label text-label-sm text-light-on-surface uppercase">Explore</h3>
+            <h3 className="font-label text-label-sm text-light-on-surface uppercase">
+              {t('Explore')}
+            </h3>
             <ul className="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
               <li>
-                <Link href="/opportunities" className="hover:text-light-on-surface">
-                  All Opportunities
+                <Link
+                  href={localizedPath('/opportunities', locale)}
+                  className="hover:text-light-on-surface"
+                >
+                  {t('All Opportunities')}
                 </Link>
               </li>
               <li>
-                <Link href="/authorities" className="hover:text-light-on-surface">
-                  Authorities
+                <Link
+                  href={localizedPath('/authorities', locale)}
+                  className="hover:text-light-on-surface"
+                >
+                  {t('Authorities')}
                 </Link>
               </li>
               <li>
                 <Link href="/exams" className="hover:text-light-on-surface">
-                  Exam Hubs
+                  {t('Exam Hubs')}
                 </Link>
               </li>
               <li>
                 <Link href="/past-papers" className="hover:text-light-on-surface">
-                  Previous-Year Papers
+                  {t('Previous-Year Papers')}
                 </Link>
               </li>
               <li>
                 <Link href="/guides" className="hover:text-light-on-surface">
-                  How-To Guides
+                  {t('How-To Guides')}
                 </Link>
               </li>
             </ul>
@@ -130,29 +162,31 @@ export function CivicFooter() {
 
           <div className="flex flex-col gap-gutter-sm">
             <h3 className="font-label text-label-sm text-light-on-surface uppercase">
-              Trust &amp; Policies
+              {t('Trust & Policies')}
             </h3>
             <ul className="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
               <li>
                 <Link href="/how-we-verify" className="hover:text-light-on-surface">
-                  How We Verify
+                  {t('How We Verify')}
                 </Link>
               </li>
               <li>
                 <Link href="/correction-policy" className="hover:text-light-on-surface">
-                  Correction Policy
+                  {t('Correction Policy')}
                 </Link>
               </li>
               <li>
                 <Link href="/disclaimer" className="hover:text-light-on-surface">
-                  Disclaimer
+                  {t('Disclaimer')}
                 </Link>
               </li>
               <li>
-                <Link href="/about">About</Link> · <Link href="/contact">Contact</Link>
+                <Link href="/about">{t('About')}</Link> ·{' '}
+                <Link href="/contact">{t('Contact')}</Link>
               </li>
               <li>
-                <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
+                <Link href="/privacy">{t('Privacy')}</Link> ·{' '}
+                <Link href="/terms">{t('Terms')}</Link>
               </li>
             </ul>
           </div>
@@ -164,14 +198,14 @@ export function CivicFooter() {
         >
           <p className="font-body text-body-md text-light-on-surface-variant max-w-3xl">
             <strong className="font-label text-light-on-surface">
-              Independent Platform Notice:
+              {t('Independent Platform Notice:')}
             </strong>{' '}
-            AvsarPath is NOT a government website. It does not conduct exams, does not accept
-            applications, and does not look up results by roll number or date of birth. Always
-            verify and apply on the official government portal linked on each page.
+            {t(
+              'AvsarPath is NOT a government website. It does not conduct exams, does not accept applications, and does not look up results by roll number or date of birth. Always verify and apply on the official government portal linked on each page.',
+            )}
           </p>
           <span className="font-stitch-mono text-mono-sm text-light-on-surface-variant shrink-0">
-            Phase 1 · Public Directory
+            {t('Phase 1 · Public Directory')}
           </span>
         </div>
       </div>

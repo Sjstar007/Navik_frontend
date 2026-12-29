@@ -28,7 +28,9 @@ export async function generateMetadata({
     title: translation?.name ?? authority.name,
     description: translation?.description ?? authority.description,
     alternates: { canonical: `/hi/authorities/${authority.slug}` },
-    robots: hasFilter || isThinAuthority ? { index: false, follow: true } : undefined,
+    // !translation: English fallback would duplicate the English authority page.
+    robots:
+      hasFilter || isThinAuthority || !translation ? { index: false, follow: true } : undefined,
   };
 }
 

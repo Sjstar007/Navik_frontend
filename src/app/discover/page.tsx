@@ -18,14 +18,14 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: {
-    absolute: `Sarkari Jobs 2026 | Govt Jobs, Exams, Results - ${publicEnv.NEXT_PUBLIC_APP_NAME}`,
+    absolute: `Discover Sarkari Jobs & Govt Exams 2026 - ${publicEnv.NEXT_PUBLIC_APP_NAME}`,
   },
-  description: `Sarkari jobs, government exams, admit cards, answer keys, and official results on ${publicEnv.NEXT_PUBLIC_APP_NAME}.com — verified notices and direct official links across India.`,
+  description: `Discover verified sarkari jobs, government exams, scholarships, admissions and results on ${publicEnv.NEXT_PUBLIC_APP_NAME}.com — browse by category, state and authority with direct official links.`,
   alternates: { canonical: '/discover' },
   openGraph: {
     url: '/discover',
-    title: `Sarkari Jobs 2026 | Govt Jobs, Exams, Results - ${publicEnv.NEXT_PUBLIC_APP_NAME}`,
-    description: `Sarkari jobs, government exams, admit cards, answer keys, and official results on ${publicEnv.NEXT_PUBLIC_APP_NAME}.com — verified notices and direct official links across India.`,
+    title: `Discover Sarkari Jobs & Govt Exams 2026 - ${publicEnv.NEXT_PUBLIC_APP_NAME}`,
+    description: `Discover verified sarkari jobs, government exams, scholarships, admissions and results on ${publicEnv.NEXT_PUBLIC_APP_NAME}.com — browse by category, state and authority with direct official links.`,
   },
 };
 

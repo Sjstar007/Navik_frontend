@@ -7,10 +7,16 @@ import {
   PREPARATION_GUIDES,
 } from '@/lib/catalog-config';
 import { getApiBaseUrl } from '@/lib/env';
-import { fetchAllPublishedOpportunities, fetchAuthorities } from '@/lib/opportunities-service';
+import {
+  fetchAllPublishedOpportunities,
+  fetchAuthorities,
+  fetchHindiOpportunityTranslations,
+} from '@/lib/opportunities-service';
 import { getSiteBaseUrl } from '@/lib/seo';
 
-export const dynamic = 'force-static';
+// Regenerate hourly so newly published opportunities reach crawlers without
+// waiting for the next deploy.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteBaseUrl();
@@ -36,10 +42,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/contact',
     '/authorities',
     '/guides',
+    '/hi',
+    '/hi/authorities',
     ...Object.values(CATEGORY_HUBS).map((hub) => hub.href),
     ...ALL_JOB_HUBS.map((hub) => hub.href),
     ...Object.keys(EXAM_DETAIL_HUBS).map((slug) => `/exams/${slug}`),
   ];
+
+  const published = opportunities.items.filter(
+    (item) => !opportunities.isSampleData && !item.isSamplePreview,
+  );
+
+  // Only list Hindi opportunity pages that actually have a Hindi translation;
+  // untranslated ones are English duplicates and stay noindexed.
+  const hindiSlugs = new Set<string>();
+  const chunks: string[][] = [];
+  for (let index = 0; index < published.length; index += 20) {
+    chunks.push(published.slice(index, index + 20).map((item) => item.slug));
+  }
+  const translationMaps = await Promise.all(
+    chunks.map((chunk) => fetchHindiOpportunityTranslations(chunk)),
+  );
+  translationMaps.forEach((translations) =>
+    translations.forEach((_, slug) => hindiSlugs.add(slug)),
+  );
 
   const authorities = liveAuthorities.length > 0 ? liveAuthorities : AUTHORITIES_CATALOG;
   const entries = [
@@ -54,10 +80,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${baseUrl}/authorities/${authority.slug}`,
         lastModified: authority.updatedAt ?? undefined,
       })),
-    ...opportunities.items
-      .filter((item) => !opportunities.isSampleData && !item.isSamplePreview)
+    ...published.map((item) => ({
+      url: `${baseUrl}/opportunities/${item.slug}`,
+      lastModified: item.updatedAt,
+    })),
+    ...published
+      .filter((item) => hindiSlugs.has(item.slug))
       .map((item) => ({
-        url: `${baseUrl}/opportunities/${item.slug}`,
+        url: `${baseUrl}/hi/opportunities/${item.slug}`,
         lastModified: item.updatedAt,
       })),
   ];

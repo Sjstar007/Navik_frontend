@@ -42,6 +42,9 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // Untranslated pages fall back to English title/summary; keep them out of
+    // the index so they don't duplicate the English page.
+    robots: translation ? undefined : { index: false, follow: true },
     alternates: { canonical: `/hi/opportunities/${slug}` },
     openGraph: {
       url: `/hi/opportunities/${slug}`,
